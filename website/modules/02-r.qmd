@@ -1,0 +1,76 @@
+---
+title: "R for biology"
+subtitle: "Module 02 · Foundations"
+---
+
+::: {.callout-warning}
+## Execution status
+The R source is implemented but was not executed during the initial repository build because R was unavailable. Run the script in an R-enabled environment before treating its output as verified.
+:::
+
+## Biological question
+
+How does simulated sequencing-library yield vary between the two fictional sample groups?
+
+### Learning objectives
+
+- Import and inspect a TSV as an R data frame.
+- Work with numeric and categorical variables.
+- Calculate group summaries and draw an interpretable distribution plot.
+
+## Read and validate
+
+```r
+x <- read.delim("datasets/synthetic/library_qc.tsv")
+str(x)
+stopifnot(nrow(x) == 12L, !anyDuplicated(x$sample_id))
+stopifnot(all(x$q30_pct >= 0 & x$q30_pct <= 100))
+```
+
+The checks catch certain malformed inputs; they cannot establish whether a biological experiment was designed well.
+
+## Summarize by group
+
+```r
+x$group <- factor(x$group, levels = c("control", "treated"))
+tapply(x$total_reads, x$group, mean)
+tapply(x$total_reads, x$group, median)
+table(x$group)
+```
+
+## Visualize individual libraries
+
+```r
+boxplot(total_reads / 1e6 ~ group, data = x,
+        ylab = "Total reads (millions)",
+        xlab = "Fictional group")
+stripchart(total_reads / 1e6 ~ group, data = x,
+           vertical = TRUE, method = "stack", add = TRUE, pch = 19)
+```
+
+Showing individual observations is important with only six libraries in each group.
+
+## Reproduce the complete analysis
+
+```bash
+Rscript --vanilla modules/02_r_for_biology/run.R
+```
+
+The [R script](../../modules/02_r_for_biology/run.R) is designed to write `results/tables/r_group_summary.tsv` and `results/figures/r_group_yield.png`. These files will be added after execution and review.
+
+## Interpretation and limitations
+
+Read yield is a technical measurement, not gene expression or a treatment phenotype. These invented group labels and values cannot support a biological inference. The example is intentionally small.
+
+## Practice
+
+- Compute group means for Q30 percentage instead of total reads.
+- Show median rather than mean and compare the summaries.
+- Describe a scenario in which sequencing batch could be confounded with group.
+
+## Further reading
+
+- [An Introduction to R, CRAN](https://cran.r-project.org/manuals.html)
+- [R base documentation](https://stat.ethz.ch/R-manual/R-devel/library/base/html/00Index.html)
+
+[Continue to Python for biology](03-python.qmd)

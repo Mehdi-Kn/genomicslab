@@ -1,0 +1,30 @@
+---
+title: "Single-cell transcriptomics"
+subtitle: "Module 09 · Multi-omics"
+---
+
+::: {.callout-note}
+## Planned module
+This page describes the intended curriculum. It does not claim that analyses, datasets or figures have been generated.
+:::
+
+## Guiding question
+
+How do QC and clustering choices influence cell-state inference?
+
+## Planned topics
+
+- Cell and gene QC
+- Normalization, PCA and embeddings
+- Clustering and annotation
+- Batch effects and pseudoreplication
+
+## Planned tools
+
+Seurat, Scanpy.
+
+## Proposed practical format
+
+A small, clearly licensed public teaching dataset or a reproducibly simulated fixture will be selected, accompanied by documented parameters, source code, expected outputs, validation tests and scientific limitations. The practical is not available yet.
+
+[Next module: Microbiome and metagenomics](10-metagenomics.qmd)

@@ -1,0 +1,31 @@
+---
+title: "Evolutionary and comparative genomics"
+subtitle: "Module 14 · Advanced genomics"
+---
+
+::: {.callout-note}
+## Planned module
+This page describes the intended curriculum. It does not claim that analyses, datasets or figures have been generated.
+:::
+
+## Guiding question
+
+How can comparative genomic evidence inform hypotheses about evolution?
+
+## Planned topics
+
+- Homology, orthologs and paralogs
+- Sequence alignments and phylogenetic inference
+- Tree support and model uncertainty
+- Synteny, gene family evolution and comparative genomics
+- Selection and conservation; integrative capstone
+
+## Planned tools
+
+OrthoFinder, MAFFT, IQ-TREE, synteny tools.
+
+## Proposed practical format
+
+A small, clearly licensed public teaching dataset or a reproducibly simulated fixture will be selected, accompanied by documented parameters, source code, expected outputs, validation tests and scientific limitations. The practical is not available yet.
+
+[Return to the learning path](../learning-path.qmd)

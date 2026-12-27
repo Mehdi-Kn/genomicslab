@@ -1,0 +1,69 @@
+---
+title: "Linux and Bash"
+subtitle: "Module 01 · Foundations"
+---
+
+::: {.callout-note}
+## Dataset
+All 12 sample records are fictional. The goal is computational practice, not biological inference.
+:::
+
+## Biological question
+
+Which simulated sequencing libraries require review under a simple teaching QC rule?
+
+### Learning objectives
+
+- Navigate directories and inspect tabular data.
+- Recognize TSV columns, headers, and the role of a shell pipeline.
+- Use conditional rules in `awk` and write a report without changing the input.
+
+## Inspect the input
+
+From the repository root:
+
+```bash
+python scripts/generate_data.py
+head -n 5 datasets/synthetic/library_qc.tsv
+wc -l datasets/synthetic/library_qc.tsv
+```
+
+The columns are sample ID, fictional group, total reads, and Q30 percentage. The file has 12 data rows and one header. Q30 here indicates the simulated percentage of bases at or above that quality threshold.
+
+## Make an explicit QC rule
+
+For this exercise alone, a library passes if it has at least 1,000,000 reads **and** a Q30 percentage of at least 90. These are illustrative thresholds, not universal sequencing recommendations.
+
+```bash
+awk 'BEGIN {FS=OFS="\t"}
+NR==1 {print $0,"qc_status"; next}
+{print $0, ($3>=1000000 && $4>=90) ? "PASS" : "REVIEW"}' \
+  datasets/synthetic/library_qc.tsv
+```
+
+Execute the complete [shell script](../../modules/01_linux_and_bash/run.sh):
+
+```bash
+bash modules/01_linux_and_bash/run.sh
+```
+
+## Verified result
+
+The executed Bash practical classified **10 PASS and 2 REVIEW** libraries. Inspect the [output TSV](../../results/tables/linux_qc.tsv). Samples C02 and C05 are flagged because they fall below both demonstration thresholds.
+
+## Think like a researcher
+
+A failing threshold asks for review; it does not prove that a sample must be removed. Real quality cutoffs depend on the assay, sequencing protocol, library characteristics and downstream question.
+
+## Practice
+
+1. Change the read cutoff to 1.4 million and compare the report.
+2. Count samples by group using `awk`.
+3. Explain why an input header should not be processed as a data row.
+
+## Further reading
+
+- [GNU awk manual](https://www.gnu.org/software/gawk/manual/)
+- [Bash reference manual](https://www.gnu.org/software/bash/manual/)
+
+[Continue to R for biology](02-r.qmd)

@@ -1,0 +1,31 @@
+---
+title: "Population genetics"
+subtitle: "Module 13 · Advanced genomics"
+---
+
+::: {.callout-note}
+## Planned module
+This page describes the intended curriculum. It does not claim that analyses, datasets or figures have been generated.
+:::
+
+## Guiding question
+
+What can genomic variation reveal about population structure, diversity and history?
+
+## Planned topics
+
+- Genotype QC and reference harmonization
+- Missingness, allele frequencies and LD pruning
+- PCA and model-based ancestry with caveats
+- Heterozygosity, F-statistics and diversity
+- Demographic simulation and selection; uncertainty and confounding
+
+## Planned tools
+
+PLINK, ADMIXTURE, scikit-allel, msprime.
+
+## Proposed practical format
+
+A small, clearly licensed public teaching dataset or a reproducibly simulated fixture will be selected, accompanied by documented parameters, source code, expected outputs, validation tests and scientific limitations. The practical is not available yet.
+
+[Next module: Evolutionary and comparative genomics](14-evolution.qmd)

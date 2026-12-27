@@ -1,0 +1,30 @@
+---
+title: "Structural bioinformatics"
+subtitle: "Module 11 · Multi-omics"
+---
+
+::: {.callout-note}
+## Planned module
+This page describes the intended curriculum. It does not claim that analyses, datasets or figures have been generated.
+:::
+
+## Guiding question
+
+How do sequence and structural comparisons inform functional hypotheses?
+
+## Planned topics
+
+- Sequence formats and similarity
+- Multiple sequence alignment
+- Structure comparison and confidence
+- Linking structural evidence to function
+
+## Planned tools
+
+Biopython, MMseqs2, ChimeraX.
+
+## Proposed practical format
+
+A small, clearly licensed public teaching dataset or a reproducibly simulated fixture will be selected, accompanied by documented parameters, source code, expected outputs, validation tests and scientific limitations. The practical is not available yet.
+
+[Next module: Reproducible workflows and HPC](12-workflows.qmd)

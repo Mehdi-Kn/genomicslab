@@ -1,0 +1,30 @@
+---
+title: "Long reads and structural variants"
+subtitle: "Module 07 · Genomic analysis"
+---
+
+::: {.callout-note}
+## Planned module
+This page describes the intended curriculum. It does not claim that analyses, datasets or figures have been generated.
+:::
+
+## Guiding question
+
+How does benchmark performance depend on SV type and size?
+
+## Planned topics
+
+- SV classes and read evidence
+- Long-read alignments and SV discovery
+- Truth-set matching and benchmark caveats
+- Performance by size and variant class
+
+## Planned tools
+
+minimap2, Sniffles2, Truvari.
+
+## Proposed practical format
+
+A small, clearly licensed public teaching dataset or a reproducibly simulated fixture will be selected, accompanied by documented parameters, source code, expected outputs, validation tests and scientific limitations. The practical is not available yet.
+
+[Next module: Bulk and small RNA transcriptomics](08-transcriptomics.qmd)

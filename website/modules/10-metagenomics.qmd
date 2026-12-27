@@ -1,0 +1,30 @@
+---
+title: "Microbiome and metagenomics"
+subtitle: "Module 10 · Multi-omics"
+---
+
+::: {.callout-note}
+## Planned module
+This page describes the intended curriculum. It does not claim that analyses, datasets or figures have been generated.
+:::
+
+## Guiding question
+
+How do microbial communities and functions differ across samples?
+
+## Planned topics
+
+- Read and sample QC
+- Taxonomic and functional profiling
+- Compositional data and diversity
+- Assembly and community-level interpretation
+
+## Planned tools
+
+Kraken2, phyloseq, HUMAnN.
+
+## Proposed practical format
+
+A small, clearly licensed public teaching dataset or a reproducibly simulated fixture will be selected, accompanied by documented parameters, source code, expected outputs, validation tests and scientific limitations. The practical is not available yet.
+
+[Next module: Structural bioinformatics](11-proteins.qmd)

@@ -1,0 +1,21 @@
+:root { --gl-ink:#183746; --gl-teal:#087c77; --gl-muted:#50656b; --gl-pale:#edf7f5; }
+body { color: var(--gl-ink); font-size: 1.01rem; line-height: 1.66; }
+.navbar { border-bottom: 1px solid #d5e6e3; }
+.navbar-brand { font-weight: 750; letter-spacing: -.045em; }
+#quarto-document-content h1, #quarto-document-content h2 { letter-spacing: -.035em; color: var(--gl-ink); }
+.hero { margin: 0 0 2.2rem; padding: clamp(2rem, 5vw, 4rem); border:1px solid #d2e8e4; border-radius: 20px; background: linear-gradient(140deg,#e1f3ef,#fbfdf9); }
+.hero h1 { font-size: clamp(2.2rem,5vw,3.8rem); line-height:1.07; max-width: 19ch; margin:.5rem 0 1.1rem; }
+.hero p { max-width: 65ch; color:var(--gl-muted); }
+.hero-eyebrow { color:var(--gl-teal); letter-spacing:.13em; font-size:.73rem; font-weight:800; }
+.learning-card { padding:1.5rem; background:#fff; border:1px solid #dce7e4; border-radius:13px; min-height: 11rem; }
+.learning-card h3 { margin:0 0 .55rem; font-size:1.25rem; font-weight:700; }
+.learning-card p { line-height:1.55; }
+.btn-primary { background:#087c77; border-color:#087c77; }
+.btn-primary:hover { background:#06605c; border-color:#06605c; }
+.btn-outline-secondary { color:#23464b; border-color:#91aba8; }
+a { color:#087c77; text-underline-offset:3px; }
+figure img { border:1px solid #dce7e4; border-radius: 12px; max-width:100%; height:auto; }
+pre.sourceCode { border-radius: 10px; }
+div.callout { border-radius: 8px; }
+.sidebar-item .sidebar-item-text { font-size:.9rem; }
+@media(max-width:600px) { .hero { padding:1.3rem; } .hero .btn { margin:.2rem 0; } }

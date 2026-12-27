@@ -1,0 +1,71 @@
+---
+title: "Learning path"
+---
+
+Start with the four foundation lessons. Later tracks are in development. Population genetics and evolutionary genomics remain the final two modules.
+
+## Foundations
+
+**[01 · Linux and Bash](modules/01-linux.qmd)** — Available
+
+Which simulated sequencing libraries pass simple quality criteria?
+
+**[02 · R for biology](modules/02-r.qmd)** — Implemented; R run pending
+
+How does library yield vary between sample groups?
+
+**[03 · Python for biology](modules/03-python.qmd)** — Available
+
+Can an automated QC report identify low-yield libraries?
+
+**[04 · Biological statistics](modules/04-statistics.qmd)** — Available
+
+What does a permutation test reveal about a simulated difference in mean yield?
+
+## Genomic analysis
+
+**[05 · NGS fundamentals](modules/05-ngs.qmd)** — Planned
+
+How do read quality and alignment affect downstream evidence?
+
+**[06 · Small variant discovery and annotation](modules/06-variants.qmd)** — Planned
+
+How can variant calls be filtered and annotated responsibly?
+
+**[07 · Long reads and structural variants](modules/07-structural-variants.qmd)** — Planned
+
+How does benchmark performance depend on SV type and size?
+
+## Multi-omics
+
+**[08 · Bulk and small RNA transcriptomics](modules/08-transcriptomics.qmd)** — Planned
+
+Which genes or miRNAs change across a controlled comparison?
+
+**[09 · Single-cell transcriptomics](modules/09-single-cell.qmd)** — Planned
+
+How do QC and clustering choices influence cell-state inference?
+
+**[10 · Microbiome and metagenomics](modules/10-metagenomics.qmd)** — Planned
+
+How do microbial communities and functions differ across samples?
+
+**[11 · Structural bioinformatics](modules/11-proteins.qmd)** — Planned
+
+How do sequence and structural comparisons inform functional hypotheses?
+
+## Research engineering
+
+**[12 · Reproducible workflows and HPC](modules/12-workflows.qmd)** — Planned
+
+How can one scale an analysis without losing provenance?
+
+## Advanced genomics
+
+**[13 · Population genetics](modules/13-population-genetics.qmd)** — Planned
+
+What can genomic variation reveal about population structure, diversity and history?
+
+**[14 · Evolutionary and comparative genomics](modules/14-evolution.qmd)** — Planned
+
+How can comparative genomic evidence inform hypotheses about evolution?

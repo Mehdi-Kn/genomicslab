@@ -1,0 +1,30 @@
+---
+title: "Small variant discovery and annotation"
+subtitle: "Module 06 · Genomic analysis"
+---
+
+::: {.callout-note}
+## Planned module
+This page describes the intended curriculum. It does not claim that analyses, datasets or figures have been generated.
+:::
+
+## Guiding question
+
+How can variant calls be filtered and annotated responsibly?
+
+## Planned topics
+
+- VCF format, reference builds and normalization
+- Calling and filtering
+- Annotation with VEP
+- Validation and benchmark precision/recall
+
+## Planned tools
+
+bcftools, VEP, bedtools.
+
+## Proposed practical format
+
+A small, clearly licensed public teaching dataset or a reproducibly simulated fixture will be selected, accompanied by documented parameters, source code, expected outputs, validation tests and scientific limitations. The practical is not available yet.
+
+[Next module: Long reads and structural variants](07-structural-variants.qmd)

@@ -1,0 +1,71 @@
+---
+title: "Python for biology"
+subtitle: "Module 03 · Foundations"
+---
+
+## Biological question
+
+Can a reusable script identify simulated sequencing libraries that require review and make the result easy to audit?
+
+### Learning objectives
+
+- Parse tabular input with `csv.DictReader`.
+- Convert strings to numerical types and validate realistic ranges.
+- Separate reusable QC logic from file handling and plotting.
+
+## Parse a tab-separated table
+
+```python
+import csv
+
+with open("datasets/synthetic/library_qc.tsv", newline="") as f:
+    rows = list(csv.DictReader(f, delimiter="\t"))
+
+for row in rows:
+    row["total_reads"] = int(row["total_reads"])
+    row["q30_pct"] = float(row["q30_pct"])
+```
+
+The conversion is necessary because the reader starts with text values. The full script rejects repeated IDs, unexpected groups and invalid read/Q30 ranges.
+
+## Build a reusable function
+
+```python
+def assess(row, min_reads=1_000_000, min_q30=90):
+    passed = (row["total_reads"] >= min_reads
+              and row["q30_pct"] >= min_q30)
+    return "PASS" if passed else "REVIEW"
+```
+
+The arguments make the decision rule configurable rather than hiding fixed cutoffs in an analysis pipeline.
+
+## Run
+
+```bash
+python modules/03_python_for_biology/run.py
+```
+
+[Python source](../../modules/03_python_for_biology/run.py) · [Result table](../../results/tables/python_qc.tsv)
+
+## Verified output
+
+![QC for fictional sequencing libraries. Orange indicates review and teal indicates pass under both demonstration criteria.](../../results/figures/python_qc.png)
+
+The Python and Bash practicals agree: 10 pass and 2 require review. The dashed line depicts only the read threshold; color includes both read count and Q30.
+
+## Interpretation and limitations
+
+The sample values are invented. In real experiments, thresholds need justification and a flagged result may call for investigating metadata or read-level QC instead of exclusion.
+
+## Practice
+
+1. Modify `assess()` to return separate failure reasons.
+2. Add a unit test for a library lying exactly on both thresholds.
+3. Introduce a deliberately impossible Q30 percentage and check that the input validator rejects it.
+
+## Further reading
+
+- [Python CSV module](https://docs.python.org/3/library/csv.html)
+- [Matplotlib documentation](https://matplotlib.org/stable/users/index.html)
+
+[Continue to biological statistics](04-statistics.qmd)

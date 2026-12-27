@@ -1,0 +1,30 @@
+---
+title: "NGS fundamentals"
+subtitle: "Module 05 · Genomic analysis"
+---
+
+::: {.callout-note}
+## Planned module
+This page describes the intended curriculum. It does not claim that analyses, datasets or figures have been generated.
+:::
+
+## Guiding question
+
+How do read quality and alignment affect downstream evidence?
+
+## Planned topics
+
+- FASTQ and quality metrics
+- Read trimming and alignment
+- SAM/BAM flags and mapping quality
+- Coverage, duplication and limitations
+
+## Planned tools
+
+FastQC, fastp, SAMtools.
+
+## Proposed practical format
+
+A small, clearly licensed public teaching dataset or a reproducibly simulated fixture will be selected, accompanied by documented parameters, source code, expected outputs, validation tests and scientific limitations. The practical is not available yet.
+
+[Next module: Small variant discovery and annotation](06-variants.qmd)

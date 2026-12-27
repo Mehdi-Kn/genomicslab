@@ -1,0 +1,55 @@
+---
+title: "Biological statistics"
+subtitle: "Module 04 · Foundations"
+---
+
+## Scientific question
+
+Can an exact randomization test quantify the separation in simulated library yield between two groups?
+
+### Learning objectives
+
+- Distinguish effect size from a p-value.
+- Understand the null distribution from permuting labels.
+- Recognize exchangeability and experimental design as assumptions.
+
+## Statistic and null distribution
+
+Let the test statistic be the treated-group mean read count minus the control-group mean read count. The two-sided exact test enumerates all ways of assigning six of the twelve values to the treated group, giving 924 assignments (including the observed assignment).
+
+For each assignment, calculate the difference in means. The p-value is the proportion of assignments whose absolute difference is at least as large as the observed absolute difference.
+
+This test assumes the label assignments are exchangeable under the null; that assumption could fail in a real study with batches, paired designs, or repeated measurements.
+
+## Execute
+
+```bash
+python modules/04_biological_statistics/run.py
+```
+
+[Analysis source](../../modules/04_biological_statistics/run.py) · [Result table](../../results/tables/permutation_test.tsv)
+
+## Verified results
+
+| Quantity | Value |
+|---|---:|
+| Treated minus control mean | 418,333.33 reads |
+| Label assignments | 924 |
+| Exact two-sided p-value | 0.0021645 |
+
+![Null distribution from all 924 assignments, with vertical lines marking the observed statistic and its opposite.](../../results/figures/permutation_distribution.png)
+
+The observed difference is large relative to the constructed null distribution. This describes the fictional data only; the simulation was deliberately constructed with a group difference. It does not demonstrate a biological treatment effect.
+
+## Practice
+
+- Replace all read counts with the same number and explain the new p-value.
+- Explain how you would handle a paired experimental design.
+- Compare the use of mean and median differences as test statistics.
+- Explain why a small p-value does not establish practical importance.
+
+## Further reading
+
+- [SciPy permutation test (independent versus paired assignments)](https://docs.scipy.org/doc/scipy/reference/generated/scipy.stats.permutation_test.html)
+
+[Explore NGS fundamentals (planned)](05-ngs.qmd)

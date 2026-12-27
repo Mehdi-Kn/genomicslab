@@ -1,0 +1,30 @@
+---
+title: "Bulk and small RNA transcriptomics"
+subtitle: "Module 08 · Multi-omics"
+---
+
+::: {.callout-note}
+## Planned module
+This page describes the intended curriculum. It does not claim that analyses, datasets or figures have been generated.
+:::
+
+## Guiding question
+
+Which genes or miRNAs change across a controlled comparison?
+
+## Planned topics
+
+- Study design and counts
+- Normalization and differential expression
+- Small RNA discovery and quantification
+- Enrichment and multiplicity
+
+## Planned tools
+
+DESeq2, miRDeep2, Bioconductor.
+
+## Proposed practical format
+
+A small, clearly licensed public teaching dataset or a reproducibly simulated fixture will be selected, accompanied by documented parameters, source code, expected outputs, validation tests and scientific limitations. The practical is not available yet.
+
+[Next module: Single-cell transcriptomics](09-single-cell.qmd)

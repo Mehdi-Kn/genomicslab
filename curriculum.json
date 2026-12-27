@@ -1,0 +1,16 @@
+[
+  {"id":"01","slug":"linux","title":"Linux and Bash","group":"Foundations","status":"implemented","question":"Which simulated sequencing libraries pass simple quality criteria?","tools":"Bash, awk, TSV"},
+  {"id":"02","slug":"r","title":"R for biology","group":"Foundations","status":"implemented; R execution pending local verification","question":"How does library yield vary between sample groups?","tools":"Base R, graphics"},
+  {"id":"03","slug":"python","title":"Python for biology","group":"Foundations","status":"implemented","question":"Can an automated QC report identify low-yield libraries?","tools":"Python, csv, matplotlib"},
+  {"id":"04","slug":"statistics","title":"Biological statistics","group":"Foundations","status":"implemented","question":"What does a permutation test reveal about a simulated difference in mean yield?","tools":"Python, exact randomization test"},
+  {"id":"05","slug":"ngs","title":"NGS fundamentals","group":"Genomic analysis","status":"planned","question":"How do read quality and alignment affect downstream evidence?","tools":"FastQC, fastp, SAMtools"},
+  {"id":"06","slug":"variants","title":"Small variant discovery and annotation","group":"Genomic analysis","status":"planned","question":"How can variant calls be filtered and annotated responsibly?","tools":"bcftools, VEP, bedtools"},
+  {"id":"07","slug":"structural-variants","title":"Long reads and structural variants","group":"Genomic analysis","status":"planned","question":"How does benchmark performance depend on SV type and size?","tools":"minimap2, Sniffles2, Truvari"},
+  {"id":"08","slug":"transcriptomics","title":"Bulk and small RNA transcriptomics","group":"Multi-omics","status":"planned","question":"Which genes or miRNAs change across a controlled comparison?","tools":"DESeq2, miRDeep2, Bioconductor"},
+  {"id":"09","slug":"single-cell","title":"Single-cell transcriptomics","group":"Multi-omics","status":"planned","question":"How do QC and clustering choices influence cell-state inference?","tools":"Seurat, Scanpy"},
+  {"id":"10","slug":"metagenomics","title":"Microbiome and metagenomics","group":"Multi-omics","status":"planned","question":"How do microbial communities and functions differ across samples?","tools":"Kraken2, phyloseq, HUMAnN"},
+  {"id":"11","slug":"proteins","title":"Structural bioinformatics","group":"Multi-omics","status":"planned","question":"How do sequence and structural comparisons inform functional hypotheses?","tools":"Biopython, MMseqs2, ChimeraX"},
+  {"id":"12","slug":"workflows","title":"Reproducible workflows and HPC","group":"Research engineering","status":"planned","question":"How can one scale an analysis without losing provenance?","tools":"Snakemake, Nextflow, Conda, Apptainer"},
+  {"id":"13","slug":"population-genetics","title":"Population genetics","group":"Advanced genomics","status":"planned","question":"What can genomic variation reveal about population structure, diversity and history?","tools":"PLINK, ADMIXTURE, scikit-allel, msprime"},
+  {"id":"14","slug":"evolution","title":"Evolutionary and comparative genomics","group":"Advanced genomics","status":"planned","question":"How can comparative genomic evidence inform hypotheses about evolution?","tools":"OrthoFinder, MAFFT, IQ-TREE, synteny tools"}
+]

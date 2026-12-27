@@ -1,0 +1,85 @@
+project:
+  type: website
+  output-dir: _site
+  render:
+    - index.qmd
+    - website/*.qmd
+    - website/modules/*.qmd
+  resources:
+    - datasets/synthetic/library_qc.tsv
+    - modules/01_linux_and_bash/run.sh
+    - modules/02_r_for_biology/run.R
+    - modules/03_python_for_biology/run.py
+    - modules/04_biological_statistics/run.py
+    - results/tables/*.tsv
+    - results/figures/*.png
+website:
+  title: "GenomicsLab"
+  navbar:
+    background: "#eff7f5"
+    left:
+      - href: index.qmd
+        text: Home
+      - href: website/learning-path.qmd
+        text: Curriculum
+      - href: website/setup.qmd
+        text: Setup
+      - href: website/outputs.qmd
+        text: Data & results
+      - href: website/about.qmd
+        text: About
+  sidebar:
+    style: docked
+    search: true
+    contents:
+      - website/learning-path.qmd
+      - website/setup.qmd
+      - section: "Foundations"
+        contents:
+          - text: "01 · Linux and Bash"
+            href: website/modules/01-linux.qmd
+          - text: "02 · R for biology"
+            href: website/modules/02-r.qmd
+          - text: "03 · Python for biology"
+            href: website/modules/03-python.qmd
+          - text: "04 · Biological statistics"
+            href: website/modules/04-statistics.qmd
+      - section: "Genomic analysis"
+        contents:
+          - text: "05 · NGS fundamentals"
+            href: website/modules/05-ngs.qmd
+          - text: "06 · Small variant discovery and annotation"
+            href: website/modules/06-variants.qmd
+          - text: "07 · Long reads and structural variants"
+            href: website/modules/07-structural-variants.qmd
+      - section: "Multi-omics"
+        contents:
+          - text: "08 · Bulk and small RNA transcriptomics"
+            href: website/modules/08-transcriptomics.qmd
+          - text: "09 · Single-cell transcriptomics"
+            href: website/modules/09-single-cell.qmd
+          - text: "10 · Microbiome and metagenomics"
+            href: website/modules/10-metagenomics.qmd
+          - text: "11 · Structural bioinformatics"
+            href: website/modules/11-proteins.qmd
+      - section: "Research engineering"
+        contents:
+          - text: "12 · Reproducible workflows and HPC"
+            href: website/modules/12-workflows.qmd
+      - section: "Advanced genomics"
+        contents:
+          - text: "13 · Population genetics"
+            href: website/modules/13-population-genetics.qmd
+          - text: "14 · Evolutionary and comparative genomics"
+            href: website/modules/14-evolution.qmd
+  page-footer:
+    left: "GenomicsLab · Original educational material"
+    right: "Synthetic results are not biological findings."
+format:
+  html:
+    theme: flatly
+    css: website/assets/styles.css
+    toc: true
+    code-copy: true
+    smooth-scroll: true
+    link-external-newwindow: false

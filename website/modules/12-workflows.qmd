@@ -1,0 +1,30 @@
+---
+title: "Reproducible workflows and HPC"
+subtitle: "Module 12 · Research engineering"
+---
+
+::: {.callout-note}
+## Planned module
+This page describes the intended curriculum. It does not claim that analyses, datasets or figures have been generated.
+:::
+
+## Guiding question
+
+How can one scale an analysis without losing provenance?
+
+## Planned topics
+
+- Configuration and rule-based pipelines
+- Workflow engines and tests
+- Conda, containers and portability
+- HPC job scheduling, resources and logs
+
+## Planned tools
+
+Snakemake, Nextflow, Conda, Apptainer.
+
+## Proposed practical format
+
+A small, clearly licensed public teaching dataset or a reproducibly simulated fixture will be selected, accompanied by documented parameters, source code, expected outputs, validation tests and scientific limitations. The practical is not available yet.
+
+[Next module: Population genetics](13-population-genetics.qmd)
