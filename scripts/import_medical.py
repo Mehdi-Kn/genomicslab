@@ -1,4 +1,4 @@
-"""Refresh the offline explorer from a validated RNAseq-Pipeline/medical directory."""
+"""Refresh the offline explorer from a validated RNAseq-Pipeline/examples/colorectal-cancer directory."""
 import csv
 import json
 from pathlib import Path

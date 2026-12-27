@@ -35,14 +35,15 @@ For an offline copy of the rendered site, extract the [course archive](output/Ge
 |---|---|---|
 | [Learning pathway](https://github.com/Mehdi-Kn/genomicslab-learning-path) | 14 synthetic lessons and follow-up exercises | [Open lesson](https://mehdi-kn.github.io/genomicslab/website/learning-path.html) |
 | [Public experiments](https://github.com/Mehdi-Kn/genomicslab-public-experiments) | 14 public studies and offline reasoning exercises | [Open lesson](https://mehdi-kn.github.io/genomicslab/website/public-data.html) |
-| [Transcriptomics](https://github.com/Mehdi-Kn/genomicslab-transcriptomics) | Counts across 20 combinations of drought study thresholds | [Open lesson](https://mehdi-kn.github.io/genomicslab/website/public/08-transcriptomics.html) |
+| [Transcriptomics](https://github.com/Mehdi-Kn/genomicslab-transcriptomics) | Paired colorectal cancer RNA-seq and an Arabidopsis drought threshold study | [Cancer](https://mehdi-kn.github.io/genomicslab/website/medical.html) · [Drought](https://mehdi-kn.github.io/genomicslab/website/public/08-transcriptomics.html) |
 | [Evidence guide](https://github.com/Mehdi-Kn/genomicslab-evidence) | 10 comparisons of calculated and reported values | [Open lesson](https://mehdi-kn.github.io/genomicslab/website/evidence.html) |
 
-### Example result from the public studies
+### RNA-seq examples
 
-![Distinct Arabidopsis genes meeting two adjusted P thresholds by day and across all days](results/figures/public08.png)
-
-With a twofold change requirement, 12,523 distinct genes pass at adjusted P below 0.01 and 13,250 at 0.05. Counting a gene once across days prevents repeated comparisons from inflating the total. [Inspect the results](results/tables/public08.tsv) or [try the interactive comparison](https://mehdi-kn.github.io/genomicslab/website/public/08-transcriptomics.html#explorer). The input is a published supplementary table of statistical estimates.
+| Study | Input | Results |
+|---|---|---|
+| [Colorectal cancer](https://github.com/Mehdi-Kn/RNAseq-Pipeline/tree/main/examples/colorectal-cancer) | Gene counts for 18 matched pairs | [Differential expression, volcano plot and top-ten heatmap](https://mehdi-kn.github.io/genomicslab/website/medical.html) |
+| [Arabidopsis drought](https://github.com/Mehdi-Kn/genomicslab-transcriptomics/tree/main/examples/arabidopsis-drought) | Published gene-level estimates at four time points | [Distinct targets at 20 thresholds](https://mehdi-kn.github.io/genomicslab/website/public/08-transcriptomics.html#explorer) |
 
 ## Reproduce the full course
 
