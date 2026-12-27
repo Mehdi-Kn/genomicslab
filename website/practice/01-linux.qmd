@@ -1,0 +1,66 @@
+---
+title: "How much data would we keep?"
+subtitle: "Practice 01 · Linux and Bash"
+---
+
+<div class="gl-tools"></div>
+
+[Review the lesson](../modules/01-linux.qmd) · [Practice index](../practice.qmd) · [Glossary](../glossary.qmd)
+
+## Audit two claims about the same file
+
+A colleague says that removing flagged libraries would discard a third of the controls. Another says the loss would be closer to a quarter. Could both have read the table correctly?
+
+Open the [Bash report](../../results/tables/linux_qc.tsv) in a plain text editor. Each line after the header describes one library. Count the rows marked control. Now sum their third column. You have measured two different quantities from the same six rows.
+
+| Control records | Number of libraries | Reads |
+|---|---:|---:|
+| C02 and C05 | 2 | 1,850,000 |
+| C01, C03, C04 and C06 | 4 | 5,070,000 |
+| All controls | 6 | 6,920,000 |
+
+The word “discard” describes a hypothetical decision here. Keep the original report unchanged.
+
+## Make a prediction
+
+What percentage of control reads comes from the four passing libraries? Round to one decimal place. Enter a percentage, for example 42.7.
+
+<div class="gl-number" data-practice="01" data-answer="73.3" data-hint="Divide 5,070,000 by 6,920,000, then multiply by 100. The numerator counts reads, not rows."></div>
+
+::: {.callout-tip collapse="true"}
+## Worked calculation
+
+The passing fraction is 4/6 = 66.7% when each library counts once. For reads, 5,070,000/6,920,000 = 0.732659. This is 73.3% retained, or 26.7% excluded. The two flagged libraries are smaller than average, so they account for a smaller share of reads than of library IDs.
+:::
+
+## Read the result
+
+![Four of six controls pass and contribute 73.27% of control reads. Every treated library passes.](../../results/figures/practice01.png){fig-alt="Four of six controls pass and contribute 73.27% of control reads. Every treated library passes."}
+
+### Try a shell cross-check
+
+In Bash, try this command on the existing report.
+
+```bash
+awk -F '\t' '$2=="control" {n++; total+=$3; if ($5=="PASS") kept+=$3}
+END {if (total>0) print n, total, kept}' results/tables/linux_qc.tsv
+```
+
+The condition selects the control rows before counting. The header cannot match it. The final check avoids division or reporting a read fraction when no reads exist.
+
+**Biological interpretation.** A decision about the amount of sequence retained is different from a decision about how many biological units remain represented. Four library records could even describe fewer than four donors. The table lacks donor IDs. If the question concerns donor representation, ask for the sample sheet.
+
+**Report it.** Complete this sentence twice with a different denominator each time. “After applying the illustrative rule, we retained ___ of the original ___.” Compare the two statements with the depth and breadth discussion in [Sims et al.](https://doi.org/10.1038/nrg3642).
+
+## Reproduce the comparison
+
+This exercise uses fictional data. In a full checkout with the course environment active, run the following from the project root. The first command is only needed if you have not built the course tables.
+
+```bash
+python scripts/run_lessons.py --require-r
+python modules/practice/run.py 01
+```
+
+[Input · linux_qc](../../results/tables/linux_qc.tsv) · [Result table](../../results/tables/practice01.tsv) · [Calculation](../../modules/practice/run.py) · [Plotting code](../../modules/practice/figures.py)
+
+[Back to Linux and Bash](../modules/01-linux.qmd) · [All exercises](../practice.qmd)

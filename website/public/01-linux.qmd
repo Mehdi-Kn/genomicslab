@@ -1,0 +1,45 @@
+---
+title: "Who is still measured on day 21?"
+include-after-body:
+  - ../assets/reasoning-data.html
+  - ../assets/reasoning.html
+subtitle: "Public data lab 01 · Reanalysis"
+---
+
+[All public studies](../public-data.qmd) · [Module 01](../modules/01-linux.qmd) · [Next study](02-r.qmd)
+
+**Reanalysis** · Repeated animal measurements. [What can this establish?](../evidence.qmd)
+
+## What was measured?
+
+ChickWeight follows the same animals over time. Before comparing growth, ask whether the last measurement represents the same set of animals as the first. A row is a weighing, so 578 rows do not mean 578 chicks.
+
+## Reproduce the calculation
+
+Read the Time, Chick and Diet columns. Reject repeated chick–day pairs and inconsistent diets. Count the first and final visits separately within each diet. Divide the final count by the starting count.
+
+[Download results](../../results/tables/public01.tsv) · [Analysis code](../../modules/public/run.py) · [Bash](../../modules/public/retention.sh) · [R data](../../modules/public/datasets.R) · [Run locally](../public-data.qmd#rebuild)
+
+![45 of 50 chicks have day-21 measurements. Diet 1 retains 16 of 20, diets 2 and 3 each retain 10 of 10, and diet 4 retains 9 of 10.](../../results/figures/public01.png){fig-alt="45 of 50 chicks have day-21 measurements. Diet 1 retains 16 of 20, diets 2 and 3 each retain 10 of 10, and diet 4 retains 9 of 10."}
+
+## Test your reasoning {#reasoning}
+
+<div data-reasoning="01"></div>
+
+[Inspect the calculation](../../modules/public/reasoning.py) · [Compare all studies](../public-data.qmd)
+
+## Check your interpretation
+
+**Why can a comparison of final weights be misleading?**
+
+::: {.callout-tip collapse="true"}
+## Biological interpretation
+
+If smaller animals disproportionately missed a visit, the remaining mean could rise without extra growth. This is a possible selection mechanism. The table alone cannot establish why visits are missing. Compare earlier weights by later attendance before interpreting a diet difference.
+:::
+
+## Source and reuse
+
+[R datasets 4.5.3 · ChickWeight](https://stat.ethz.ch/R-manual/R-devel/library/datasets/html/ChickWeight.html) · Part of R (GPL-2 or GPL-3), observations read locally
+
+[Source records and checksums](../../modules/public/sources.json) · [Extraction code](../../modules/public/extract.py)

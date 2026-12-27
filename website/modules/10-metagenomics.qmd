@@ -3,28 +3,81 @@ title: "Microbiome and metagenomics"
 subtitle: "Module 10 · Multi-omics"
 ---
 
-::: {.callout-note}
-## Planned module
-This page describes the intended curriculum. It does not claim that analyses, datasets or figures have been generated.
+<div class="gl-track" data-lesson="10"></div>
+
+<div class="gl-tools"></div>
+
+*Allow about 25 minutes · [Glossary](../glossary.qmd) · [Setup help](../setup.qmd) · [Course map](../learning-path.qmd)*
+
+
+## Did a microbial group shrink, or did its neighbors grow?
+
+**Before you start.** Review proportions in module 06. No microbiology background is assumed. Use a terminal in the project folder with the course environment active. All observations in this lesson are fictional. The papers explain the methods and biology. They did not supply the example data.
+
+**What you will learn.** Reconstruct relative abundance from absolute quantities, compare richness and evenness, and recognize what sequencing proportions cannot identify.
+
+## 1. Count members of a community
+
+A microbial community contains organisms living in a shared environment. A **taxon** is a group defined by classification. A **metagenome** is genetic material sampled from a community. Different organisms can contribute different amounts of DNA, so a share of sequenced fragments need not equal a share of cells. See [Gloor et al., 2017](https://doi.org/10.3389/fmicb.2017.02224) on the consequences of measuring parts of a total.
+
+Our three unnamed groups X, Y and Z use invented absolute amounts per equal sample volume. We deliberately supply a quantity often missing from sequencing studies so that you can see what is lost during conversion to percentages.
+
+**Biological interpretation.** Community composition describes how the total is divided. Microbial load describes how much is present. Both may matter to the biological question.
+
+## 2. Reproduce the example
+
+```bash
+python modules/advanced/run.py 10
+cat results/tables/community.tsv
+```
+
+[community table](../../results/tables/community.tsv) · [Analysis source](../../modules/advanced/run.py) · [Figure source](../../scripts/illustrate.py)
+
+| Sample | X | Y | Z | Total | X share |
+|---|---:|---:|---:|---:|---:|
+| S1 | 40 | 40 | 20 | 100 | 40% |
+| S2 | 40 | 120 | 40 | 200 | 20% |
+| S3 | 20 | 60 | 20 | 100 | 20% |
+
+For S2, divide each amount by 200. The shares are 0.2, 0.6 and 0.2. Check that they sum to one. The total used here is the sum of the invented quantities, independent of sequencing depth.
+
+**Biological interpretation.** X contributes half its original percentage from S1 to S2 even though its amount is unchanged. A statement that X declined must name which quantity declined.
+
+## 3. Hide one panel and try to recover the other
+
+![Invented amounts on the left and within-sample percentages on the right. X stays at 40 units from S1 to S2. S2 and S3 have identical percentage profiles despite a twofold difference in totals.](../../results/figures/lesson10.png){fig-alt="Stacked bars show S2 contains double each amount in S3, with the same 20, 60 and 20 percent shares."}
+
+Cover the left panel. Can you tell which of S2 and S3 contains more X? Both are 20% X. Restoring the totals reveals that S2 contains twice as much X. There are infinitely many possible totals for a given set of percentages.
+
+**Biological interpretation.** A separate measurement of load can change how we interpret a community shift. [Vandeputte et al., 2017](https://doi.org/10.1038/nature24460) give an empirical example. Our numbers are independent of that study.
+
+## 4. Compare variety and balance
+
+**Richness** counts groups present. All three samples contain three groups. **Evenness** describes how equally the amounts are distributed. A way to combine these observations is Shannon diversity. For each nonzero share p, calculate −p × ln(p), then sum the contributions. The natural logarithm gives units called nats. Zero shares contribute zero by convention.
+
+S1 gives 0.3665 + 0.3665 + 0.3219 ≈ 1.055. S2 and S3 each give approximately 0.950. With three equally represented groups the maximum is ln(3), about 1.099. See [Hill et al., 2003](https://doi.org/10.1111/j.1574-6941.2003.tb01040.x) for ecological diversity measures.
+
+**Biological interpretation.** Y dominates S2 more strongly than any one group dominates S1. Diversity says nothing here about health or which biochemical activities occurred. A genetic capacity for a function, RNA expression and measured activity answer separate questions. These tables contain no gene or activity measurements.
+
+![In a hypothetical three-group mixture where Y and Z split the remainder equally, Shannon diversity peaks when X occupies one third. This curve varies X continuously, independently of the three example samples.](../../results/figures/concept10.png){fig-alt="The diversity curve peaks at one third X and falls to zero when only X remains."}
+
+## Practice
+
+A fourth sample has X = 4, Y = 4 and Z = 2. Which sample does it resemble? What information would be lost in a percentage plot?
+
+::: {.callout-tip collapse="true"}
+## Worked answer
+Its shares and Shannon diversity equal S1. Its total is ten times smaller. A percentage plot cannot show that difference unless total quantity is separately encoded.
 :::
 
-## Guiding question
+## Apply what you learned
 
-How do microbial communities and functions differ across samples?
+[Follow-up practical · Can two communities be identical and different?](../practice/10-metagenomics.qmd)
 
-## Planned topics
+[Try the interactive experiment](../public/10-metagenomics.qmd#reasoning) · **Public data lab 10** · [Does soil diversity change in the same direction?](../public/10-metagenomics.qmd)
 
-- Read and sample QC
-- Taxonomic and functional profiling
-- Compositional data and diversity
-- Assembly and community-level interpretation
+## Quick check
 
-## Planned tools
+<div class="gl-quiz" data-quiz="{&quot;question&quot;: &quot;Which two samples have identical percentages?&quot;, &quot;options&quot;: [&quot;S1 and S2&quot;, &quot;S1 and S3&quot;, &quot;S2 and S3&quot;], &quot;answer&quot;: 2, &quot;why&quot;: &quot;S2 has twice the amount of every component in S3.&quot;}"></div>
 
-Kraken2, phyloseq, HUMAnN.
-
-## Proposed practical format
-
-A small, clearly licensed public teaching dataset or a reproducibly simulated fixture will be selected, accompanied by documented parameters, source code, expected outputs, validation tests and scientific limitations. The practical is not available yet.
-
-[Next module: Structural bioinformatics](11-proteins.qmd)
+[Continue to Structural bioinformatics](11-proteins.qmd)

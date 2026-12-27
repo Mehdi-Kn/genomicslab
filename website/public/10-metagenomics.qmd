@@ -1,0 +1,45 @@
+---
+title: "Does soil diversity change in the same direction?"
+include-after-body:
+  - ../assets/reasoning-data.html
+  - ../assets/reasoning.html
+subtitle: "Public data lab 10 · Reanalysis"
+---
+
+[All public studies](../public-data.qmd) · [Module 10](../modules/10-metagenomics.qmd) · [Next study](11-proteins.qmd)
+
+**Reanalysis** · Six soil group means. [What can this establish?](../evidence.qmd)
+
+## What was measured?
+
+The soil study groups similar microbial sequences into operational taxonomic units (OTUs). Shannon diversity reflects both the number of groups and how evenly observations are spread. An OTU need not correspond to a single species.
+
+## Reproduce the calculation
+
+For each land use, pair sites 100–200 m from the river with sites 300–500 m away at the level of published means. Subtract near from far. The source table also reports standard deviations. These are group summaries, without individual paired plots.
+
+[Download results](../../results/tables/public10.tsv) · [Analysis code](../../modules/public/run.py) · [Run locally](../public-data.qmd#rebuild)
+
+![Far minus near is −0.21 in cultivated soil, +0.64 in grassland and −0.24 in forest.](../../results/figures/public10.png){fig-alt="Far minus near is −0.21 in cultivated soil, +0.64 in grassland and −0.24 in forest."}
+
+## Test your reasoning {#reasoning}
+
+<div data-reasoning="10"></div>
+
+[Inspect the calculation](../../modules/public/reasoning.py) · [Compare all studies](../public-data.qmd)
+
+## Check your interpretation
+
+**Why keep the land uses separate?**
+
+::: {.callout-tip collapse="true"}
+## Biological interpretation
+
+Pooling conceals the reversal in grassland. Within grassland, observed OTUs also rise from 2,258 to 2,435. Richness and evenness can both affect the index. The six means cannot isolate a causal effect of distance or identify which organisms changed.
+:::
+
+## Source and reuse
+
+[Liu et al. (2022) · Table 2](https://pmc.ncbi.nlm.nih.gov/articles/PMC9082682/) · DOI 10.3389/fpls.2022.819661 · [Input TSV](../../modules/public/data/9082682.tsv) · CC BY
+
+[Source records and checksums](../../modules/public/sources.json) · [Extraction code](../../modules/public/extract.py)

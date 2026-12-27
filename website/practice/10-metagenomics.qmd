@@ -1,0 +1,55 @@
+---
+title: "Can two communities be identical and different?"
+subtitle: "Practice 10 · Microbiome and metagenomics"
+---
+
+<div class="gl-tools"></div>
+
+[Review the lesson](../modules/10-metagenomics.qmd) · [Practice index](../practice.qmd) · [Glossary](../glossary.qmd)
+
+## Hold composition fixed and let total quantity change
+
+S2 contains 40, 120 and 40 units of groups X, Y and Z. S3 contains 20, 60 and 20. Every quantity in S2 is exactly twice its counterpart in S3. Imagine two equal-volume drawings of a community with twice as many symbols in one drawing, but the same mix of colors.
+
+Compare the communities using this rule. Subtract corresponding values, take absolute values, add the three gaps, then divide by the sum of all six inputs. The result is zero for equal nonempty lists and reaches one when the two lists share no positive category.
+
+You can calculate it using the supplied amounts or after dividing each sample by its own total. Keep the same rule in both cases.
+
+## Make a prediction
+
+For S2 and S3, the absolute differences in the three groups are 20, 60 and 20 units. Divide their sum by the combined total of 300. Express the answer as a percentage to one decimal place.
+
+<div class="gl-number" data-practice="10" data-answer="33.3" data-hint="Use the absolute differences, then divide 100 by 300 and convert to a percentage."></div>
+
+::: {.callout-tip collapse="true"}
+## Worked calculation
+
+Using amounts, the distance is (20 + 60 + 20)/(200 + 100) = 1/3, or 33.3%. Both lists of shares are (0.2, 0.6, 0.2). Each absolute difference is zero. The distance between shares is therefore zero.
+:::
+
+## Read the result
+
+![S2 and S3 have zero distance after converting to shares and 33.33% distance on the invented amounts.](../../results/figures/practice10.png){fig-alt="S2 and S3 have zero distance after converting to shares and 33.33% distance on the invented amounts."}
+
+### Use a second pair to check your intuition
+
+Compare S1 and S3. Each sample totals 100. Their amount differences are 20, 20 and zero, giving 40/200 = 20%. Dividing both lists by 100 scales both the numerator and denominator equally, so the answer remains 20%.
+
+For S1 and S2 the distance changes from 33.33% to 20% after converting to shares. Which samples appear closest can therefore change when totals are discarded.
+
+**Biological interpretation.** The amount calculation uses known fictional quantities for equal volumes. Ordinary sequencing counts alone do not establish those quantities. A different number of reported reads can reflect how deeply each library was sampled. Do not infer an absolute microbial load from that difference. See [Vandeputte et al.](https://doi.org/10.1038/nature24460) for the importance of quantitative measurements.
+
+**Challenge.** If both samples were empty, the rule would divide by zero. Report that comparison as unavailable. An empty sample does not establish the same community composition as another empty sample.
+
+## Reproduce the comparison
+
+This exercise uses fictional data. In a full checkout with the course environment active, run the following from the project root. The first command is only needed if you have not built the course tables.
+
+```bash
+python scripts/run_lessons.py --require-r
+python modules/practice/run.py 10
+```
+
+[Input · community](../../results/tables/community.tsv) · [Result table](../../results/tables/practice10.tsv) · [Calculation](../../modules/practice/run.py) · [Plotting code](../../modules/practice/figures.py)
+
+[Back to Microbiome and metagenomics](../modules/10-metagenomics.qmd) · [All exercises](../practice.qmd)

@@ -1,0 +1,69 @@
+---
+title: "Which labels could have changed?"
+subtitle: "Statistics 3 of 6 · Exact tests and pairing"
+---
+
+<div class="gl-tools"></div>
+
+[Statistics guide](modules/04-statistics.qmd) · [Glossary](glossary.qmd) · [Reading list](papers.qmd)
+
+
+A permutation test is a comparison with a set of alternative assignments. Most of the reasoning happens before you calculate a P value. You need to decide which assignments could have occurred and how much weight each should receive.
+
+In a documented randomized experiment, you might know exactly how units received treatment. Under a sharp null of no effect on any unit, each unit would give the same outcome whichever label it received. You could hold the observed outcomes fixed and reproduce the assignment rule. In an observational comparison there may be no such rule. A label permutation can instead use an assumption about how observations are distributed under a null model. Equal means alone do not guarantee that assumption.
+
+The library table here is fictional and deliberately separated. We use the first kind of calculation as a hypothetical model. The labels were never actually randomized.
+
+## Play through the entire experiment
+
+Write 1, 2, 3 and 4 on separate cards. Choose exactly two for the first group. We will report the first mean minus the second. A choice of 1 and 4 gives the same mean as the remaining 2 and 3. A choice of 3 and 4 gives a gap of two.
+
+<div class="gl-lab" data-lab="cards"></div>
+
+![Six assignments and their differences. The two middle assignments produce the same value, zero.](../results/figures/stats07.png){fig-alt="The six possible first pairs give differences of minus two, minus one, zero, zero, plus one and plus two."}
+
+**Try to predict the result.** For an observed gap of one, the two-sided test counts every assignment with an absolute gap of at least one. There are four, giving 4/6. If the gap is zero, all six qualify. A tie counts because the question says “at least as far.” Changing that to “strictly farther” could produce an apparent zero even when the observed assignment is possible.
+
+Two zeroes in the plot are separate assignments. If you collapsed the possible values to −2, −1, 0, 1 and 2 and gave each equal probability, zero would get a weight of 1/5 instead of 2/6. The experimental rule gives weight to assignments. Repeated numerical outcomes inherit that weight.
+
+## Move to twelve cards
+
+For twelve distinct libraries we choose six to carry the treated label. There are twelve choices for the first library, eleven for the second, and so on until six are chosen. That counts the same group repeatedly because the order of the six selections does not matter. Divide by the number of ways to reorder those six entries.
+
+> (12 × 11 × 10 × 9 × 8 × 7) / (6 × 5 × 4 × 3 × 2 × 1) = 924.
+
+There is no extra factor of two. The first group has a name. Picking the complementary six as treated is already another assignment in the list. With a signed difference, switching both labels reverses the sign. The absolute difference remains unchanged.
+
+![All 924 assigned differences sorted from smallest to largest. The endpoints in red are the two most extreme assignments.](../results/figures/stats08.png){fig-alt="The differences rise from approximately minus 418 thousand reads to plus 418 thousand reads and pass through zero near the middle."}
+
+The largest six observations all have the treated label. This assignment maximizes the treated sum. Its complement minimizes it. There is no tie across the boundary between the sixth and seventh sorted observations. Exactly two assignments attain the observed absolute difference. The two-sided P value under the model is 2/924.
+
+**Implementation detail.** Let S be the sum of the six assigned treated values and T the total across all twelve. The mean difference is (2S − T)/6. The denominator is the same for every assignment. Compare the absolute integer numerators before dividing. This avoids breaking an exact tie because two decimal computations rounded differently.
+
+The [Python implementation](../modules/04_biological_statistics/run.py) generalizes the numerator for unequal group sizes. The independent [R check](../modules/04_biological_statistics/case.R) enumerates the six-member sums with the built-in combn function. Requiring both implementations to agree about the tail count is a stronger check than comparing a printed P value rounded to three decimals.
+
+## When the correct number of assignments is 64
+
+Now imagine a different experiment. Each of six donors contributes two matched measurements. Exactly one member of each pair receives each label, with independent fair randomization within pairs. Each pair has two possible assignments. There are 2 × 2 × 2 × 2 × 2 × 2 = 64 assignments.
+
+One way to compute the paired statistic is to subtract the two measurements for each donor and average the six differences. Swapping labels within one donor changes the sign of that donor's difference. A sign-flip calculation can reproduce this assignment rule. It would be inappropriate to infer a pairing from similar identifiers in the fictional QC table.
+
+![The smallest attainable two-sided tail fraction for two symmetric designs with no extra ties. The vertical axis is logarithmic.](../results/figures/stats09.png){fig-alt="With six units per group, the unrestricted minimum is 2 over 924. Six independent pairs give 2 over 64."}
+
+A logarithmic axis uses equal distances for equal ratios. A move from 0.1 to 0.01 has the same height as a move from 0.01 to 0.001. The plot compares the smallest possible values under the stated symmetry and uniqueness assumptions. Additional ties raise the minimum.
+
+**Biological interpretation.** Pairing can account for variation in baseline levels among donors. It also changes the possible label assignments. The method with a smaller theoretical minimum P value is not automatically better. Follow the actual design.
+
+## Distinguish exact enumeration from sampling
+
+For twenty observations in each group, choosing half of forty gives 137,846,528,820 assignments. Evaluating every assignment may be unnecessary. An approximation draws a subset of assignments using a documented sampling rule. Repeating that procedure can change the approximate result even for identical observations.
+
+When the observed assignment and B randomly sampled assignments are handled with the appropriate exchangeability conditions, a common calculation uses (b + 1)/(B + 1), where b counts sampled statistics at least as extreme as observed. That rule does not mean adding another observation to our complete list of 924. The full list includes the observed assignment already. [Hemerik and Goeman](https://doi.org/10.1007/s11749-017-0571-1) discuss why the sampling scheme matters.
+
+::: {.callout-tip collapse="true"}
+## Check yourself · What if two donors share a household?
+
+A household might have received treatment as a unit, or household membership might simply be a background variable. Ask how assignment happened and whether outcomes can be treated as independent across units. If treatment was assigned by household, independently permuting every donor can create assignments that were impossible in the experiment. A larger list of impossible arrangements does not make a test more exact.
+:::
+
+[Back to uncertainty](stats-uncertainty.qmd) · [Next · Filtering and multiple testing](stats-decisions.qmd)

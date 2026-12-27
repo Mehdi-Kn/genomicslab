@@ -1,0 +1,61 @@
+---
+title: "Does the comparison depend on a single donor?"
+subtitle: "Practice 09 · Single-cell transcriptomics"
+---
+
+<div class="gl-tools"></div>
+
+[Review the lesson](../modules/09-single-cell.qmd) · [Practice index](../practice.qmd) · [Glossary](../glossary.qmd)
+
+## Keep the donor as the unit
+
+Four fictional donors have marker-positive cell fractions of 80% and 20% in A, and 60% and 10% in B. Averages that weight donors equally give A = 50% and B = 35%. That difference of 15 percentage points sounds simple. How stable is its sign?
+
+On paper, make five rows. Keep everyone on the first row. On each later row, omit a different donor and calculate the two group averages again. Use the original within-donor percentages throughout. You are changing who is represented without changing the cell labels.
+
+| Omission | Mean for A | Mean for B |
+|---|---:|---:|
+| None | 50% | 35% |
+| A1 | 20% | 35% |
+| A2 | 80% | 35% |
+| B1 | 50% | 10% |
+| B2 | 50% | ? |
+
+## Make a prediction
+
+Remove donor B2 as a sensitivity check. Keep the two A donors equally weighted. What is A minus B in percentage points? Include the sign.
+
+<div class="gl-number" data-practice="09" data-answer="-10" data-hint="A averages 80% and 20%. B now consists of B1 alone at 60%. Subtract B from A."></div>
+
+::: {.callout-tip collapse="true"}
+## Worked calculation
+
+With B2 removed, B1 is the only remaining B donor. A minus B is 50 − 60 = −10 percentage points. The original difference was positive. A1 is the other omission that reverses the order, giving 20 − 35 = −15 percentage points.
+:::
+
+## Read the result
+
+![Omitting A1 or B2 reverses the ordering of the donor means. Omitting A2 or B1 keeps A higher.](../../results/figures/practice09.png){fig-alt="Omitting A1 or B2 reverses the ordering of the donor means. Omitting A2 or B1 keeps A higher."}
+
+### Resist the temptation to remove an influential donor
+
+A donor with an unusual value can have a large effect because the sample is small. This observation does not establish a quality problem. Write down a technical reason before excluding a donor from a primary analysis. Keep the all-donor summary available.
+
+**What this check cannot do.** Four overlapping omission scenarios do not give four independent experiments. A range of contrasts across these scenarios is not a confidence interval. In every omission one condition contains only a single remaining donor.
+
+**Biological interpretation.** The data show variation in marker-positive fractions within both groups. A shift in the balance of cell types and a change in marker detection within a cell type could both produce such variation. No molecular mechanism is identified here. [Squair et al.](https://doi.org/10.1038/s41467-021-25960-2) discuss the importance of representing biological replication in single-cell analyses.
+
+**Write one sentence.** “The equally weighted difference was +15 percentage points, and two of four single-donor omissions changed its sign.” That gives a reader more information than a direction alone.
+
+## Reproduce the comparison
+
+This exercise uses fictional data. In a full checkout with the course environment active, run the following from the project root. The first command is only needed if you have not built the course tables.
+
+```bash
+python scripts/run_lessons.py --require-r
+python modules/practice/run.py 09
+```
+
+[Input · cells](../../results/tables/cells.tsv) · [Result table](../../results/tables/practice09.tsv) · [Calculation](../../modules/practice/run.py) · [Plotting code](../../modules/practice/figures.py)
+
+[Back to Single-cell transcriptomics](../modules/09-single-cell.qmd) · [All exercises](../practice.qmd)

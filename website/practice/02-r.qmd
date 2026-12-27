@@ -1,0 +1,61 @@
+---
+title: "Why do two standard deviations disagree?"
+subtitle: "Practice 02 · R for biology"
+---
+
+<div class="gl-tools"></div>
+
+[Review the lesson](../modules/02-r.qmd) · [Practice index](../practice.qmd) · [Glossary](../glossary.qmd)
+
+## Resolve a reproducibility dispute
+
+Two analysts share a mean but get different spread estimates. Before blaming software, ask which quantity each analyst wanted. One described the complete list of six values. The other used the usual sample variance formula to estimate variability beyond a sample.
+
+Start with three invented numbers, 4, 5 and 6. Their mean is 5. The squared deviations are 1, 0 and 1. Dividing the total by three gives a mean squared deviation of two thirds. Dividing by two gives a sample variance of one.
+
+A standard deviation is the square root of a variance, so the two values are about 0.816 and 1. The units return to those of the original observation. For the control libraries, use thousands of reads to keep the calculation readable.
+
+## Make a prediction
+
+The six control values have a descriptive SD of 185.711844 thousand reads. What does R’s sample SD give in thousands of reads? Round to one decimal place.
+
+<div class="gl-number" data-practice="02" data-answer="203.4" data-hint="Multiply the descriptive SD by the square root of 6/5. The correction applies to variance before taking a square root."></div>
+
+::: {.callout-tip collapse="true"}
+## Worked calculation
+
+The squared deviations have the same sum. Changing the divisor from six to five multiplies the variance by 6/5. Take the square root of that ratio and multiply by 185.711844 to obtain 203.437132. Both calculations are valid descriptions when labeled appropriately.
+:::
+
+## Read the result
+
+![The control SD increases from 185.71 to 203.44 thousand reads when the divisor changes from six to five. Treated SD increases from 95.82 to 104.96.](../../results/figures/practice02.png){fig-alt="The control SD increases from 185.71 to 203.44 thousand reads when the divisor changes from six to five. Treated SD increases from 95.82 to 104.96."}
+
+### Check R directly
+
+Run these lines in R from the repository root. The division by 1,000 is applied before either calculation.
+
+```r
+x <- read.delim("results/tables/python_qc.tsv")
+v <- x$total_reads[x$group == "control"] / 1000
+c(descriptive = sqrt(mean((v - mean(v))^2)), sample = sd(v))
+```
+
+**Tip.** With one observation, the spread within that one-element list is zero. A sample SD with divisor n − 1 is undefined. Returning zero for both makes a single observation look more informative than it is.
+
+**Biological interpretation.** Both groups have the same number of libraries, so the same conversion applies to both. Controls still have greater spread under either formula. The calculation does not identify its source. Check processing records before interpreting that spread as variability among organisms.
+
+**Transfer question.** If one group had four libraries and the other six, would multiplying both descriptive SDs by the same factor still work? The four-library group needs √(4/3). See [Krzywinski and Altman](https://doi.org/10.1038/nmeth.2659) on making the meaning of error bars explicit.
+
+## Reproduce the comparison
+
+This exercise uses fictional data. In a full checkout with the course environment active, run the following from the project root. The first command is only needed if you have not built the course tables.
+
+```bash
+python scripts/run_lessons.py --require-r
+python modules/practice/run.py 02
+```
+
+[Input · python_qc](../../results/tables/python_qc.tsv) · [Input · r_group_summary](../../results/tables/r_group_summary.tsv) · [Result table](../../results/tables/practice02.tsv) · [Calculation](../../modules/practice/run.py) · [Plotting code](../../modules/practice/figures.py)
+
+[Back to R for biology](../modules/02-r.qmd) · [All exercises](../practice.qmd)

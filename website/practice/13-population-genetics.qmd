@@ -1,0 +1,53 @@
+---
+title: "What changes when two allele pools are combined?"
+subtitle: "Practice 13 · Population genetics"
+---
+
+<div class="gl-tools"></div>
+
+[Review the lesson](../modules/13-population-genetics.qmd) · [Practice index](../practice.qmd) · [Glossary](../glossary.qmd)
+
+## Draw copies in two different orders
+
+Imagine two bags, each containing ten tokens labeled X or Y. Bag A has two Y tokens, while bag B has eight. For the first experiment pick one bag with equal probability, then draw twice from that bag with replacement. For the second, combine the bags before drawing twice with replacement.
+
+For a bag with Y frequency p, the probability that two independent draws differ is 2p(1 − p). There are two ways to draw unlike copies, X then Y or Y then X.
+
+In experiment one, each bag gives 2 × 0.2 × 0.8 = 0.32. In experiment two, start by finding the Y frequency in the combined bag. These sampling experiments are idealized and refer to no actual human group.
+
+## Make a prediction
+
+At L1, Y frequencies are 0.2 and 0.8. What is pooled expected heterozygosity minus average within-group expected heterozygosity? Enter a proportion between zero and one.
+
+<div class="gl-number" data-practice="13" data-answer="0.18" data-hint="The expected value within either group is 0.32. Equal pooling gives a frequency of 0.5, then an expected value of 0.5."></div>
+
+::: {.callout-tip collapse="true"}
+## Worked calculation
+
+Ten of the twenty tokens are Y, so the pooled expectation is 2 × 0.5 × 0.5 = 0.50. Subtract 0.32 to obtain 0.18, or 18 percentage points. The original module reports the relative gap, 0.18/0.50 = 0.36. State which of the two quantities you calculated.
+:::
+
+## Read the result
+
+![At L1 the within-group expectation is 0.32 and the pooled expectation is 0.50. L2 shows no gap. At L3 the gap is 0.50.](../../results/figures/practice13.png){fig-alt="At L1 the within-group expectation is 0.32 and the pooled expectation is 0.50. L2 shows no gap. At L3 the gap is 0.50."}
+
+### Explain why the gap cannot be negative here
+
+For two equally weighted groups with frequencies p and q, expanding the products gives a useful shortcut. The pooled expectation minus the within-group average is (p − q)²/2. The square is nonnegative. At L1 this gives 0.6²/2 = 0.18. At L2 the two frequencies coincide, so the result is zero.
+
+**Biological interpretation.** At L3 neither group contains a sampled XY individual, yet the pooled expected heterozygosity is 0.5. Pooling changes the hypothetical draws. It does not change any observed genotype. Differences in allele frequencies alone cannot identify why groups differ. [Nei, 1973](https://doi.org/10.1073/pnas.70.12.3321) provides the background for partitioning diversity.
+
+**Challenge.** Replace p and q by 0.4 and 0.6. Their pooled frequency is still 0.5, but the gap falls to 0.2²/2 = 0.02. The same pooled expectation is compatible with very different within-group patterns.
+
+## Reproduce the comparison
+
+This exercise uses fictional data. In a full checkout with the course environment active, run the following from the project root. The first command is only needed if you have not built the course tables.
+
+```bash
+python scripts/run_lessons.py --require-r
+python modules/practice/run.py 13
+```
+
+[Input · population](../../results/tables/population.tsv) · [Result table](../../results/tables/practice13.tsv) · [Calculation](../../modules/practice/run.py) · [Plotting code](../../modules/practice/figures.py)
+
+[Back to Population genetics](../modules/13-population-genetics.qmd) · [All exercises](../practice.qmd)

@@ -1,30 +1,81 @@
 ---
 title: "Small variant discovery and annotation"
-subtitle: "Module 06 · Genomic analysis"
+subtitle: "Module 06 · What does half the evidence mean?"
 ---
 
-::: {.callout-note}
-## Planned module
-This page describes the intended curriculum. It does not claim that analyses, datasets or figures have been generated.
+<div class="gl-track" data-lesson="06"></div>
+
+<div class="gl-tools"></div>
+
+*Allow about 20 minutes · [Glossary](../glossary.qmd) · [Setup help](../setup.qmd) · [Course map](../learning-path.qmd)*
+
+
+## Are one out of two and five out of ten equally informative?
+
+**Before you start.** Complete module 05. Work from the project folder with the course environment active. You will calculate the fraction of observations supporting another DNA letter, recognize missing evidence and add a location label.
+
+Imagine comparing two copies of a book. A **single-nucleotide variant** is a one-letter difference at a position. The reference gives a comparison letter, abbreviated REF. ALT is another letter observed or proposed there. Neither label means healthy or harmful.
+
+We start with [invented counts](../../modules/genomics/run.py) at four positions on a new fictional reference. Coordinates start at 1. This example has only two possible letters per position and no real genome build. It illustrates evidence review after a candidate site has been proposed.
+
+## 1. Reconstruct a fraction
+
+```bash
+python modules/genomics/run.py 06
+cat results/tables/site_evidence.tsv
+```
+
+In the [site table](../../results/tables/site_evidence.tsv), position 1 has eight A observations and two G observations. Total depth is 8 + 2 = 10. Divide the two G observations by all ten to get 0.2, or 20%.
+
+**Biological interpretation.** This is the fraction of observations containing G. The table cannot tell us what percentage of cells carry G. Multiple observations may come from the same starting molecule.
+
+## 2. Compare equal fractions
+
+| Position | ALT observations | Total | ALT fraction |
+|---|---:|---:|---:|
+| 2 | 1 | 2 | 50% |
+| 3 | 0 | 0 | Undefined |
+| 4 | 5 | 10 | 50% |
+
+Imagine one extra observation matching REF at each of positions 2 and 4. The first fraction moves to 1/3, about 33%. The second moves to 5/11, about 45%.
+
+**Tip.** Keep the numerator and denominator beside the percentage. At position 3, the script writes `NA` because division by zero is undefined.
+
+**Biological interpretation.** Position 2 is more sensitive to a single observation. Neither 50% value proves the individual carries two different copies of the sequence. We have no information about measurement errors or how many copies are present.
+
+## 3. Add an annotation
+
+An **annotation** adds context. Our fictional feature `region_A` starts at 2 and ends at 3, including both endpoints. Find the two rows with that label. One has two observations and the other has none.
+
+**Biological interpretation.** A location can be annotated even when the sample provides no evidence at that site. Overlap alone says nothing about a change in gene function. This example does not call genotypes or predict clinical consequences.
+
+## Read the evidence
+
+![Positions 2 and 4 each have 50% alternate observations, but their depths are two and ten. NA at position 3 means no evidence.](../../results/figures/lesson06.png){fig-alt="Depths are 10, 2, 0 and 10. Alternative percentages are 20, 50, undefined and 50."}
+
+A table for one sample and a population frequency report have different denominators. [Danecek et al., 2011](https://doi.org/10.1093/bioinformatics/btr330) introduce the variant call format and the separation of site and sample information. The displayed teaching TSV is deliberately simpler than VCF. [Sims et al., 2014](https://doi.org/10.1038/nrg3642) discuss the effects of depth on detection.
+
+[Reproduce the figure](../../scripts/illustrate.py)
+
+## Practice
+
+Would a site with zero ALT observations and ten REF observations also be marked `NA`?
+
+::: {.callout-tip collapse="true"}
+## Check your answer
+No. Its observed fraction is 0/10 = 0. You have evidence from ten observations, although a rare alternative could still be missed.
 :::
 
-## Guiding question
+**Further reading.** Compare this exercise with the [NHGRI explanation of single nucleotide polymorphisms](https://www.genome.gov/genetics-glossary/Single-Nucleotide-Polymorphisms-SNPs). This table provides no population frequencies.
 
-How can variant calls be filtered and annotated responsibly?
+## Apply what you learned
 
-## Planned topics
+[Follow-up practical · How much can a single observation change a fraction?](../practice/06-variants.qmd)
 
-- VCF format, reference builds and normalization
-- Calling and filtering
-- Annotation with VEP
-- Validation and benchmark precision/recall
+[Try the interactive experiment](../public/06-variants.qmd#reasoning) · **Public data lab 06** · [Why are there more alleles than sites?](../public/06-variants.qmd)
 
-## Planned tools
+## Quick check
 
-bcftools, VEP, bedtools.
+<div class="gl-quiz" data-quiz="{&quot;question&quot;: &quot;No observations at a position. What is its alternate fraction?&quot;, &quot;options&quot;: [&quot;Undefined&quot;, &quot;0%&quot;, &quot;100%&quot;], &quot;answer&quot;: 0, &quot;why&quot;: &quot;The denominator is zero.&quot;}"></div>
 
-## Proposed practical format
-
-A small, clearly licensed public teaching dataset or a reproducibly simulated fixture will be selected, accompanied by documented parameters, source code, expected outputs, validation tests and scientific limitations. The practical is not available yet.
-
-[Next module: Long reads and structural variants](07-structural-variants.qmd)
+[Next · Larger changes](07-structural-variants.qmd)

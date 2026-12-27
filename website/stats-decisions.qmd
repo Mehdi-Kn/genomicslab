@@ -1,0 +1,73 @@
+---
+title: "How much did our choices change the answer?"
+subtitle: "Statistics 4 of 6 · Sensitivity and multiple comparisons"
+---
+
+<div class="gl-tools"></div>
+
+[Statistics guide](modules/04-statistics.qmd) · [Glossary](glossary.qmd) · [Reading list](papers.qmd)
+
+
+Suppose two people analyze the twelve fictional libraries. Both use correct arithmetic. One reports a gap of 418,333 reads. The other reports 304,167. Before deciding who made an error, ask each person to list the sample IDs in the analysis. The denominators reveal the difference.
+
+## Separate a flag from an exclusion
+
+A flag records that something merits review. An exclusion removes a record from a particular analysis. A correction changes a value because evidence identifies a mistake. These decisions have different consequences. Keeping the original row, a separate flag and a written reason lets a second analyst reconstruct them.
+
+In this exercise C02 has 980,000 reads and 89.9% Q30. C05 has 870,000 reads and 86.1% Q30. Both fall below the two illustrative thresholds. Both belong to the control group. If you remove them the control mean rises and the treated mean stays fixed.
+
+<div class="gl-lab" data-lab="filter"></div>
+
+Set the Q30 cutoff to 90 and move the minimum yield from one million to 1.4 million. Only C03 remains among the controls. You can still calculate a numerical difference using one control. You cannot estimate the usual within-control sample variance from that one observation. At 1.5 million no control remains, so even the mean difference becomes undefined.
+
+**Biological interpretation.** The records let us describe the selected libraries. They do not reveal why a library had low yield. If loss of material was itself related to the question of interest, exclusion could erase part of the pattern. A documented instrument malfunction would raise a different issue. The appropriate decision depends on what process you intend to describe.
+
+## Measure the influence of one record
+
+A leave-one-out analysis repeats the estimate after dropping each record in turn. It is a diagnostic. You are asking which observations matter most to the arithmetic. A large influence alone is no reason to remove a legitimate observation.
+
+![Each bar shows the change in the treated minus control mean when one named library is omitted.](../results/figures/stats10.png){fig-alt="C05 moves the contrast down by 56.7 thousand reads and C03 moves it up by 49.3 thousand. Most other changes are smaller."}
+
+You can derive the change without running twelve analyses. Suppose the group contains n observations with mean m. Their total is n times m. Remove an observation x. The new mean is (nm − x)/(n − 1). Subtract m and simplify. The change in the group mean is (m − x)/(n − 1).
+
+C05 is 283,333 reads below the control mean. Divide by the five remaining controls. The control mean increases by 56,667 reads, so the treated-minus-control difference falls by the same amount. Removing C03 has the opposite consequence. This sign check catches a common reporting error.
+
+**Try a prediction.** Which treated library will lower the difference most if removed? Look for the highest treated count, T04. Removing it lowers the treated mean by roughly 29,667 reads. Confirm the sign in the [influence table](../results/tables/influence.tsv).
+
+## Read a threshold curve
+
+![Libraries remaining as a read cutoff increases. This plot deliberately ignores Q30 to isolate the effect of one rule.](../results/figures/stats11.png){fig-alt="The control count starts falling at lower thresholds than the treated count. It reaches zero above 1.4 million reads."}
+
+The horizontal segments exist because the data are discrete. Raising a threshold from 1,010,000 to 1,020,000 changes nothing here. Raising it from 1,400,000 to 1,410,000 removes the last control. A measurement close to a cutoff can therefore determine whether a comparison is possible.
+
+The chart and the interactive control answer slightly different questions when the Q30 cutoff is active. To reproduce the chart, set the quality requirement to zero. Change one control at a time. That is a useful habit whenever several criteria operate together.
+
+**Reporting tip.** Include the count before filtering, number excluded for each reason, overlap between reasons and final count by group. Two libraries fail yield and two fail quality. Adding those failure counts gives four, but there are only two distinct flagged libraries.
+
+## Why trying many comparisons matters
+
+Now put the libraries aside. Imagine testing twenty independent hypotheses, all of which are true nulls. Suppose each test rejects with probability exactly 0.05 under its null. The chance of no rejection in one test is 0.95. For independent tests the chance of no rejection across twenty is 0.95 raised to the twentieth power. Subtract that from one. The chance of at least one rejection is about 64.2%.
+
+<div class="gl-lab" data-lab="family"></div>
+
+![A hypothetical independent family of true nulls with a 5% rejection probability per test. The dashed line marks the single-test probability.](../results/figures/stats12.png){fig-alt="The probability of at least one false rejection increases to about 64 percent at twenty tests and over 99 percent at one hundred."}
+
+The expected **number** of false rejections is twenty times 0.05, or one. That does not mean every experiment has exactly one. Some have none and others have several. The expected count and the probability of one or more are different summaries.
+
+Real features can be correlated. The multiplication rule in the illustration uses independence. The picture cannot predict the exact false alarm rate for a set of correlated genes. It helps explain why selecting the smallest P value after browsing a large table can be misleading.
+
+## Choose which error to control
+
+**Family-wise error rate** concerns the probability of at least one false rejection in a defined family. Holm's procedure orders the P values and compares the smallest to a stringent threshold, then relaxes the threshold as hypotheses are rejected. It can control family-wise error without requiring independence when the input P values are valid. The next lesson computes it by hand.
+
+**False discovery rate** concerns the expected fraction of false rejections among all rejections, counting the fraction as zero if there are no rejections. [Benjamini and Hochberg, 1995](https://doi.org/10.1111/j.2517-6161.1995.tb02031.x) introduced a widely used procedure under independence. Do not read a reported false discovery rate as the probability that a particular biological finding is false.
+
+The choice of family should be justified by the planned scientific claims. Renaming a comparison as primary after seeing the results does not remove the selection that occurred. Searching across thresholds, outcomes, exclusions and transformations can create additional choices beyond the tests in the final table.
+
+::: {.callout-tip collapse="true"}
+## Check yourself · Can a sensitivity result rescue a weak primary result?
+
+A sensitivity analysis may reveal that the conclusion depends on an assumption. Report the primary result, the alternative analysis and why the alternative was considered. If a surprising pattern emerged only after exploring choices, label it exploratory. Independent confirmation would address a different question from reusing the same data to select and confirm the pattern.
+:::
+
+[Back to label tests](stats-randomization.qmd) · [Next · A public case study](stats-plants.qmd)

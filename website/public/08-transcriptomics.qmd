@@ -1,0 +1,81 @@
+---
+title: "Which threshold recovers the drought result?"
+include-after-body:
+  - ../assets/drought-counts.html
+  - ../assets/drought.html
+  - ../assets/reasoning-data.html
+  - ../assets/reasoning.html
+subtitle: "Public data lab 08 · Supplement reproduction"
+---
+
+[All public studies](../public-data.qmd) · [Module 08](../modules/08-transcriptomics.qmd) · [Next study](09-single-cell.qmd)
+
+**Reproduction** · Published gene comparisons. [What can this establish?](../evidence.qmd)
+
+## What was measured?
+
+Xu and colleagues compared Arabidopsis plants after 6, 9, 12 and 15 days without watering to day 0. Each row is a gene–day comparison. A positive log2 fold change of one means double the estimated expression. A value of −1 means half.
+
+## Reproduce the calculation
+
+Start with all 31,089 listed comparisons in Supplementary Table 3. Keep absolute log2 fold change ≥ 1. Test adjusted P below 0.01 and 0.05 separately. For each cutoff count distinct target IDs across days. Local integer IDs preserve repeated targets without copying annotations.
+
+[Download results](../../results/tables/public08.tsv) · [Analysis code](../../modules/public/run.py) · [Run locally](../public-data.qmd#rebuild)
+
+![The methods and Figure 1C cutoff of 0.01 gives 28,454 rows and 12,523 genes, matching the reported gene count. The Results text’s 0.05 gives 13,250 genes, 727 more.](../../results/figures/public08.png){fig-alt="The methods and Figure 1C cutoff of 0.01 gives 28,454 rows and 12,523 genes, matching the reported gene count. The Results text’s 0.05 gives 13,250 genes, 727 more."}
+
+## Try the thresholds {#explorer}
+
+**Prediction** · If you require a fourfold change instead of a twofold change, will more than half the original genes remain? Keep adjusted P below 0.01 and change the second control from 1 to 2.
+
+```{=html}
+<form id="drought" hidden>
+  <div class="gl-settings">
+    <label>Adjusted P below
+      <select name="cutoff"><option>0.001</option><option>0.005</option><option selected>0.01</option><option>0.025</option><option>0.05</option></select>
+    </label>
+    <label>Minimum absolute log₂ change
+      <select name="effect"><option value="1" selected>1 (twofold)</option><option value="1.5">1.5 (≈2.83-fold)</option><option value="2">2 (fourfold)</option><option value="3">3 (eightfold)</option></select>
+    </label>
+  </div>
+  <output aria-live="polite"></output>
+  <label data-key="one_day">One day only <strong></strong><progress max="1"></progress></label>
+  <label data-key="repeated">Two or more days <strong></strong><progress max="1"></progress></label>
+  <label data-key="both_signs">Both directions across days <strong></strong><progress max="1"></progress></label>
+  <button type="button" class="btn btn-outline-secondary">Restore published settings</button>
+</form>
+```
+
+Each bar shows a fraction of all selected genes. The third bar counts a **subset** of the second. A gene above day 0 at one time and below day 0 at another contributes once to each of those two bars.
+
+::: {.callout-tip collapse="true"}
+## Check the prediction
+
+Yes. At fourfold, 6,991 of 12,523 genes remain, about 56%. At the original twofold cutoff, 3,553 genes pass on one day and 8,970 on multiple days. Of those recurring genes, 489 have both positive and negative changes relative to day 0. These are new counts from the supplement. They cannot distinguish a response to water loss from other changes over time.
+
+Try changing only adjusted P to 0.05 after resetting. The extra 727 genes illustrate why a threshold must be specified before interpreting the result.
+:::
+
+[All 20 settings as TSV](../../results/tables/drought_sensitivity.tsv) · [Calculation](../../modules/public/sensitivity.py)
+
+## Test your reasoning {#reasoning}
+
+<div data-reasoning="08"></div>
+
+[Inspect the calculation](../../modules/public/reasoning.py) · [Compare all studies](../public-data.qmd)
+
+## Check your interpretation
+
+**Why is the any-day bar shorter than the sum of four days?**
+
+::: {.callout-tip collapse="true"}
+## Biological interpretation
+
+A gene can respond on multiple days. The union counts it once even if its direction changes. More genes pass late in this time course, but duration and plant age also vary together. The supplement is preselected. We cannot estimate the full tested universe, recompute adjusted P values or infer drought tolerance from this list.
+:::
+
+## Source and reuse
+
+[Xu et al. (2023) · Supplementary Table 3 GSE202931 TAIR10 Araport11](https://pmc.ncbi.nlm.nih.gov/articles/PMC10387551/) · DOI 10.3389/fpls.2023.1220928 · [Input TSV](../../modules/public/data/t3.tsv) · CC BY
+
+[Source records and checksums](../../modules/public/sources.json) · [Extraction code](../../modules/public/extract.py)

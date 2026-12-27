@@ -3,10 +3,46 @@ title: "Linux and Bash"
 subtitle: "Module 01 · Foundations"
 ---
 
+<div class="gl-track" data-lesson="01"></div>
+
+<div class="gl-tools"></div>
+
+*Allow about 25 minutes · [Glossary](../glossary.qmd) · [Setup help](../setup.qmd) · [Course map](../learning-path.qmd)*
+
+
 ::: {.callout-note}
 ## Dataset
 All 12 sample records are fictional. The goal is computational practice, not biological inference.
 :::
+
+## Start here if you have never used a terminal
+
+Imagine a lab sends you a spreadsheet and asks which samples need a second look. Your first job is to understand what each number counts. [DNA sequencing](https://www.genome.gov/genetics-glossary/DNA-Sequencing) records the order of DNA letters. A **read** is one sequence reported by the instrument. A **library** is the prepared material that gets sequenced. The file here has one summary row per library. You will never need to open a million individual reads.
+
+Take C02. Its row contains two different measurements.
+
+| What you see | How to say it | What to ask |
+|---|---|---|
+| 980,000 reads | The machine returned 980,000 sequences | Did we get enough data for this exercise? |
+| 89.9% Q30 | About 899 of every 1,000 reported letters met the quality threshold | How confident was the instrument in the letters it reported? |
+
+The denominator changes from sequences to individual letters. You cannot multiply 980,000 by 89.9% to get a count of good reads. Even a single read can contain letters with different quality scores.
+
+**Try it on paper.** Which library has more reads, one with 980,000 reads at 89.9% Q30 or one with 900,000 at 99%? The first. The second has a higher fraction of high-quality letters. Keep both measurements in your report.
+
+### How to read the commands
+
+Open a terminal in the folder containing `README.md`. Bash is the program interpreting what you type. Run one block at a time. A TSV is a text table whose columns are separated by tabs. The slash in a path takes you into a folder.
+
+| Command or symbol | Meaning in this lesson |
+|---|---|
+| `pwd` and `ls` | Show your current folder and list its contents |
+| `head -n 5` | Display five lines including the header |
+| `wc -l` | Count newline characters, including the one after the header here |
+| `$3` inside awk | Take the third field of the current row |
+| `&&` inside the QC expression | Require both conditions to hold |
+
+If a command reports “No such file”, check `pwd` and `ls` before changing the command. The blocks below run from the project folder.
 
 ## Biological question
 
@@ -18,7 +54,9 @@ Which simulated sequencing libraries require review under a simple teaching QC r
 - Recognize TSV columns, headers, and the role of a shell pipeline.
 - Use conditional rules in `awk` and write a report without changing the input.
 
-## Inspect the input
+**Before you start.** Activate the course environment and work from the repository root. Python validates the shared input before Bash and R read it. The generator replaces the fictional TSV, so keep practice edits in a separate file.
+
+## 1. Inspect the input
 
 From the repository root:
 
@@ -30,12 +68,25 @@ wc -l datasets/synthetic/library_qc.tsv
 
 The columns are sample ID, fictional group, total reads, and Q30 percentage. The file has 12 data rows and one header. Q30 here indicates the simulated percentage of bases at or above that quality threshold.
 
-## Make an explicit QC rule
+**Biological interpretation.** A row represents a sequencing library. A library is a preparation of molecules for sequencing. Twelve libraries alone do not establish that twelve independent organisms were sampled.
+
+## 2. Check the structure before comparing numbers
+
+```bash
+python3 scripts/validate_qc.py
+awk -F '\t' 'NR > 1 {print $2}' datasets/synthetic/library_qc.tsv | LC_ALL=C sort | uniq -c
+```
+
+Expect six rows per group. Sort first because `uniq` counts adjacent runs. If validation fails, inspect the reported line before continuing. A string such as `invalid` can pass a numeric-looking comparison in awk when the comparison becomes alphabetical.
+
+**Biological interpretation.** Group balance is a bookkeeping check. Even perfectly balanced groups could have been sequenced on separate instruments, leaving instrument and group effects inseparable.
+
+## 3. Make an explicit QC rule
 
 For this exercise alone, a library passes if it has at least 1,000,000 reads **and** a Q30 percentage of at least 90. These are illustrative thresholds, not universal sequencing recommendations.
 
 ```bash
-awk 'BEGIN {FS=OFS="\t"}
+python3 scripts/validate_qc.py && LC_ALL=C awk 'BEGIN {FS=OFS="\t"}
 NR==1 {print $0,"qc_status"; next}
 {print $0, ($3>=1000000 && $4>=90) ? "PASS" : "REVIEW"}' \
   datasets/synthetic/library_qc.tsv
@@ -47,6 +98,18 @@ Execute the complete [shell script](../../modules/01_linux_and_bash/run.sh):
 bash modules/01_linux_and_bash/run.sh
 ```
 
+**Biological interpretation.** Read count measures yield. Q30 percentage summarizes base-call quality. Many reads can coexist with a low fraction of high-quality bases, so inspect both measurements.
+
+## 4. Trace each flag back to the input
+
+```bash
+awk -F '\t' '$5 == "REVIEW" {print $1, $3, $4}' results/tables/linux_qc.tsv
+```
+
+C02 has 980,000 reads and 89.9% Q30. C05 has 870,000 reads and 86.1% Q30. Compare the original values before rounding. Rounding 89.9% to a whole percent would hide one reason for review.
+
+**Biological interpretation.** Both flags occur in controls. Dropping them would selectively remove low-yield controls and change the group comparison in module 04.
+
 ## Verified result
 
 The executed Bash practical classified **10 PASS and 2 REVIEW** libraries. Inspect the [output TSV](../../results/tables/linux_qc.tsv). Samples C02 and C05 are flagged because they fall below both demonstration thresholds.
@@ -54,6 +117,14 @@ The executed Bash practical classified **10 PASS and 2 REVIEW** libraries. Inspe
 ## Think like a researcher
 
 A failing threshold asks for review; it does not prove that a sample must be removed. Real quality cutoffs depend on the assay, sequencing protocol, library characteristics and downstream question.
+
+## Read the evidence
+
+![Read yield and base quality for the same twelve fictional libraries. Dashed lines show the two teaching cutoffs. C02 and C05 lie below both.](../../results/figures/lesson01.png){fig-alt="Two dot plots flag C02 and C05 below one million reads and 90 percent Q30."}
+
+Quality scores express uncertainty about a reported letter. On the Phred scale a score of 30 corresponds to an estimated error probability of 10⁻³, about one in a thousand for a calibrated call at that score. Q30 percentage instead counts how many bases reached **at least** that score. A library with 90% Q30 therefore does not have a 10% measured error rate. [Ewing et al., 1998](https://doi.org/10.1101/gr.8.3.175) describe how base calls were evaluated against known sequences. [Chen et al., 2018](https://doi.org/10.1093/bioinformatics/bty560) discuss read-level quality summaries.
+
+[Reproduce the figure](../../scripts/illustrate.py)
 
 ## Practice
 
@@ -65,5 +136,15 @@ A failing threshold asks for review; it does not prove that a sample must be rem
 
 - [GNU awk manual](https://www.gnu.org/software/gawk/manual/)
 - [Bash reference manual](https://www.gnu.org/software/bash/manual/)
+
+## Apply what you learned
+
+[Follow-up practical · How much data would we keep?](../practice/01-linux.qmd)
+
+[Try the interactive experiment](../public/01-linux.qmd#reasoning) · **Public data lab 01** · [Who is still measured on day 21?](../public/01-linux.qmd)
+
+## Quick check
+
+<div class="gl-quiz" data-quiz="{&quot;question&quot;: &quot;A library passes the read cutoff but misses Q30. What happens?&quot;, &quot;options&quot;: [&quot;PASS&quot;, &quot;REVIEW&quot;, &quot;Delete it&quot;], &quot;answer&quot;: 1, &quot;why&quot;: &quot;Both criteria must pass. Review flags a library for investigation.&quot;}"></div>
 
 [Continue to R for biology](02-r.qmd)

@@ -1,0 +1,45 @@
+---
+title: "Why are there more alleles than sites?"
+include-after-body:
+  - ../assets/reasoning-data.html
+  - ../assets/reasoning.html
+subtitle: "Public data lab 06 · Table reproduction"
+---
+
+[All public studies](../public-data.qmd) · [Module 06](../modules/06-variants.qmd) · [Next study](07-structural-variants.qmd)
+
+**Reproduction** · Cohort counts. [What can this establish?](../evidence.qmd)
+
+## What was measured?
+
+A locus is a genomic address. An alternate allele is a version different from the reference. If two distinct alternatives occur at one address, that address contributes two alternate alleles. This GRCh38 catalog summarizes 3,202 samples.
+
+## Reproduce the calculation
+
+Use the cohort column. Add small deletion and insertion alleles to obtain 14,435,076 indels. Add the 111,048,944 single-nucleotide variants (SNVs). Compare with the total row. Equal horizontal distances on the log axis represent equal ratios.
+
+[Download results](../../results/tables/public06.tsv) · [Analysis code](../../modules/public/run.py) · [Run locally](../public-data.qmd#rebuild)
+
+![The three categories recover 125,484,020 distinct alternate alleles. SNVs account for 88.50% of them.](../../results/figures/public06.png){fig-alt="The three categories recover 125,484,020 distinct alternate alleles. SNVs account for 88.50% of them."}
+
+## Test your reasoning {#reasoning}
+
+<div data-reasoning="06"></div>
+
+[Inspect the calculation](../../modules/public/reasoning.py) · [Compare all studies](../public-data.qmd)
+
+## Check your interpretation
+
+**Can we subtract the 117,175,809 loci to count multiallelic sites?**
+
+::: {.callout-tip collapse="true"}
+## Biological interpretation
+
+The difference counts extra alternate alleles. A site with three alternatives adds two extras. The paper reports 7,676,044 multiallelic loci separately. Neither aggregate tells us how many variants any individual carries or which variants affect function.
+:::
+
+## Source and reuse
+
+[Byrska-Bishop et al. (2022) · Table 1 PRJEB55077 nstd206 GRCh38](https://pmc.ncbi.nlm.nih.gov/articles/PMC9439720/) · DOI 10.1016/j.cell.2022.08.004 · [Input TSV](../../modules/public/data/9439720.tsv) · CC BY 4.0
+
+[Source records and checksums](../../modules/public/sources.json) · [Extraction code](../../modules/public/extract.py)

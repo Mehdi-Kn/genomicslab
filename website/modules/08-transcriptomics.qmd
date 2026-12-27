@@ -3,28 +3,88 @@ title: "Bulk and small RNA transcriptomics"
 subtitle: "Module 08 · Multi-omics"
 ---
 
-::: {.callout-note}
-## Planned module
-This page describes the intended curriculum. It does not claim that analyses, datasets or figures have been generated.
+<div class="gl-track" data-lesson="08"></div>
+
+<div class="gl-tools"></div>
+
+*Allow about 30 minutes · [Glossary](../glossary.qmd) · [Setup help](../setup.qmd) · [Course map](../learning-path.qmd)*
+
+
+## Did the RNA signal change, or did we simply count more reads?
+
+**Before you start.** Review the library counts in module 01 and the group means in module 02. Use a terminal in the project folder with the course environment active. All observations in this lesson are fictional. The papers explain the methods and biology. They did not supply the example data.
+
+**What you will learn.** Convert counts to comparable rates, calculate a fold change, and explain why a change in relative RNA abundance needs biological context.
+
+## 1. Follow the molecule into the table
+
+A gene is a region of DNA whose information can be copied into RNA. A cell can make many RNA copies from one gene. The copies can also be broken down. A snapshot of RNA abundance therefore reflects both production and loss. In bulk RNA sequencing, material from many cells contributes to one library. A change can arise because individual cells contain more RNA from a gene, or because there are more cells of a type that already expresses it. See [Wang, Gerstein and Snyder, 2009](https://doi.org/10.1038/nrg2484).
+
+Small RNAs include microRNAs, short molecules that can guide regulatory proteins to target RNAs and reduce their expression. A microRNA count alone cannot identify which target was affected. [Bartel, 2018](https://doi.org/10.1016/j.cell.2018.03.006) reviews these mechanisms.
+
+Imagine four independently collected specimens, A1, A2, B1 and B2. For each we invent two separate libraries. One table follows a single bulk transcript feature and one follows a small RNA feature. Each library total includes many unlisted features. These are counts already assigned to features.
+
+**Biological interpretation.** A read is one measurement. The specimen provides the replicate for comparing groups. The second assay on A1 does not create another independent A specimen.
+
+## 2. Reproduce the example
+
+```bash
+python modules/advanced/run.py 08
+cat results/tables/rna.tsv
+```
+
+[rna table](../../results/tables/rna.tsv) · [Analysis source](../../modules/advanced/run.py) · [Figure source](../../scripts/illustrate.py)
+
+Read the first row aloud. A1 has 20 counts for the chosen bulk feature among 10,000 counts overall. Divide 20 by 10,000 and multiply by one million. That gives 2,000 **counts per million** (CPM). The million is a common scale. No additional molecules were measured.
+
+| Bulk sample | Feature | Library total | CPM |
+|---|---:|---:|---:|
+| A1 | 20 | 10,000 | 2,000 |
+| A2 | 60 | 20,000 | 3,000 |
+| B1 | 80 | 20,000 | 4,000 |
+| B2 | 180 | 30,000 | 6,000 |
+
+**Biological interpretation.** A1 and B1 differ fourfold in raw counts. B1 also has twice the library total. The share represented by this feature is twice as large.
+
+![Compare B1 with A1. Divide the fold change in the feature count by the fold change in the library total. The boxes on the right use CPM.](../../results/figures/concept08.png){fig-alt="Feature counts quadruple for bulk B1 versus A1 and double for small RNA. Both library totals double."}
+
+## 3. Compare specimens before averaging
+
+![Each bar represents one fictional library. Bulk counts per million double on average from A to B. Small RNA rates repeat across groups. The two panels use different scales.](../../results/figures/lesson08.png){fig-alt="Bulk CPM values are 2, 3, 4 and 6 thousand. Small RNA values are 10, 15, 10 and 15 thousand."}
+
+Average the two bulk CPMs in each group. A gives 2,500 and B gives 5,000. Dividing B by A gives 2. A base-two logarithm asks what power of two gives that ratio. Here the log2 fold change is +1. A ratio of one gives zero and a ratio of one half gives −1. A zero denominator needs explicit handling.
+
+Repeat for the small RNA. Raw counts average 20 in A and 40 in B. Both groups average 12,500 CPM. A larger raw count can result entirely from deeper sampling.
+
+**Biological interpretation.** The bulk feature occupies a larger share of its own library in B. The small RNA share is unchanged. These measurements do not establish a regulatory link between the two features.
+
+<div class="gl-lab" data-lab="rna"></div>
+
+## 4. Ask what normalization cannot recover
+
+Suppose a feature stays at 20 copies while all other molecules together rise from 80 to 180. Its share falls from 20% to 10%. A relative change can occur without any loss of this molecule. [Robinson and Oshlack, 2010](https://doi.org/10.1186/gb-2010-11-3-r25) explain the composition problem in RNA sequencing.
+
+**Analysis tip.** Label the comparison B divided by A. Record whether the same donors appear in both groups and whether processing batches coincide with group. A table containing one feature cannot estimate the full distribution of expression changes. [Love, Huber and Anders, 2014](https://doi.org/10.1186/s13059-014-0550-8) explain how count models use information across genes to estimate variability. This example computes descriptive rates only. It does not fit DESeq2, identify novel microRNAs or test thousands of hypotheses.
+
+**Biological interpretation.** Before claiming altered expression within a cell type, ask whether the tissue composition changed. Before claiming protein abundance changed, ask whether protein was measured.
+
+## Practice
+
+B2 has 180 feature counts. Imagine its library total was 60,000 instead of 30,000. Recalculate the group ratio.
+
+::: {.callout-tip collapse="true"}
+## Worked answer
+B2 becomes 3,000 CPM. B averages 3,500 CPM, so B/A is 1.4. The same numerator now supports a smaller relative difference.
 :::
 
-## Guiding question
+## Apply what you learned
 
-Which genes or miRNAs change across a controlled comparison?
+[Follow-up practical · Should a larger library count more?](../practice/08-transcriptomics.qmd)
 
-## Planned topics
+[Try the interactive experiment](../public/08-transcriptomics.qmd#reasoning) · **Public data lab 08** · [Which threshold recovers the drought result?](../public/08-transcriptomics.qmd)
 
-- Study design and counts
-- Normalization and differential expression
-- Small RNA discovery and quantification
-- Enrichment and multiplicity
+## Quick check
 
-## Planned tools
+<div class="gl-quiz" data-quiz="{&quot;question&quot;: &quot;Both count and library size double. What happens to CPM?&quot;, &quot;options&quot;: [&quot;Doubles&quot;, &quot;Stays the same&quot;, &quot;Halves&quot;], &quot;answer&quot;: 1, &quot;why&quot;: &quot;The ratio stays fixed when both terms scale equally.&quot;}"></div>
 
-DESeq2, miRDeep2, Bioconductor.
-
-## Proposed practical format
-
-A small, clearly licensed public teaching dataset or a reproducibly simulated fixture will be selected, accompanied by documented parameters, source code, expected outputs, validation tests and scientific limitations. The practical is not available yet.
-
-[Next module: Single-cell transcriptomics](09-single-cell.qmd)
+[Continue to Single-cell transcriptomics](09-single-cell.qmd)

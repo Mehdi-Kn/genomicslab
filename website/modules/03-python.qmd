@@ -3,6 +3,38 @@ title: "Python for biology"
 subtitle: "Module 03 · Foundations"
 ---
 
+<div class="gl-track" data-lesson="03"></div>
+
+<div class="gl-tools"></div>
+
+*Allow about 30 minutes · [Glossary](../glossary.qmd) · [Setup help](../setup.qmd) · [Course map](../learning-path.qmd)*
+
+
+## Start here if you have never written Python
+
+Imagine checking twelve rows with a pencil. You could put a tick beside each measurement that meets its cutoff. A library passes only when you see two ticks. A **function** writes down that rule once so every library receives the same check.
+
+| Reads | Q30 | Yield passes? | Quality passes? | Decision |
+|---:|---:|:---:|:---:|:---:|
+| 1,000,000 | 90.0% | Yes | Yes | PASS |
+| 999,999 | 100% | No | Yes | REVIEW |
+| 1,000,000 | 89.9% | Yes | No | REVIEW |
+| 980,000 | 89.9% | No | No | REVIEW |
+
+**Try it on paper.** What if you replaced `and` with `or`? The middle two rows would pass. That one word changes which libraries you investigate.
+
+### Translate the Python into plain English
+
+Type `python` at the terminal to open a Python session. Keep the same session for steps 1–4. Finish an indented block with a blank line at the interactive prompt. Use `exit()` before the Bash command in step 5.
+
+- A **dictionary** pairs names with values. Read `row["total_reads"]` as “look up the read count on this row”.
+- A **list** holds the rows in order. In Python the first row is `rows[0]`.
+- A **loop** repeats the indented instructions once per row. Indentation tells Python which lines belong together.
+- A **return value** is the answer a function gives back. Here it is a word you can count or save.
+- An **assertion** stops the example if a prediction fails. Silence after a successful assertion is expected.
+
+A cutoff is a decision you impose on a measurement. Two libraries a single read apart can receive different labels even though their biological material may be very similar.
+
 ## Biological question
 
 Can a reusable script identify simulated sequencing libraries that require review and make the result easy to audit?
@@ -13,10 +45,15 @@ Can a reusable script identify simulated sequencing libraries that require revie
 - Convert strings to numerical types and validate realistic ranges.
 - Separate reusable QC logic from file handling and plotting.
 
-## Parse a tab-separated table
+**Before you start.** Use the dataset from module 01. Run the Python examples in order in one interpreter from the repository root.
+
+## 1. Parse a tab-separated table
 
 ```python
 import csv
+from scripts.validate_qc import INPUT, read_libraries
+
+validated = read_libraries(INPUT)
 
 with open("datasets/synthetic/library_qc.tsv", newline="") as f:
     rows = list(csv.DictReader(f, delimiter="\t"))
@@ -26,9 +63,11 @@ for row in rows:
     row["q30_pct"] = float(row["q30_pct"])
 ```
 
-The conversion is necessary because the reader starts with text values. The full script rejects repeated IDs, unexpected groups and invalid read/Q30 ranges.
+Check that `rows == validated` evaluates to `True`. The production reader also checks the header and group sizes. The conversion is necessary because the reader starts with text values. The full script rejects repeated IDs, unexpected groups and invalid read/Q30 ranges.
 
-## Build a reusable function
+**Biological interpretation.** Q30 is expressed in percent. A proportion of 0.95 entered in place of 95 would pass a range check but describe a very different library. Verify units against the data dictionary.
+
+## 2. Build a reusable function
 
 ```python
 def assess(row, min_reads=1_000_000, min_q30=90):
@@ -39,7 +78,39 @@ def assess(row, min_reads=1_000_000, min_q30=90):
 
 The arguments make the decision rule configurable rather than hiding fixed cutoffs in an analysis pipeline.
 
-## Run
+**Biological interpretation.** Thresholds encode a decision about whether to investigate a library. Their suitability depends on the intended assay and downstream measurement.
+
+## 3. Test the boundary and separate the reasons
+
+```python
+assert assess(dict(total_reads=1_000_000, q30_pct=90)) == "PASS"
+for r in rows:
+    reasons = []
+    if r["total_reads"] < 1_000_000:
+        reasons.append("yield")
+    if r["q30_pct"] < 90:
+        reasons.append("quality")
+    if reasons:
+        print(r["sample_id"], reasons)
+```
+
+Both C02 and C05 print both reasons. Test each condition separately too. Try 999,999 reads at 100% Q30 and 1,000,000 reads at 89.9% Q30.
+
+**Biological interpretation.** A library can fail for yield alone or quality alone. Keeping the reasons separate helps identify which measurement warrants review.
+
+## 4. Stress-test the cutoff
+
+```python
+for cutoff in (1_000_000, 1_400_000, 1_500_000):
+    passed = [r["sample_id"] for r in rows if assess(r, min_reads=cutoff) == "PASS"]
+    print(cutoff, len(passed), passed)
+```
+
+Expect 10, 7 and 4 passing libraries. At 1.4 million, C03 passes exactly at the boundary. Keep the original threshold for the main report.
+
+**Biological interpretation.** At 1.5 million reads, no controls remain. A comparison restricted to passing libraries would be impossible. Record the decision rule before looking at group separation.
+
+## 5. Run
 
 ```bash
 python modules/03_python_for_biology/run.py
@@ -47,15 +118,25 @@ python modules/03_python_for_biology/run.py
 
 [Python source](../../modules/03_python_for_biology/run.py) · [Result table](../../results/tables/python_qc.tsv)
 
+**Biological interpretation.** Agreement across implementations checks that the same libraries are flagged. Both implementations share the same teaching assumptions and input.
+
 ## Verified output
 
-![QC for fictional sequencing libraries. Orange indicates review and teal indicates pass under both demonstration criteria.](../../results/figures/python_qc.png)
+![QC for fictional sequencing libraries. Orange indicates review and teal indicates pass under both demonstration criteria.](../../results/figures/python_qc.png){fig-alt="Ten libraries pass and C02 and C05 require review."}
 
 The Python and Bash practicals agree: 10 pass and 2 require review. The dashed line depicts only the read threshold; color includes both read count and Q30.
 
 ## Interpretation and limitations
 
 The sample values are invented. In real experiments, thresholds need justification and a flagged result may call for investigating metadata or read-level QC instead of exclusion.
+
+## Read the evidence
+
+![Under the same Q30 rule, a 1.5 million read threshold retains four treated libraries and no controls. The panels share a scale.](../../results/figures/lesson03.png){fig-alt="Passing counts at the three cutoffs are 4, 1, 0 controls and 6, 6, 4 treated libraries."}
+
+The identical rule has unequal consequences because the starting yields differ. A passing count cannot establish that a specific genomic region was adequately observed. [Sims et al., 2014](https://doi.org/10.1038/nrg3642) distinguish sequencing depth and coverage. Compare what can be inferred from our library summaries with the read-level information discussed by [Chen et al., 2018](https://doi.org/10.1093/bioinformatics/bty560).
+
+[Reproduce the figure](../../scripts/illustrate.py)
 
 ## Practice
 
@@ -67,5 +148,15 @@ The sample values are invented. In real experiments, thresholds need justificati
 
 - [Python CSV module](https://docs.python.org/3/library/csv.html)
 - [Matplotlib documentation](https://matplotlib.org/stable/users/index.html)
+
+## Apply what you learned
+
+[Follow-up practical · When does rounding reverse a QC decision?](../practice/03-python.qmd)
+
+[Try the interactive experiment](../public/03-python.qmd#reasoning) · **Public data lab 03** · [Can one petal identify a species?](../public/03-python.qmd)
+
+## Quick check
+
+<div class="gl-quiz" data-quiz="{&quot;question&quot;: &quot;Which operator requires both QC conditions?&quot;, &quot;options&quot;: [&quot;and&quot;, &quot;or&quot;, &quot;not&quot;], &quot;answer&quot;: 0, &quot;why&quot;: &quot;The and operator requires both comparisons to be true.&quot;}"></div>
 
 [Continue to biological statistics](04-statistics.qmd)

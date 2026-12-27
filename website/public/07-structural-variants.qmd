@@ -1,0 +1,45 @@
+---
+title: "Which structural changes dominate the catalog?"
+include-after-body:
+  - ../assets/reasoning-data.html
+  - ../assets/reasoning.html
+subtitle: "Public data lab 07 · Table reproduction"
+---
+
+[All public studies](../public-data.qmd) · [Module 07](../modules/07-structural-variants.qmd) · [Next study](08-transcriptomics.qmd)
+
+**Reproduction** · Cohort counts. [What can this establish?](../evidence.qmd)
+
+## What was measured?
+
+A structural variant can remove, duplicate, insert or rearrange a stretch of DNA. A locus contributes once under the study’s classification. This short-read cohort provides an empirical comparison for the long-read lesson.
+
+## Reproduce the calculation
+
+Sum deletions (DEL), duplications (DUP), multiallelic copy-number variants (mCNV), insertions (INS), inversions (INV), complex events (CPX) and translocations (CTX). Divide each by the sum. Read horizontal spacing as ratios on the log scale.
+
+[Download results](../../results/tables/public07.tsv) · [Analysis code](../../modules/public/run.py) · [Run locally](../public-data.qmd#rebuild)
+
+![The seven categories recover 173,366 loci. Deletions contribute 90,259 (52.06%) and insertions 49,693 (28.66%).](../../results/figures/public07.png){fig-alt="The seven categories recover 173,366 loci. Deletions contribute 90,259 (52.06%) and insertions 49,693 (28.66%)."}
+
+## Test your reasoning {#reasoning}
+
+<div data-reasoning="07"></div>
+
+[Inspect the calculation](../../modules/public/reasoning.py) · [Compare all studies](../public-data.qmd)
+
+## Check your interpretation
+
+**Does a larger deletion count prove better sensitivity?**
+
+::: {.callout-tip collapse="true"}
+## Biological interpretation
+
+Sensitivity needs an independent set of true events, including missed ones. Both the biology of the sampled genomes and detection limits shape a catalog. A long-read comparison would need a shared reference, matched regions and explicit matching rules.
+:::
+
+## Source and reuse
+
+[Byrska-Bishop et al. (2022) · Table 1 PRJEB55077 nstd206 GRCh38](https://pmc.ncbi.nlm.nih.gov/articles/PMC9439720/) · DOI 10.1016/j.cell.2022.08.004 · [Input TSV](../../modules/public/data/9439720.tsv) · CC BY 4.0
+
+[Source records and checksums](../../modules/public/sources.json) · [Extraction code](../../modules/public/extract.py)

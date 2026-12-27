@@ -1,0 +1,55 @@
+---
+title: "Should a larger library count more?"
+subtitle: "Practice 08 · Bulk and small RNA transcriptomics"
+---
+
+<div class="gl-tools"></div>
+
+[Review the lesson](../modules/08-transcriptomics.qmd) · [Practice index](../practice.qmd) · [Glossary](../glossary.qmd)
+
+## Compare one specimen with one recorded count
+
+Consider two bulk libraries in group A. A1 contributes 20 counts for a feature among 10,000 counts. A2 contributes 60 among 20,000. A2 is larger and the feature also occupies a larger share of that library.
+
+First calculate the rate within each specimen. A1 has 2,000 counts per million. A2 has 3,000. Their ordinary mean is 2,500 CPM. This gives each specimen half the total weight.
+
+Now imagine combining the counts before dividing. That gives A1 one third and A2 two thirds of the weight. Which direction should the combined value move?
+
+## Make a prediction
+
+Bulk A has 80 feature counts across 30,000 library counts. What is its pooled CPM, rounded to one decimal place? Enter digits without a thousands separator.
+
+<div class="gl-number" data-practice="08" data-answer="2666.7" data-hint="Divide 80 by 30,000 before multiplying by one million."></div>
+
+::: {.callout-tip collapse="true"}
+## Worked calculation
+
+The pooled rate is one million times 80/30,000, or 2,666.7 CPM. You can reconstruct it by taking one third of 2,000 and two thirds of 3,000. Both routes give the same pooled value. The shift toward A2 reflects its larger denominator.
+:::
+
+## Read the result
+
+![The bulk A mean is 2,500 CPM, compared with 2,666.67 after pooling. The two small RNA groups stay equal under both methods.](../../results/figures/practice08.png){fig-alt="The bulk A mean is 2,500 CPM, compared with 2,666.67 after pooling. The two small RNA groups stay equal under both methods."}
+
+### Follow the change into the group comparison
+
+Bulk B averages 5,000 CPM across specimens. Its pooled rate is 260 divided by 50,000 times one million, or 5,200 CPM. The B/A ratio therefore changes from 5,000/2,500 = 2 to 5,200/2,666.67 ≈ 1.95. No feature count was altered.
+
+The two small RNA groups have equal within-group rates and matching relative library sizes. Pooling increases both group summaries equally. Their ratio remains one. A change in the way we summarize a group need not change the comparison by the same amount.
+
+**Biological interpretation.** If a researcher wants a description of typical specimens, it matters whether a deeply sampled specimen dominates the result. If the question concerns the observed pool of counts, library-size weighting has a direct interpretation. Neither calculation estimates absolute RNA copies per cell.
+
+**Research note.** Keep the specimen-level table. Collapsing it into one total per condition discards the information needed to examine between-specimen variation. For the distinction between these descriptive rates and inference across biological replicates, revisit [Love et al.](https://doi.org/10.1186/s13059-014-0550-8).
+
+## Reproduce the comparison
+
+This exercise uses fictional data. In a full checkout with the course environment active, run the following from the project root. The first command is only needed if you have not built the course tables.
+
+```bash
+python scripts/run_lessons.py --require-r
+python modules/practice/run.py 08
+```
+
+[Input · rna](../../results/tables/rna.tsv) · [Result table](../../results/tables/practice08.tsv) · [Calculation](../../modules/practice/run.py) · [Plotting code](../../modules/practice/figures.py)
+
+[Back to Bulk and small RNA transcriptomics](../modules/08-transcriptomics.qmd) · [All exercises](../practice.qmd)

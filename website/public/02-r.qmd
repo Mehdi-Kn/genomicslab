@@ -1,0 +1,45 @@
+---
+title: "Does the supplement difference depend on dose?"
+include-after-body:
+  - ../assets/reasoning-data.html
+  - ../assets/reasoning.html
+subtitle: "Public data lab 02 · Reanalysis"
+---
+
+[All public studies](../public-data.qmd) · [Module 02](../modules/02-r.qmd) · [Next study](03-python.qmd)
+
+**Reanalysis** · Individual animal measurements. [What can this establish?](../evidence.qmd)
+
+## What was measured?
+
+ToothGrowth measures the length of odontoblasts, cells involved in forming dentin, in 60 guinea pigs. Vitamin C was supplied as orange juice (OJ) or ascorbic acid (VC). The measured response is cellular length, so report it in the dataset’s length units.
+
+## Reproduce the calculation
+
+Form six groups using both dose and supplement. Check that each contains ten animals. Within each dose, subtract the VC mean from the OJ mean. At 0.5 mg this gives 13.23 − 7.98.
+
+[Download results](../../results/tables/public02.tsv) · [Analysis code](../../modules/public/run.py) · [R data](../../modules/public/datasets.R) · [Run locally](../public-data.qmd#rebuild)
+
+![The OJ minus VC differences are 5.25, 5.93 and −0.08 at 0.5, 1 and 2 mg per day, respectively.](../../results/figures/public02.png){fig-alt="The OJ minus VC differences are 5.25, 5.93 and −0.08 at 0.5, 1 and 2 mg per day, respectively."}
+
+## Test your reasoning {#reasoning}
+
+<div data-reasoning="02"></div>
+
+[Inspect the calculation](../../modules/public/reasoning.py) · [Compare all studies](../public-data.qmd)
+
+## Check your interpretation
+
+**Does the last bar establish equivalent biological responses?**
+
+::: {.callout-tip collapse="true"}
+## Biological interpretation
+
+No. The two observed means are close. Equivalence requires a prespecified biologically acceptable difference and an uncertainty interval. Averaging over doses would obscure how the contrast changes. A formal interaction analysis would ask how precisely the differences themselves are estimated.
+:::
+
+## Source and reuse
+
+[R datasets 4.5.3 · ToothGrowth](https://stat.ethz.ch/R-manual/R-devel/library/datasets/html/ToothGrowth.html) · Part of R (GPL-2 or GPL-3), observations read locally
+
+[Source records and checksums](../../modules/public/sources.json) · [Extraction code](../../modules/public/extract.py)

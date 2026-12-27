@@ -19,3 +19,68 @@ pre.sourceCode { border-radius: 10px; }
 div.callout { border-radius: 8px; }
 .sidebar-item .sidebar-item-text { font-size:.9rem; }
 @media(max-width:600px) { .hero { padding:1.3rem; } .hero .btn { margin:.2rem 0; } }
+
+/* Reader controls and self-contained examples */
+html.gl-large {font-size:119%}
+.gl-lab,.gl-quiz,.gl-track,.gl-tools {font-family:system-ui,sans-serif;font-size:.94rem}
+.gl-lab,.gl-quiz {padding:1.15rem 1.35rem;border:1px solid #c5deda;border-radius:14px;margin:1.6rem 0;background:#f4faf8;color:#183746}
+.gl-lab:empty,.gl-quiz:empty {display:none}
+.gl-lab>strong,.gl-quiz>strong {display:block;font-size:1.08rem;margin-bottom:.6rem}
+.gl-lab label {display:block;margin:.8rem 0}
+.gl-lab label b {float:right;color:#00675f}
+.gl-lab input {width:100%;accent-color:#00675f;display:block;cursor:pointer;min-height:2rem}
+.gl-result {padding:.9rem;background:white;border-left:4px solid #007269;margin:.9rem 0}
+.gl-result strong {font-size:1.1rem}
+.gl-gauge {height:.45rem;background:#dce6eb;margin-bottom:.8rem}
+.gl-gauge div {height:100%;background:#08746e}
+.gl-btn, .gl-download {display:inline-block;background:#fff;border:1px solid #91bdb6;color:#075d58;font-size:.87rem;border-radius:.45rem;padding:.38rem .68rem;margin:.2rem .3rem .2rem 0;font-weight:600}
+.gl-btn:hover,.gl-download:hover {background:#d7eeea;color:#06463f}
+.gl-btn:focus-visible,input:focus-visible,summary:focus-visible {outline:3px solid #9c4e19;outline-offset:3px}
+.gl-track,.gl-tools {display:flex;align-items:center;flex-wrap:wrap;gap:.5rem;margin:.6rem 0}
+.gl-track progress {accent-color:#08756f;max-width:9rem}
+.gl-done::before {content:"✓ ";color:#08756f}
+.gl-terms details {padding:.8rem .5rem;border-bottom:1px solid #c5deda}
+.gl-terms summary {cursor:pointer;font-weight:700}
+.gl-terms p {margin:.65rem 0 0}
+#gl-search {border:1px solid #909d9c;border-radius:8px;display:block;width:100%;padding:.7rem;margin:.5rem 0}
+.gl-quiz p {margin:.65rem 0 0}
+#quarto-document-content figure {margin:1.6rem 0}
+#quarto-document-content figcaption {font-size:.95rem;line-height:1.5}
+@media(max-width:700px) {
+  main table {display:block;overflow:auto}
+  .gl-lab,.gl-quiz {padding:1rem}
+  .gl-btn {min-height:44px}
+  main {overflow-wrap:anywhere}
+}
+@media print {
+  .gl-track,.gl-tools,.gl-btn,.gl-download,.gl-quiz,.gl-lab input,.gl-gauge {display:none!important}
+  figure,.gl-result,tr {break-inside:avoid}
+  .collapse:not(.show) {display:block!important}
+}
+.gl-number,.gl-record {padding:1rem 1.15rem;background:#f1f8f6;color:#163848;border:1px solid #b4d8d1;border-radius:12px;margin:1.1rem 0}
+.gl-number label {display:block;font-weight:650;margin-bottom:.35rem}
+.gl-number input {border:1px solid #64938d;border-radius:7px;padding:.36rem .55rem;width:min(11rem,100%);margin-right:.4rem;background:white;color:#163848}
+.gl-number .gl-btn:first-of-type {background:#006d64;color:#fff}
+.gl-feedback:not(:empty) {margin:.6rem 0;font-weight:600}
+.gl-record {display:flex;align-items:center;gap:1rem;flex-wrap:wrap}
+.gl-record progress {accent-color:#08756f}
+@media print {.gl-number,.gl-record {display:none!important}}
+
+#drought { padding: 1.1rem; border: 1px solid #b5d4cd; border-radius: .75rem; background: #f5fbfa; }
+#drought .gl-settings { display: flex; gap: 1rem; flex-wrap: wrap; }
+#drought label, #drought output { display: block; margin-bottom: .85rem; }
+#drought select { display: block; padding: .4rem; margin-top: .3rem; border-radius: .3rem; }
+#drought output { font-weight: 700; color: #115952; }
+#drought strong { float: right; font-variant-numeric: tabular-nums; }
+#drought progress { display: block; width: 100%; accent-color: #146965; }
+#drought [data-key="both_signs"] progress { accent-color: #ab4928; }
+
+[data-reasoning] { padding: 1.15rem; border: 1px solid #a9d1c8; border-radius: .9rem; background: #f4faf8; color: #153f42; }
+[data-reasoning] label, [data-reasoning] output { display: block; font-weight: 650; }
+[data-reasoning] select { display: block; margin: .45rem 0; width: 100%; padding: .65rem; background: white; color: #163d41; border: 1px solid #688581; border-radius: .4rem; }
+[data-reasoning] output { margin: .9rem 0 1.25rem; padding: .7rem; border-left: 4px solid #17746a; background: #dfefeb; font-variant-numeric: tabular-nums; }
+[data-reasoning] legend { font-size: 1.08rem; font-weight: 650; }
+[data-reasoning] fieldset button { display: block; text-align: left; width: 100%; margin: .45rem 0; padding: .7rem; background: white; border: 1px solid #709d96; color: #124c48; border-radius: .45rem; }
+[data-reasoning] fieldset button:hover, [data-reasoning] button[aria-pressed=true] { color: white; background: #14665e; }
+[data-reasoning] details { margin-bottom: 1rem; }
+[data-reasoning] summary { font-weight: 650; cursor: pointer; }

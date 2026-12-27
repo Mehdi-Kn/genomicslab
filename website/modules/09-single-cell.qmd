@@ -3,28 +3,86 @@ title: "Single-cell transcriptomics"
 subtitle: "Module 09 · Multi-omics"
 ---
 
-::: {.callout-note}
-## Planned module
-This page describes the intended curriculum. It does not claim that analyses, datasets or figures have been generated.
+<div class="gl-track" data-lesson="09"></div>
+
+<div class="gl-tools"></div>
+
+*Allow about 25 minutes · [Glossary](../glossary.qmd) · [Setup help](../setup.qmd) · [Course map](../learning-path.qmd)*
+
+
+## Can pooling cells reverse a comparison between donors?
+
+**Before you start.** Complete module 08 and revisit the filtering example in module 04. Use a terminal in the project folder with the course environment active. All observations in this lesson are fictional. The papers explain the methods and biology. They did not supply the example data.
+
+**What you will learn.** Distinguish cells from independent donors, calculate two summaries and explain how sample recovery affects the conclusion.
+
+## 1. Zoom from tissue to cell
+
+A piece of tissue contains different cell types. Even cells of the same type can occupy different states, such as resting or actively dividing. Single-cell RNA sequencing tries to associate captured RNA molecules with individual cells. A barcode is a label used to group captured molecules. Some barcodes can represent an empty droplet or more than one cell. A gene with no recorded counts might have been missed during sampling. See [Luecken and Theis, 2019](https://doi.org/10.15252/msb.20188746).
+
+Here an imaginary lab has already labeled each retained cell positive or negative for a fictional marker. A marker is a measured feature used as a clue to state or identity. We have four donors and no gene names. A positive label carries no diagnosis.
+
+**Biological interpretation.** Cells from one donor share history and sample handling. Observing more cells helps describe that specimen. It does not recruit more donors.
+
+## 2. Reproduce the example
+
+```bash
+python modules/advanced/run.py 09
+cat results/tables/cells.tsv
+```
+
+[cells table](../../results/tables/cells.tsv) · [Analysis source](../../modules/advanced/run.py) · [Figure source](../../scripts/illustrate.py)
+
+| Donor | Retained cells | Positive | Within-donor share |
+|---|---:|---:|---:|
+| A1 | 10 | 8 | 80% |
+| A2 | 90 | 18 | 20% |
+| B1 | 90 | 54 | 60% |
+| B2 | 10 | 1 | 10% |
+
+Circle the two donors contributing 90 cells each. They dominate a pooled calculation. A2 has the lower percentage in A, while B1 has the higher percentage in B.
+
+**Biological interpretation.** Recovery can differ because of how much tissue was available, how readily cells separated or which cells survived quality checks. The retained count alone cannot tell you which explanation applies.
+
+![Each dot represents one captured cell. A2 and B1 each contribute nine times as many cells as the other donor in their group.](../../results/figures/concept09.png){fig-alt="Four donor rows show 8 of 10, 18 of 90, 54 of 90 and 1 of 10 positive cells."}
+
+## 3. Decide what should get one vote
+
+![Donors A1 and A2 differ by 60 percentage points. Pooling cells gives 26% versus 55%, while equal donor weights give 50% versus 35%.](../../results/figures/lesson09.png){fig-alt="Donor percentages of 80, 20, 60 and 10 give a higher mean for A although more pooled cells are positive in B."}
+
+**Question about a captured cell.** Pick one retained cell at random within A. There are 8 + 18 positives among 100 cells, giving 26%. In B the result is 55%. B exceeds A by 29 percentage points.
+
+**Question about a sampled donor.** Pick a donor with equal probability, then a cell within that donor. The mean is (80 + 20)/2 = 50% in A and (60 + 10)/2 = 35% in B. Now A exceeds B by 15 percentage points.
+
+**Biological interpretation.** The reversal is arithmetic. Different weights change which donor matters most. If the scientific question concerns differences between donors, treating all 200 cells as independent replicates would overstate the information available. [Squair et al., 2021](https://doi.org/10.1038/s41467-021-25960-2) examine this problem in differential expression.
+
+<div class="gl-lab" data-lab="donors"></div>
+
+## 4. Audit a quality rule before accepting a cell map
+
+Suppose someone discarded donors contributing fewer than 20 cells. Only A2 and B1 would remain. The comparison becomes 20% versus 60% with one donor per group. A donor-specific difference and a group difference are now impossible to distinguish.
+
+**How this relates to clustering.** A cluster groups cells by similarity in selected measurements. An embedding draws a simplified map of those similarities. If the labeling rule splits one state into two clusters, a count for either cluster can change even when no cell was gained or lost. Check whether each proposed cluster has cells from multiple donors and whether its markers agree. This summary contains no expression matrix, so no cluster or embedding was fitted.
+
+**Biological interpretation.** A marker-positive fraction can shift because a cell type becomes more common or because existing cells cross a marker threshold. Distinguishing these explanations requires additional measurements.
+
+## Practice
+
+If every donor contributed exactly 10 cells at the same four percentages, would the two methods still disagree?
+
+::: {.callout-tip collapse="true"}
+## Worked answer
+A would have 8 + 2 positives among 20 cells and B would have 6 + 1 among 20. Both summaries would give 50% and 35%. Equal cell counts remove the weighting difference. There are still only two donors per group.
 :::
 
-## Guiding question
+## Apply what you learned
 
-How do QC and clustering choices influence cell-state inference?
+[Follow-up practical · Does the comparison depend on a single donor?](../practice/09-single-cell.qmd)
 
-## Planned topics
+[Try the interactive experiment](../public/09-single-cell.qmd#reasoning) · **Public data lab 09** · [Do more reads reveal more genes?](../public/09-single-cell.qmd)
 
-- Cell and gene QC
-- Normalization, PCA and embeddings
-- Clustering and annotation
-- Batch effects and pseudoreplication
+## Quick check
 
-## Planned tools
+<div class="gl-quiz" data-quiz="{&quot;question&quot;: &quot;How many donors contribute to group A?&quot;, &quot;options&quot;: [&quot;2&quot;, &quot;10&quot;, &quot;100&quot;], &quot;answer&quot;: 0, &quot;why&quot;: &quot;A1 and A2 are the two donors. They contribute 100 cells in total.&quot;}"></div>
 
-Seurat, Scanpy.
-
-## Proposed practical format
-
-A small, clearly licensed public teaching dataset or a reproducibly simulated fixture will be selected, accompanied by documented parameters, source code, expected outputs, validation tests and scientific limitations. The practical is not available yet.
-
-[Next module: Microbiome and metagenomics](10-metagenomics.qmd)
+[Continue to Microbiome and metagenomics](10-metagenomics.qmd)

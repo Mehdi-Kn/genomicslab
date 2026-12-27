@@ -1,0 +1,25 @@
+---
+title: "Reading list"
+bibliography: assets/references.bib
+nocite: |
+  @*
+---
+
+[Download 30 references in BibTeX](assets/references.bib) · [Glossary](glossary.qmd) · [Course map](learning-path.qmd)
+
+Start with the biological question in the lesson. Read the paper’s abstract and identify the unit being studied. Look at one figure, write down the denominator, then check your interpretation against the methods. The papers provide background and methods. The course examples use separately constructed observations and the public R PlantGrowth dataset.
+
+## Suggested first papers
+
+- **Study design.** [Lazic et al.](https://doi.org/10.1371/journal.pbio.2005282) explain why counting measurements can overstate replication.
+- **Multiple comparisons.** [Holm, 1979](https://www.jstor.org/stable/4615733) presents the adjustment used in the [plant case study](stats-plants.qmd).
+- **Sequencing.** [Sims et al.](https://doi.org/10.1038/nrg3642) discuss coverage and depth.
+- **Single cells.** [Squair et al.](https://doi.org/10.1038/s41467-021-25960-2) examine the consequences of ignoring replication.
+- **Evolution.** [Felsenstein](https://doi.org/10.1111/j.1558-5646.1985.tb00420.x) introduces support from resampling.
+
+## DOI bibliography
+
+Article metadata from Crossref. The course also links to additional documentation and papers directly in the lessons.
+
+::: {#refs}
+:::

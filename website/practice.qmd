@@ -1,0 +1,82 @@
+---
+title: "Practice studio"
+subtitle: "One question for each lesson"
+---
+
+Try a calculation before looking at the figure. Each exercise gives you the original measurements, a hint, a worked solution and a question about biological interpretation. No installation is required for the browser exercises. Use the full checkout to run the code.
+
+**Using the printed book?** Complete pages 1–14 first. Then add 14 to the question number to find the worked answer.
+
+**How to enter an answer.** Type the number without units. If a question asks for a percentage, enter 50 for half. A percentage point is the difference between two percentages. Going from 50% to 60% is an increase of ten percentage points, or 20% relative to the starting value.
+
+<div class="gl-record"></div>
+
+Exercises are counted when you enter a correct answer. This record is separate from the lesson checklist. Only exercise numbers are saved locally. Use a consistent site address and browser to keep your progress.
+
+[Download the 13 comparison figures as SVG and PDF](../results/practice-figures.zip) · [Statistics figures](../results/statistics-figures.zip) · [Glossary](glossary.qmd)
+
+## Foundations
+
+**01 · [How much data would we keep?](practice/01-linux.qmd)**
+
+[Review Linux and Bash](modules/01-linux.qmd)
+
+**02 · [Why do two standard deviations disagree?](practice/02-r.qmd)**
+
+[Review R for biology](modules/02-r.qmd)
+
+**03 · [When does rounding reverse a QC decision?](practice/03-python.qmd)**
+
+[Review Python for biology](modules/03-python.qmd)
+
+**04 · [Can the conclusion survive review?](stats-review.qmd)**
+
+[Review Biological statistics](modules/04-statistics.qmd)
+
+## Genomic analysis
+
+**05 · [Which positions disappear as the depth requirement rises?](practice/05-ngs.qmd)**
+
+[Review NGS fundamentals](modules/05-ngs.qmd)
+
+**06 · [How much can a single observation change a fraction?](practice/06-variants.qmd)**
+
+[Review Small variant discovery and annotation](modules/06-variants.qmd)
+
+**07 · [Can two correct recall scores disagree?](practice/07-structural-variants.qmd)**
+
+[Review Long reads and structural variants](modules/07-structural-variants.qmd)
+
+## Multi-omics
+
+**08 · [Should a larger library count more?](practice/08-transcriptomics.qmd)**
+
+[Review Bulk and small RNA transcriptomics](modules/08-transcriptomics.qmd)
+
+**09 · [Does the comparison depend on a single donor?](practice/09-single-cell.qmd)**
+
+[Review Single-cell transcriptomics](modules/09-single-cell.qmd)
+
+**10 · [Can two communities be identical and different?](practice/10-metagenomics.qmd)**
+
+[Review Microbiome and metagenomics](modules/10-metagenomics.qmd)
+
+**11 · [Did the shape change or just the coordinate frame?](practice/11-proteins.qmd)**
+
+[Review Structural bioinformatics](modules/11-proteins.qmd)
+
+## Research engineering
+
+**12 · [Where did the spare worker time go?](practice/12-workflows.qmd)**
+
+[Review Reproducible workflows and HPC](modules/12-workflows.qmd)
+
+## Advanced genomics
+
+**13 · [What changes when two allele pools are combined?](practice/13-population-genetics.qmd)**
+
+[Review Population genetics](modules/13-population-genetics.qmd)
+
+**14 · [Can support rise without gaining a single vote?](practice/14-evolution.qmd)**
+
+[Review Evolutionary and comparative genomics](modules/14-evolution.qmd)

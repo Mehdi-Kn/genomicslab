@@ -1,0 +1,119 @@
+---
+title: "Three groups of plants, three comparisons"
+subtitle: "Statistics 5 of 6 · A public data case study"
+---
+
+<div class="gl-tools"></div>
+
+[Statistics guide](modules/04-statistics.qmd) · [Glossary](glossary.qmd) · [Reading list](papers.qmd)
+
+
+You are reviewing a one-sentence report. “The second treatment increased plant growth because P was smaller than 0.05.” What can you verify? What would you ask the author to change?
+
+Here we leave the synthetic sequencing examples and use **PlantGrowth**, a public teaching dataset included with R. It contains thirty dry-weight measurements grouped under control and two treatment labels. This is an independent analysis of the available table. We have no experimental notebook or original study protocol.
+
+## 1. Read the source before interpreting the response
+
+Open the [R dataset documentation](https://stat.ethz.ch/R-manual/R-devel/library/datasets/help/PlantGrowth.html). It identifies the response as dried plant weight and names the groups ctrl, trt1 and trt2. The source is an example from Dobson's textbook. The documentation does not identify what treatments were used, a physical unit of weight, the species or the randomization scheme.
+
+A dry weight records an amount at measurement. A growth rate would require a change over a period of time. Two plants that end at the same weight could have begun at different weights or grown for different durations. It would be misleading to rename the outcome growth per day. It would also be misleading to supply grams because that unit seems plausible.
+
+| What the table gives us | What a reviewer would still ask |
+|---|---|
+| Ten values per group | Were ten independent units assigned separately? |
+| A weight for each row | What physical unit and measurement protocol were used? |
+| Two treatment labels | What conditions did the labels represent? |
+| Group membership | Were groups randomized or blocked by location? |
+
+**Biological interpretation.** A difference in recorded dry weight is the result we can describe. The table alone cannot attribute that difference to a nutrient, environment, genotype or cellular mechanism.
+
+## 2. Reproduce the analysis in R and Python
+
+Run these commands from the project root in the activated environment. They use R's installed copy of the table. You do not need to download a separate CSV. The R script also checks the earlier synthetic example, so regenerate the synthetic input before running it.
+
+```bash
+python scripts/generate_data.py
+Rscript --vanilla modules/04_biological_statistics/case.R
+python modules/04_biological_statistics/case.py
+```
+
+[Read the R analysis](../modules/04_biological_statistics/case.R) · [Read the Python analysis](../modules/04_biological_statistics/case.py) · [Welch results](../results/tables/plant_welch.tsv) · [Exact results](../results/tables/plant_exact.tsv)
+
+R reads the data locally. Python asks the same R script for the two columns in memory, then computes a separate test. The two languages therefore work on the same records. Agreement in the descriptive contrast is a useful check of ordering and units. Agreement does not provide an independent replication of the underlying experiment.
+
+To examine the group sizes and means yourself, open R and enter the following.
+
+```r
+d <- datasets::PlantGrowth
+table(d$group)
+tapply(d$weight, d$group, mean)
+tapply(d$weight, d$group, sd)
+```
+
+The first function counts rows. The second and third split the weight column by group, then apply the requested summary separately. A common error is computing the overall mean first and then trying to recover group means. Once the group information is discarded, that shortcut is impossible.
+
+![Each point represents one recorded dry weight. Vertical ticks indicate means. Observations within and between groups can overlap.](../results/figures/stats13.png){fig-alt="Means are 5.032 for controls, 4.661 for treatment one and 5.526 for treatment two. Individual dry weights overlap."}
+
+**Read the plot slowly.** The treatment 2 mean is highest. Some control measurements exceed some treatment 2 measurements. These statements can both be true. A difference of group averages does not mean every treated individual is larger than every control. In a small plot, overlapping symbols can also obscure how many records are present. Use the count table to confirm the denominators.
+
+## 3. Define all three comparisons
+
+For this exercise, include every pairwise difference in one family. Subtract the second group mean from the first. To make the sign unambiguous, write out the arithmetic.
+
+| Comparison | Calculation | Difference |
+|---|---|---:|
+| Treatment 1 minus control | 4.661 − 5.032 | −0.371 |
+| Treatment 2 minus control | 5.526 − 5.032 | +0.494 |
+| Treatment 2 minus treatment 1 | 5.526 − 4.661 | +0.865 |
+
+One quick audit is to subtract the first difference from the second. The same control mean cancels, leaving 0.865. These three contrasts are related. You should not treat them as independent pieces of evidence.
+
+The following code recreates one Welch comparison. Supply treatment 2 first so the sign matches the table.
+
+```r
+treated <- d$weight[d$group == "trt2"]
+control <- d$weight[d$group == "ctrl"]
+fit <- t.test(treated, control, var.equal = FALSE)
+fit$conf.int
+fit$p.value
+```
+
+![Each segment is a separate, unadjusted 95% Welch interval. The vertical line represents a difference of zero.](../results/figures/stats14.png){fig-alt="Treatment one minus control crosses zero. Treatment two minus control begins just above zero. Treatment two minus treatment one spans 0.249 to 1.481."}
+
+Each interval uses an independent-group model and allows unequal variances. Its interpretation depends on assumptions including independence and the adequacy of a t approximation for these small groups. The treatment 2 versus control interval runs from about 0.005 to 0.983 recorded units. The lower endpoint lies very near zero. If both endpoints were rounded to one decimal, that lower bound would appear to be exactly zero. Keep enough digits to avoid changing the apparent conclusion.
+
+## 4. Apply Holm's adjustment by hand
+
+[Holm's procedure](https://www.jstor.org/stable/4615733) starts with the smallest P value. Multiply it by the number of hypotheses in the family, three. Multiply the next by two and the last by one. Take the running maximum of those products in sorted order, cap at one and return each answer to its original contrast. The running maximum prevents a larger raw P value from receiving a smaller adjusted value.
+
+| Sorted comparison | Raw Welch P | Multiplier | Adjusted P |
+|---|---:|---:|---:|
+| Treatment 2 minus treatment 1 | 0.00930 | 3 | 0.02790 |
+| Treatment 2 minus control | 0.04790 | 2 | 0.09580 |
+| Treatment 1 minus control | 0.25038 | 1 | 0.25038 |
+
+![Circles show raw P values and diamonds show Holm-adjusted values. The dashed line is a chosen family-wise threshold of 0.05.](../results/figures/stats15.png){fig-alt="Adjustment moves treatment two versus control from 0.0479 to 0.0958. Only treatment two versus treatment one remains below 0.05."}
+
+The apparent tension between the treatment 2 versus control interval and the adjusted P value has a simple explanation. The interval is pointwise. The adjusted decision accounts for three comparisons. The displayed intervals do not offer simultaneous 95% coverage of all three effects.
+
+**Biological interpretation.** The measured difference stays at 0.494 regardless of how many comparisons we report. What changes is the statistical evidence required to make a family of claims. An adjusted P value above 0.05 does not establish equality.
+
+## 5. Repeat the comparison with a different null model
+
+For each pair, Python considers all 184,756 ways to place twenty observations in two labeled groups of ten. Values are represented in hundredths so equal sums receive identical scores. The program treats repeated measurements as distinct records even when their weights match exactly.
+
+Treatment 2 versus control has 8,930 assignments at least as extreme as observed. Dividing by 184,756 gives approximately 0.04833. Holm adjustment across the three exact comparisons gives approximately 0.09667 for this pair. The largest contrast has 1,592 extreme assignments and an adjusted value near 0.02585.
+
+The label calculation relies on exchangeability under the null. The Welch comparison addresses equality of means under its own sampling assumptions. The two methods give similar decisions in this example. Selecting whichever method returns the smaller number would introduce another unreported choice.
+
+::: {.callout-tip collapse="true"}
+## Reviewer exercise · Rewrite the original claim
+
+A defensible summary could read as follows.
+
+“In the public PlantGrowth table, the mean recorded dry weight was 5.526 for treatment 2 and 5.032 for controls, with ten records in each group. The estimated difference was 0.494 recorded units, with a pointwise 95% Welch interval of 0.005 to 0.983. Across the three pairwise comparisons the Holm-adjusted P value was 0.0958 for this contrast. The source does not specify enough design detail to attribute the difference to a mechanism.”
+
+The reader can see the magnitude, uncertainty, comparison family and limit of interpretation. This wording leaves room for a meaningful difference without making a causal claim.
+:::
+
+[Back to multiple testing](stats-decisions.qmd) · [Next · Review a research claim](stats-review.qmd)

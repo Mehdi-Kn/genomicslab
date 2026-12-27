@@ -1,0 +1,45 @@
+---
+title: "What does an average seedling group represent?"
+include-after-body:
+  - ../assets/reasoning-data.html
+  - ../assets/reasoning.html
+subtitle: "Public data lab 13 · Reanalysis"
+---
+
+[All public studies](../public-data.qmd) · [Module 13](../modules/13-population-genetics.qmd) · [Next study](14-evolution.qmd)
+
+**Reanalysis** · Twenty seedling group summaries. [What can this establish?](../evidence.qmd)
+
+## What was measured?
+
+Post-fire Aleppo pine seedlings were sampled in groups beneath burned trees. Observed heterozygosity (Ho) summarizes how often two alleles differ within sampled individuals. Expected heterozygosity (He) uses allele frequencies under random pairing.
+
+## Reproduce the calculation
+
+Keep group 42b distinct from 42. Sum sample sizes across 20 groups, excluding the Total row. Subtract He from Ho within each group. Average the displayed values with one vote per group.
+
+[Download results](../../results/tables/public13.tsv) · [Analysis code](../../modules/public/run.py) · [Run locally](../public-data.qmd#rebuild)
+
+![The sample sizes recover 181 seedlings. In 13 groups Ho exceeds He. Equal-group means are 0.4330 and 0.4093, compared with 0.450 and 0.444 in the published Total row.](../../results/figures/public13.png){fig-alt="The sample sizes recover 181 seedlings. In 13 groups Ho exceeds He. Equal-group means are 0.4330 and 0.4093, compared with 0.450 and 0.444 in the published Total row."}
+
+## Test your reasoning {#reasoning}
+
+<div data-reasoning="13"></div>
+
+[Inspect the calculation](../../modules/public/reasoning.py) · [Compare all studies](../public-data.qmd)
+
+## Check your interpretation
+
+**Why might these values differ?**
+
+::: {.callout-tip collapse="true"}
+## Biological interpretation
+
+Groups have different sizes. Expected heterozygosity is also nonlinear in allele frequencies, so combining frequencies before calculation can change the result. The rounded summaries cannot recover every locus-level estimator. A positive difference alone cannot establish selection or a mating mechanism.
+:::
+
+## Source and reuse
+
+[Gershberg et al. (2016) · Table 1](https://pmc.ncbi.nlm.nih.gov/articles/PMC4847172/) · DOI 10.3389/fpls.2016.00549 · [Input TSV](../../modules/public/data/4847172.tsv) · CC BY
+
+[Source records and checksums](../../modules/public/sources.json) · [Extraction code](../../modules/public/extract.py)

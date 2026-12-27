@@ -1,0 +1,85 @@
+---
+title: "How big is the difference?"
+subtitle: "Statistics 2 of 6 · Effect size and uncertainty"
+---
+
+<div class="gl-tools"></div>
+
+[Statistics guide](modules/04-statistics.qmd) · [Glossary](glossary.qmd) · [Reading list](papers.qmd)
+
+
+Imagine a report that says “the result was significant.” You have no idea whether the reported difference was one read or one million reads. An **effect size** gives a magnitude. In this example the word effect labels a statistical contrast. The data do not establish a causal effect.
+
+Start with the same twelve fictional libraries. You need addition, subtraction and division. The square roots later in the lesson describe how independent sources of variation combine.
+
+## Make the subtraction traceable
+
+Work in thousands of reads to make the numbers easier to handle. The six control yields are 1,250, 980, 1,400, 1,110, 870 and 1,310. They sum to 6,920. The treated total is 9,430. Both denominators are six. You can subtract the totals first and divide the difference by six.
+
+> (9,430 − 6,920) / 6 = 418.333… thousand reads per library.
+
+That shortcut works because the group sizes are equal. After filtering leaves four controls and six treated libraries, compute each mean separately. Subtracting totals and dividing by a single group size would change the question.
+
+**Other ways to report magnitude.** Dividing the treated mean by the control mean gives 9,430/6,920, or roughly 1.363. Subtract one and multiply by 100 to get approximately 36.3% higher relative to the control mean. Reversing the comparison produces a different percentage because the denominator changes. Use a ratio only when the denominator has a meaningful, nonzero value.
+
+![Three choices for summarizing the libraries. Changing the summary or the included records changes the reported contrast.](../results/figures/stats03.png){fig-alt="The full mean difference is 418.3 thousand reads, median difference 380 thousand and passing-only mean difference 304.2 thousand."}
+
+The median uses the middle pair for each group. You can reconstruct it by sorting the values. The control middle pair averages 1,180 thousand and the treated middle pair averages 1,560 thousand. A comparison of medians may tell a useful story when a few values are unusually large. Choose the summary for the question, and describe the others as sensitivity checks.
+
+## Separate spread from precision
+
+Imagine a group with observations 4, 5 and 6. Their mean is 5. The deviations from that mean are −1, 0 and 1. Adding the deviations gives zero. Squaring them avoids the cancellation. Their squares sum to two. Divide by 3 − 1 to obtain the sample variance of one. Its square root is the **sample standard deviation**, or SD, of one.
+
+Why subtract one from the count? Once you calculate the sample mean, the deviations must add to zero. Knowing two of the three deviations fixes the third. The usual sample variance formula uses the remaining degrees of freedom. For independent observations with a common variance this gives an unbiased variance estimate.
+
+A **standard error**, or SE, describes variability of an estimator over hypothetical repetitions. For a mean of n independent observations with common variance, the SE is the population SD divided by the square root of n. In practice we often substitute the sample SD. In a two-group comparison we have two estimated means, each of which contributes uncertainty.
+
+![The two library-level standard deviations describe variation within groups. The standard error concerns a difference of means.](../results/figures/stats04.png){fig-alt="The controls have more variable yields than the treated group. The estimated standard error of the difference is about 93.5 thousand reads."}
+
+For independent groups, estimate the variance of each mean by squaring its SD and dividing by its number of observations. Add those two values and take the square root. The minus sign in the contrast does not make variances subtract. An unusually small control mean can move the difference upward just as an unusually large treated mean can.
+
+**What changes with pairing?** If both measurements come from the same donor, they may move together. Consider taking the difference within each donor first. Variation between these paired differences now matters. The independent-group formula above omits the covariance term and need not be appropriate.
+
+## Explore sample size without treating reads as replicates
+
+In the next example, imagine both groups have a known SD of 150,000 reads. The population model stays fixed while the number of independent libraries per group changes. This is a thought experiment separate from the actual SDs in the fictional table.
+
+<div class="gl-lab" data-lab="sample"></div>
+
+![For a shared SD of 150,000 reads, increasing each independent group from six to twenty-four halves the standard error.](../results/figures/stats05.png){fig-alt="The curve falls steeply at first and then flattens. At six per group the SE is 86.6 thousand, compared with 43.3 thousand at twenty-four."}
+
+Try doubling n from six to twelve. The SE is multiplied by 1/√2, about 0.707. To cut the SE in half you need four times the number of independent units under this model. Increasing the number of reads per existing library has no place in this particular calculation.
+
+**Biological interpretation.** If most variation is between donors, repeatedly measuring one donor addresses only part of the uncertainty. If instead a noisy instrument dominates, repeat measurements could be valuable. A variance model helps decide which source of variability the proposed additional data would address.
+
+## Construct an interval and name its assumptions
+
+The R exercise uses a [Welch calculation](https://doi.org/10.1093/biomet/34.1-2.28) that allows different group variances. It estimates the standard error as above, then approximates the degrees of freedom of a t distribution using the relative contributions of the two variance estimates. The effective degrees of freedom need not be a whole number.
+
+For readers checking the implementation, let u be the control sample variance divided by six and v the treated sample variance divided by six. The degrees of freedom are (u + v)² divided by (u²/5 + v²/5). Here the result is about 7.49. The 97.5th percentile of that t distribution is approximately 2.33. There is 2.5% in each tail of a central 95% reference interval.
+
+| Quantity | Approximate value in reads |
+|---|---:|
+| Estimated difference | 418,333 |
+| Estimated SE | 93,455 |
+| Margin, using unrounded inputs | 218,113 |
+| Lower endpoint | 200,221 |
+| Upper endpoint | 636,446 |
+
+![The central point is the observed difference. The horizontal segment is the illustrative Welch interval. The dashed line is an invented decision threshold.](../results/figures/stats06.png){fig-alt="The interval lies above zero but crosses the illustrative 300,000 read target."}
+
+The fictional data were hand-selected. The interval shows what the formula produces under an independent, approximately normal sampling model. It does not quantify real uncertainty about a sampled population here. Under repeated sampling with adequate assumptions, a well-calibrated 95% procedure would cover the population difference in about 95% of repetitions. The number 95% does not describe the fraction of individual libraries inside this interval.
+
+## Turn uncertainty into a decision question
+
+Suppose an extra 300,000 reads per library would matter to a particular budgeting decision. This threshold is invented. The point estimate clears it. The lower endpoint does not. Saying “the interval excludes zero” would leave the decision maker without the most relevant information.
+
+A careful statement would describe both facts. Under the illustrative model, the interval includes positive differences below the proposed target and others above it. Whether the difference is worth its cost requires information outside this table.
+
+::: {.callout-tip collapse="true"}
+## Check yourself · Why do my numbers differ by one?
+
+If you subtract 1,153,333 from 1,571,667, the answer is 418,334. Subtract the original unrounded means first. The exact contrast is 418,333 and one third. The apparent extra read came from rounding both group summaries in opposite directions. Keep numerical precision during calculations and round only the reported result.
+:::
+
+For additional examples of interval interpretation, see [Greenland et al., 2016](https://doi.org/10.1007/s10654-016-0149-3). [Return to design](stats-design.qmd) · [Next · Label assignments](stats-randomization.qmd)

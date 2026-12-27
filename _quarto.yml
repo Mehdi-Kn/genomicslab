@@ -5,7 +5,28 @@ project:
     - index.qmd
     - website/*.qmd
     - website/modules/*.qmd
+    - website/practice/*.qmd
+    - website/public/*.qmd
   resources:
+    - modules/public/*.py
+    - modules/public/*.R
+    - modules/public/*.sh
+    - modules/public/*.json
+    - modules/public/evidence.tsv
+    - modules/public/data/*.tsv
+    - modules/practice/run.py
+    - modules/practice/figures.py
+    - results/practice-figures.zip
+    - website/assets/references.bib
+    - modules/04_biological_statistics/case.R
+    - modules/04_biological_statistics/case.py
+    - modules/04_biological_statistics/atlas.py
+    - results/statistics-figures.zip
+    - modules/advanced/run.py
+    - scripts/illustrate.py
+    - modules/genomics/run.py
+    - scripts/validate_qc.py
+    - scripts/generate_data.py
     - datasets/synthetic/library_qc.tsv
     - modules/01_linux_and_bash/run.sh
     - modules/02_r_for_biology/run.R
@@ -22,6 +43,8 @@ website:
         text: Home
       - href: website/learning-path.qmd
         text: Curriculum
+      - href: website/practice.qmd
+        text: Practice
       - href: website/setup.qmd
         text: Setup
       - href: website/outputs.qmd
@@ -33,7 +56,12 @@ website:
     search: true
     contents:
       - website/learning-path.qmd
+      - website/practice.qmd
+      - website/public-data.qmd
+      - website/evidence.qmd
       - website/setup.qmd
+      - website/glossary.qmd
+      - website/papers.qmd
       - section: "Foundations"
         contents:
           - text: "01 · Linux and Bash"
@@ -44,6 +72,14 @@ website:
             href: website/modules/03-python.qmd
           - text: "04 · Biological statistics"
             href: website/modules/04-statistics.qmd
+      - section: "Statistics in depth"
+        contents:
+          - website/stats-design.qmd
+          - website/stats-uncertainty.qmd
+          - website/stats-randomization.qmd
+          - website/stats-decisions.qmd
+          - website/stats-plants.qmd
+          - website/stats-review.qmd
       - section: "Genomic analysis"
         contents:
           - text: "05 · NGS fundamentals"
@@ -74,10 +110,11 @@ website:
             href: website/modules/14-evolution.qmd
   page-footer:
     left: "GenomicsLab · Original educational material"
-    right: "Synthetic results are not biological findings."
+    right: "Teaching examples · Synthetic exercises and public data"
 format:
   html:
     theme: flatly
+    include-after-body: website/assets/course.html
     css: website/assets/styles.css
     toc: true
     code-copy: true

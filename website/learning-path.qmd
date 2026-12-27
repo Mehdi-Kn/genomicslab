@@ -2,7 +2,13 @@
 title: "Learning path"
 ---
 
-Start with the four foundation lessons. Later tracks are in development. Population genetics and evolutionary genomics remain the final two modules.
+Start with the four foundation lessons. Then work through three genomic analysis exercises using fictional summary tables. Continue through multi-omics and reproducible workflows. Population genetics and evolutionary genomics remain the final two modules.
+
+<div class="gl-track" data-curriculum="all"></div>
+
+Use **Mark complete** on a lesson to track it here. Progress stays in this browser on the same site address. Use [Quarto preview](setup.qmd) to share progress across pages locally. No sign-in is required.
+
+**Short routes** · [Public data for every module](public-data.qmd) · [Practice studio](practice.qmd) · [First terminal session](modules/01-linux.qmd) · [Statistics without code](stats-design.qmd) · [Public data in R](stats-plants.qmd) · [Glossary](glossary.qmd) · [Papers](papers.qmd)
 
 ## Foundations
 
@@ -24,48 +30,48 @@ What does a permutation test reveal about a simulated difference in mean yield?
 
 ## Genomic analysis
 
-**[05 · NGS fundamentals](modules/05-ngs.qmd)** — Planned
+**[05 · NGS fundamentals](modules/05-ngs.qmd)** — Available
 
 How do read quality and alignment affect downstream evidence?
 
-**[06 · Small variant discovery and annotation](modules/06-variants.qmd)** — Planned
+**[06 · Small variant discovery and annotation](modules/06-variants.qmd)** — Available
 
 How can variant calls be filtered and annotated responsibly?
 
-**[07 · Long reads and structural variants](modules/07-structural-variants.qmd)** — Planned
+**[07 · Long reads and structural variants](modules/07-structural-variants.qmd)** — Available
 
 How does benchmark performance depend on SV type and size?
 
 ## Multi-omics
 
-**[08 · Bulk and small RNA transcriptomics](modules/08-transcriptomics.qmd)** — Planned
+**[08 · Bulk and small RNA transcriptomics](modules/08-transcriptomics.qmd)** — Available
 
-Which genes or miRNAs change across a controlled comparison?
+Did the RNA signal change, or did we simply count more reads?
 
-**[09 · Single-cell transcriptomics](modules/09-single-cell.qmd)** — Planned
+**[09 · Single-cell transcriptomics](modules/09-single-cell.qmd)** — Available
 
-How do QC and clustering choices influence cell-state inference?
+Can pooling cells reverse a comparison between donors?
 
-**[10 · Microbiome and metagenomics](modules/10-metagenomics.qmd)** — Planned
+**[10 · Microbiome and metagenomics](modules/10-metagenomics.qmd)** — Available
 
-How do microbial communities and functions differ across samples?
+Did a microbial group shrink, or did its neighbors grow?
 
-**[11 · Structural bioinformatics](modules/11-proteins.qmd)** — Planned
+**[11 · Structural bioinformatics](modules/11-proteins.qmd)** — Available
 
-How do sequence and structural comparisons inform functional hypotheses?
+Can two models agree in the middle and disagree at one end?
 
 ## Research engineering
 
-**[12 · Reproducible workflows and HPC](modules/12-workflows.qmd)** — Planned
+**[12 · Reproducible workflows and HPC](modules/12-workflows.qmd)** — Available
 
-How can one scale an analysis without losing provenance?
+Can another researcher regenerate the same four tables?
 
 ## Advanced genomics
 
-**[13 · Population genetics](modules/13-population-genetics.qmd)** — Planned
+**[13 · Population genetics](modules/13-population-genetics.qmd)** — Available
 
-What can genomic variation reveal about population structure, diversity and history?
+Can two groups have the same allele frequency but different genotypes?
 
-**[14 · Evolutionary and comparative genomics](modules/14-evolution.qmd)** — Planned
+**[14 · Evolutionary and comparative genomics](modules/14-evolution.qmd)** — Available
 
-How can comparative genomic evidence inform hypotheses about evolution?
+How much of a proposed evolutionary relationship depends on a few columns?

@@ -1,0 +1,60 @@
+---
+title: "Can two correct recall scores disagree?"
+subtitle: "Practice 07 · Long reads and structural variants"
+---
+
+<div class="gl-tools"></div>
+
+[Review the lesson](../modules/07-structural-variants.qmd) · [Practice index](../practice.qmd) · [Glossary](../glossary.qmd)
+
+## Decide who gets one vote
+
+A benchmark report claims that half the known events were recovered. A second report using the very same event IDs claims a recall of 62.5%. Before checking the code, write down what each report averaged.
+
+| Bin | True positives | Known events | Recall |
+|---|---:|---:|---:|
+| Deletions below 500 bp | 1 | 2 | 50% |
+| Deletions at least 500 bp | 1 | 1 | 100% |
+| Insertions below 500 bp | 1 | 1 | 100% |
+| Insertions at least 500 bp | 0 | 2 | 0% |
+
+The answer key contains six events, three of them recovered. Pooling the counts gives 3/6. This is often called micro-averaging. Averaging the four bin recalls is a form of macro-averaging.
+
+## Make a prediction
+
+The four size-by-type bins have recall of 50%, 100%, 100% and 0%. What is the mean when each bin receives equal weight?
+
+<div class="gl-number" data-practice="07" data-answer="62.5" data-hint="Add the four percentages and divide by four. A bin with one event has the same weight as a bin with two."></div>
+
+::: {.callout-tip collapse="true"}
+## Worked calculation
+
+The four percentages sum to 250. Divide by four to obtain 62.5%. The two perfect bins contain only one known event each. Equal-bin weighting gives each of those events one quarter of the total weight. In the pooled comparison each known event gets one sixth.
+:::
+
+## Read the result
+
+![Overall recall is 50% under equal event weighting and 62.5% under equal bin weighting. The underlying calls do not change.](../../results/figures/practice07.png){fig-alt="Overall recall is 50% under equal event weighting and 62.5% under equal bin weighting. The underlying calls do not change."}
+
+### Explain the discrepancy without picking a winner
+
+An event-weighted score describes a randomly selected known event in this particular benchmark. An equal-bin score asks what happens if you first select a bin uniformly, then select an event within that bin. Either question can be appropriate. Report the counts and the averaging rule so another researcher can reconstruct the score.
+
+**A failure case.** If the key contains no events in a bin, recall for that bin is undefined. Assigning zero would imply that an opportunity existed and was missed. Our script stops in that situation. A published benchmark should state how empty categories are handled.
+
+**Biological interpretation.** Different types of structural change can have different representation in a comparison set. A single pooled number can hide a complete miss for one type and size. This fictional table measures no instrument or software. Matching decisions are a separate source of variation discussed by [English et al.](https://doi.org/10.1186/s13059-022-02840-6).
+
+**Try a counterexample.** If each bin contained the same number of known events, pooled and equal-bin recall would coincide. Prove it by giving every fraction the same denominator.
+
+## Reproduce the comparison
+
+This exercise uses fictional data. In a full checkout with the course environment active, run the following from the project root. The first command is only needed if you have not built the course tables.
+
+```bash
+python scripts/run_lessons.py --require-r
+python modules/practice/run.py 07
+```
+
+[Input · benchmark](../../results/tables/benchmark.tsv) · [Input · events](../../results/tables/events.tsv) · [Result table](../../results/tables/practice07.tsv) · [Calculation](../../modules/practice/run.py) · [Plotting code](../../modules/practice/figures.py)
+
+[Back to Long reads and structural variants](../modules/07-structural-variants.qmd) · [All exercises](../practice.qmd)

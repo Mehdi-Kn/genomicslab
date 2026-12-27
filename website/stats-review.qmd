@@ -1,0 +1,101 @@
+---
+title: "Can the conclusion survive review?"
+subtitle: "Statistics 6 of 6 · Research practice and solutions"
+---
+
+<div class="gl-tools"></div>
+
+[Practice index](practice.qmd) · [Statistics guide](modules/04-statistics.qmd) · [Glossary](glossary.qmd) · [Reading list](papers.qmd)
+
+
+You have two analyses in front of you. One produces a very small P value from fictional library counts. The other compares dry weights in a real public teaching dataset whose design is only partly documented. Which result is more credible?
+
+That question cannot be answered by sorting the P values. Credibility depends on the link between the observations, the method and the claim. Here you will practice making that link explicit.
+
+## Build an evidence table
+
+Start with the study you understand least well. Set a timer for five minutes. Fill in only statements that another person could verify from the files. An empty cell is a useful sign that a question remains unresolved.
+
+| Review question | Fictional libraries | Public PlantGrowth data |
+|---|---|---|
+| What occupies one row? | A simulated library | A recorded plant dry weight with a group label |
+| Where did the data come from? | Twelve deliberately chosen records | R datasets package, citing Dobson |
+| What is the outcome? | Number of reads | Dry weight in unspecified units |
+| What is the comparison? | Treated minus control | Three pairwise differences |
+| Which assumption is fragile? | Actual random assignment never took place | Independent assignment is not documented in the brief source |
+| What can we reproduce? | All numbers and label assignments | Calculations on the supplied table |
+| What can we not recover? | A real biological effect | Treatment identity, mechanism and full design |
+
+**Look for a category error.** A code review can establish that the script correctly implements the stated calculation. A study review considers whether that calculation supports the scientific question. Running the calculation twice adds confidence in implementation. It cannot reconstruct missing experimental records.
+
+## Practice 1 · Find the silent denominator change
+
+An analyst writes, “Both groups had six libraries, and after QC the average difference was 304,167 reads.” A reviewer thinks that sentence is accurate because the initial input contains six rows per group.
+
+1. Identify what is numerically correct.
+2. Identify what a reader could misunderstand.
+3. Supply one additional sentence that resolves the ambiguity.
+
+::: {.callout-tip collapse="true"}
+## Worked solution
+The original group sizes and the filtered contrast are both accurate. They refer to different sets of observations. The report should give the final denominators next to the filtered estimate. For example, “After excluding C02 and C05 under the illustrative rule, the four retained controls and six treated libraries differed in mean yield by 304,167 reads, treated minus control.” Include the unfiltered 418,333-read estimate as the primary result if that was the analysis plan.
+:::
+
+**Transfer to biology.** In a single-cell study the corresponding question might be how many donors remain after excluding low-recovery specimens. The number of cells alone does not answer it.
+
+## Practice 2 · Identify a mismatch between code and caption
+
+A figure caption calls its error bars “95% confidence intervals.” The plotting script computes the mean plus or minus one sample SD. The point estimates are correct. Does this matter?
+
+::: {.callout-tip collapse="true"}
+## Worked solution
+Yes. One sample SD describes spread around a sample mean. A confidence interval for a population mean uses a standard error and a reference distribution under stated assumptions. Relabel the bars if spread is the intended message. Otherwise recalculate the appropriate interval, update the caption and explain the unit of replication. A comparison of independent groups requires a separate calculation for the difference. Overlap of two plotted group intervals is not itself the requested test.
+:::
+
+A useful submission check is to point at each graphical element and find the line of code that generates it. For the [statistics figures](../modules/04_biological_statistics/atlas.py), locate the section that reads the previously generated Welch endpoints. That tells you why the plot and the numerical table should agree.
+
+## Practice 3 · Plan the next study
+
+Suppose an independent sample from each group has a typical SD of 150,000 reads. Your goal is an approximate 95% interval with a half-width of at most 100,000 reads. For this planning exercise assume equal group sizes, known population SDs and a normal reference multiplier of 1.96.
+
+The half-width is 1.96 times the SE. For two independent groups of size n with the same SD, the SE is 150,000 times √(2/n). Divide the desired half-width by 1.96 to find the maximum acceptable SE. Square both sides before isolating n.
+
+How many independent units per group are required? Enter a whole number.
+
+<div class="gl-number" data-practice="04" data-answer="18" data-hint="Calculate 2 × (1.96 × 150,000 / 100,000)². Round up to the next whole unit."></div>
+
+<div class="gl-lab" data-lab="precision"></div>
+
+::: {.callout-tip collapse="true"}
+## Worked solution
+The required n is at least 2 × (1.96 × 150,000 / 100,000)² = 17.2872. Round up to 18 independent units per group. The approximate half-width at 18 is 98,000. At 17 it is just over 100,000. For a target half as wide, the unrounded sample size increases by a factor of four.
+
+This calculation concerns expected precision under a specific known-variance model. It is not a power analysis, a recommendation for a particular study or a guarantee of the realized interval width. Unknown variance, clustering, attrition, unequal costs and the actual design all matter.
+:::
+
+**Power and precision.** Power is the probability of rejecting a specified null when a particular alternative and analysis plan hold. Precision concerns the spread of an estimate. A sample size argument should say which goal it serves. If the goal is detecting a specified difference, define that difference and the acceptable error rates first. A very large sample can make an unimportant gap easy to detect. An imprecise estimate can leave practically important values plausible even when a test does not reject.
+
+## Practice 4 · Distinguish absence of evidence from equivalence
+
+Imagine that the PlantGrowth treatment 2 versus control difference is considered unimportant whenever it lies between −0.2 and +0.2 recorded units. This boundary is invented for discussion. The unadjusted interval extends from about 0.005 to 0.983. Does the adjusted P value of 0.0958 demonstrate equivalence?
+
+::: {.callout-tip collapse="true"}
+## Worked solution
+No. The interval contains differences smaller than 0.2 and differences much larger than 0.2. The ordinary test addresses a point null. A formal equivalence analysis would need justified margins chosen in advance and a corresponding procedure. A failure to reject a point null does not establish that a difference is negligible.
+:::
+
+For a broader discussion of interpreting test results, read [the American Statistical Association statement](https://doi.org/10.1080/00031305.2016.1154108). Pay particular attention to which questions a P value can answer.
+
+## Capstone · Hand a result to a skeptical reader
+
+Choose one of the two datasets and write a short report without looking at the worked summary. Give it to someone who has not seen the code. Ask them to identify the comparison direction, sample size, uncertainty, data source and strongest remaining alternative explanation.
+
+1. **State your question.** Use one sentence that names the unit and direction of the contrast. Avoid words like “better” until you have defined what would count as better.
+2. **Show the evidence.** Select an individual-observation plot and one uncertainty or sensitivity figure. Explain what each point, line and axis encodes. Include the measured units or state that they are missing.
+3. **Report your choices.** Describe the group assignments, excluded records, comparison family and any sensitivity analysis. Identify post hoc work.
+4. **Check one result independently.** Calculate a contrast by hand, recompute a tail fraction or compare two implementations. Record any difference due to rounding.
+5. **Constrain the conclusion.** Write one claim the data support and one stronger claim the data cannot support. Name the additional observation or design detail that would change your confidence.
+
+**Self-assessment.** Award one point per item only if a reader can locate the evidence without asking you. If you miss an item, revise the relevant table or sentence. A polished graph cannot compensate for an unidentified denominator.
+
+[Download all 15 diagrams as PDF and editable SVG](../results/statistics-figures.zip) · [Back to the case study](stats-plants.qmd) · [Continue to genomic analysis](modules/05-ngs.qmd)
