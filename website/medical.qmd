@@ -1,0 +1,66 @@
+---
+title: "Medical genomics"
+subtitle: "Seven studies using public human data"
+include-after-body:
+  - assets/colon-counts.html
+  - assets/colon.html
+---
+
+## Which genes change in colorectal cancer?
+
+Each of 18 people contributed a primary tumor and a normal colon sample. Pairing lets us compare the two tissues within each person. The original [study by Kim and colleagues](https://doi.org/10.1016/j.molonc.2014.06.016) also sampled liver metastases. We leave those out to keep the organ constant. Normal colon from people with cancer is a different comparison group from healthy volunteers.
+
+[Open the paired analysis](https://github.com/Mehdi-Kn/RNAseq-Pipeline/tree/main/medical) · [Inspect the counts](https://github.com/Mehdi-Kn/genomicslab-transcriptomics/tree/main/medical/data) · [GSE50760](https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE50760)
+
+### Predict before you filter
+
+After filtering low counts, the paired edgeR model tests 19,174 genes. The false discovery rate (FDR) threshold controls how much statistical evidence we require. A fold change describes how large a change appears to be. **If you move from a twofold to a fourfold minimum, will half the list remain?**
+
+~~~{=html}
+<section id="colon" aria-label="Filter the colorectal cancer results" style="padding:1.2rem;border:1px solid #438682;border-radius:12px">
+<label for="q">Adjusted P below</label>
+<select id="q" class="form-select mb-3">
+<option value="0.01">0.01</option><option value="0.05" selected>0.05</option><option value="0.1">0.10</option>
+</select>
+<label for="fc">Minimum estimated change in either direction</label>
+<select id="fc" class="form-select mb-3">
+<option value="0">Any magnitude</option><option value="1" selected>Twofold</option><option value="1.5">About 2.83-fold</option><option value="2">Fourfold</option>
+</select>
+<output aria-live="polite" for="q fc">2,667 genes meet both filters. 850 higher and 1,817 lower in tumors.</output>
+<progress style="width:100%;accent-color:#007b78" aria-label="Selected genes out of 19,174" max="19174" value="2667"></progress>
+<button class="btn btn-outline-secondary mt-2" type="button">Reset thresholds</button>
+</section>
+~~~
+
+The controls read [12 precomputed combinations](https://github.com/Mehdi-Kn/RNAseq-Pipeline/blob/main/medical/results/tables/sensitivity.tsv). Figures below retain the original thresholds of 0.05 and twofold.
+
+::: {.callout-tip collapse="true"}
+## Check your prediction
+
+At 0.05, only 646 of 2,667 genes remain at fourfold, about 24%. Screening estimates is different from testing whether the underlying change exceeds a threshold. A separate edgeR glmTreat test against a twofold threshold yields 384 genes at 5% FDR.
+:::
+
+### Read the result in three views
+
+![Each point is a gene. Left means lower RNA in tumors, right means higher. The vertical axis shows the strength of statistical evidence after multiple testing.](assets/colon-volcano.png)
+
+![Each row shows one of the ten leading genes. Read across a row to compare samples. Matching numbers identify tissue from the same person.](assets/colon-top10_heatmap.png)
+
+BEST4 expression was lower in all 18 tumors. [BEST4-positive epithelial cells](https://pubmed.ncbi.nlm.nih.gov/35176508/) are present in the intestine. The tumor may contain fewer of those cells, or the cells themselves may produce less BEST4 RNA. A bulk measurement averages the cells together. What additional data would distinguish the explanations?
+
+![Each dot shows a model refitted after omitting one patient. All ten genes retain their direction in every refit. The same people contribute to multiple fits, so this measures sensitivity within the cohort.](assets/colon-influence.png)
+
+[All differential expression results](https://github.com/Mehdi-Kn/RNAseq-Pipeline/blob/main/medical/results/tables/DEGs.tsv) · [Top ten genes](https://github.com/Mehdi-Kn/RNAseq-Pipeline/blob/main/medical/results/tables/top10.tsv) · [Full tutorial and code](https://github.com/Mehdi-Kn/genomicslab-transcriptomics/tree/main/medical)
+
+## Six more medical questions
+
+Each linked study includes its inputs, methods, figures, original paper and limitations. These are educational analyses of processed public data and published summaries.
+
+| Question | Evidence |
+|---|---|
+| [Do the leading RNA changes form a protein network?](https://github.com/Mehdi-Kn/DEG_to_ProteinInteraction/tree/main/medical) | STRING mapping and score sensitivity |
+| [Which pediatric exomes yielded a diagnosis?](https://github.com/Mehdi-Kn/Whole-Exome-Sequencing/tree/main/medical) | Published counts for 144 children |
+| [Which alterations occur together in leukemia?](https://github.com/Mehdi-Kn/Cancer-Variant-Annotation-Pipeline/tree/main/medical) | TCGA mutation summaries across 193 specimens |
+| [How consistent is estrogen receptor binding?](https://github.com/Mehdi-Kn/ChIP-Seq-Data-Analysis-in-Cancer/tree/main/medical) | Peak overlap in 18 breast tumor assays |
+| [Which breast cancer associations replicate?](https://github.com/Mehdi-Kn/Genetic-Variation-Analysis/tree/main/medical) | Adjusted odds ratios from two stages |
+| [Who contributed to the clinical endpoint?](https://github.com/Mehdi-Kn/gRNA-Design-for-CRISPR-Cas9/tree/main/medical) | Published outcomes in two hemoglobin disorders |

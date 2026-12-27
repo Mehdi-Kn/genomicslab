@@ -2,6 +2,8 @@
 title: "Public data lab"
 ---
 
+[Explore human cancer RNA and six more medical studies](medical.qmd)
+
 [What did we verify?](evidence.qmd) · [Try 20 drought thresholds](public/08-transcriptomics.qmd#explorer)
 
 Start with a question, inspect the evidence and check the arithmetic. Every module has a public companion alongside its synthetic exercise. **Try [the drought study](public/08-transcriptomics.qmd)** to see how one threshold changes a published result, or [audit a discrepancy](public/12-workflows.qmd) with a calculator.

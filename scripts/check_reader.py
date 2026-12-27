@@ -176,6 +176,15 @@ def check(page, origin):
     experiment.get_by_role('button').click()
     experiment.locator('[name=cutoff]').select_option('0.05')
     assert '727 more' in output.inner_text()
+    page.goto(origin+'/website/medical.html')
+    colon = page.locator('#colon')
+    assert '2,667 genes' in colon.locator('output').inner_text()
+    colon.locator('#fc').select_option('2')
+    assert '646 genes' in colon.locator('output').inner_text()
+    colon.locator('#q').select_option('0.01')
+    assert '622 genes' in colon.locator('output').inner_text()
+    colon.get_by_role('button').click()
+    assert '2,667 genes' in colon.locator('output').inner_text()
     assert not problems,problems
     print('Reader controls and mobile widths checked on',len(pages),'pages.')
 

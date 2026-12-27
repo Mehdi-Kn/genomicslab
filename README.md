@@ -8,6 +8,8 @@ An open, project-based curriculum spanning Linux, R, Python, statistics, sequenc
 
 ## Start here
 
+[Explore human cancer RNA and six more medical studies](website/medical.qmd)
+
 **Practice without installing software** · [Exercise index](website/practice.qmd) · [28-page practice book](output/pdf/practice.pdf) · [Editable figures](results/practice-figures.zip)
 
 Start with one of 14 questions. Each problem asks you to calculate a number, explain the denominator and identify what the evidence cannot establish. In the book, questions occupy pages 1–14. Add 14 to the exercise number to find its solution. The rendered course checks answers in the browser, supplies hints and keeps solved exercises separate from lessons marked complete.

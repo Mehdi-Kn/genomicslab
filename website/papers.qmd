@@ -5,7 +5,7 @@ nocite: |
   @*
 ---
 
-[Download 30 references in BibTeX](assets/references.bib) · [Glossary](glossary.qmd) · [Course map](learning-path.qmd)
+[Download 31 references in BibTeX](assets/references.bib) · [Glossary](glossary.qmd) · [Course map](learning-path.qmd)
 
 Start with the biological question in the lesson. Read the paper’s abstract and identify the unit being studied. Look at one figure, write down the denominator, then check your interpretation against the methods. The papers provide background and methods. The course examples use separately constructed observations and the public R PlantGrowth dataset.
 

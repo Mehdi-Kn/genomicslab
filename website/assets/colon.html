@@ -1,0 +1,21 @@
+<script>
+(() => {
+  const grid = JSON.parse(document.getElementById("colon-grid").textContent);
+  const panel = document.getElementById("colon");
+  const format = n => n.toLocaleString("en-US");
+  function update() {
+    const [total, higher, lower] = grid[panel.querySelector("#q").value][panel.querySelector("#fc").value];
+    panel.querySelector("output").textContent =
+      format(total) + " genes meet both filters. " + format(higher) +
+      " higher and " + format(lower) + " lower in tumors.";
+    panel.querySelector("progress").value = total;
+  }
+  panel.addEventListener("change", update);
+  panel.querySelector("button").addEventListener("click", () => {
+    panel.querySelector("#q").value = "0.05";
+    panel.querySelector("#fc").value = "1";
+    update();
+  });
+  update();
+})();
+</script>
