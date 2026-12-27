@@ -1,6 +1,7 @@
 import csv
 import importlib.util
 import math
+from statistics import mean, median
 from pathlib import Path
 import tempfile
 import unittest
@@ -51,6 +52,15 @@ class Foundation(unittest.TestCase):
         d,p,null=stats.exact_test([7]*6,[3,4,5],3)
         self.assertEqual(d,0)
         self.assertEqual(p,1)
+    def test_r_group_summary(self):
+        rows=qc.read_libraries(ROOT/"datasets/synthetic/library_qc.tsv")
+        with (ROOT/"results/tables/r_group_summary.tsv").open() as f:
+            observed={r["group"]:r for r in csv.DictReader(f, delimiter="\t")}
+        for group in ("control","treated"):
+            values=[r["total_reads"] for r in rows if r["group"]==group]
+            self.assertEqual(int(observed[group]["n"]),len(values))
+            self.assertAlmostEqual(float(observed[group]["mean_reads"]),mean(values),places=6)
+            self.assertEqual(float(observed[group]["median_reads"]),median(values))
     def test_teaching_result(self):
         with (ROOT/"results/tables/permutation_test.tsv").open() as f:
             result=next(csv.DictReader(f, delimiter="\t"))

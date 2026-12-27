@@ -3,9 +3,9 @@ title: "R for biology"
 subtitle: "Module 02 · Foundations"
 ---
 
-::: {.callout-warning}
-## Execution status
-The R source is implemented but was not executed during the initial repository build because R was unavailable. Run the script in an R-enabled environment before treating its output as verified.
+::: {.callout-note}
+## Dataset and validation
+These are fictional samples. The complete R script executed successfully in GitHub Actions and its generated outputs are available below.
 :::
 
 ## Biological question
@@ -56,7 +56,16 @@ Showing individual observations is important with only six libraries in each gro
 Rscript --vanilla modules/02_r_for_biology/run.R
 ```
 
-The [R script](../../modules/02_r_for_biology/run.R) is designed to write `results/tables/r_group_summary.tsv` and `results/figures/r_group_yield.png`. These files will be added after execution and review.
+The [R script](../../modules/02_r_for_biology/run.R) generated a [group summary table](../../results/tables/r_group_summary.tsv) and [yield visualization](../../results/figures/r_group_yield.png) in GitHub Actions.
+
+## Verified results
+
+| Fictional group | Number of libraries | Mean read count | Median read count |
+|---|---:|---:|---:|
+| Control | 6 | 1,153,333.33 | 1,180,000 |
+| Treated | 6 | 1,571,666.67 | 1,560,000 |
+
+![Boxplots with individual points for all fictional libraries, grouped by simulated condition.](../../results/figures/r_group_yield.png)
 
 ## Interpretation and limitations
 

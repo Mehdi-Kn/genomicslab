@@ -10,7 +10,7 @@ Start with the four foundation lessons. Later tracks are in development. Populat
 
 Which simulated sequencing libraries pass simple quality criteria?
 
-**[02 · R for biology](modules/02-r.qmd)** — Implemented; R run pending
+**[02 · R for biology](modules/02-r.qmd)** — Available
 
 How does library yield vary between sample groups?
 

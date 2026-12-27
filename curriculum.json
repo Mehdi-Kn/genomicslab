@@ -1,6 +1,6 @@
 [
   {"id":"01","slug":"linux","title":"Linux and Bash","group":"Foundations","status":"implemented","question":"Which simulated sequencing libraries pass simple quality criteria?","tools":"Bash, awk, TSV"},
-  {"id":"02","slug":"r","title":"R for biology","group":"Foundations","status":"implemented; R execution pending local verification","question":"How does library yield vary between sample groups?","tools":"Base R, graphics"},
+  {"id":"02","slug":"r","title":"R for biology","group":"Foundations","status":"implemented","question":"How does library yield vary between sample groups?","tools":"Base R, graphics"},
   {"id":"03","slug":"python","title":"Python for biology","group":"Foundations","status":"implemented","question":"Can an automated QC report identify low-yield libraries?","tools":"Python, csv, matplotlib"},
   {"id":"04","slug":"statistics","title":"Biological statistics","group":"Foundations","status":"implemented","question":"What does a permutation test reveal about a simulated difference in mean yield?","tools":"Python, exact randomization test"},
   {"id":"05","slug":"ngs","title":"NGS fundamentals","group":"Genomic analysis","status":"planned","question":"How do read quality and alignment affect downstream evidence?","tools":"FastQC, fastp, SAMtools"},

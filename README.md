@@ -4,7 +4,7 @@
 
 An open, project-based curriculum spanning Linux, R, Python, statistics, sequencing, multi-omics, and advanced genomics. Every completed practical lesson is built around a biological question, reproducible inputs, executable analysis, and careful interpretation.
 
-> **Development status:** v0.1 foundation. Four foundational practicals are implemented; R execution requires a machine with R. Advanced tracks are transparent roadmaps, not finished courses.
+> **Development status:** v0.1 foundation. Four foundational practicals are implemented and verified in GitHub Actions, including R. Advanced tracks are transparent roadmaps, not finished courses.
 
 ## Start here
 

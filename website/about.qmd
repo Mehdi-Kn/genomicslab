@@ -6,6 +6,6 @@ GenomicsLab is an independent, open-source learning initiative by Mehdi Knidiri,
 
 The curriculum emphasizes original examples, transparent data provenance, biological interpretation, tests and honest reporting of limitations. It is not an official University of Tokyo course or institutional endorsement.
 
-This is the first development release. Foundational examples are being validated and the remaining tracks are proposed rather than completed.
+This is the first development release. Foundational examples have passed GitHub Actions validation; the remaining tracks are proposed rather than completed.
 
 Original code is intended for release under MIT; original learning materials and synthetic teaching figures are intended for CC BY 4.0. External datasets and tools retain their respective licenses. The repository maintainer should confirm these terms before publication.

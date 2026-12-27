@@ -3,7 +3,7 @@
 ## v0.1 — foundation
 - Original Quarto structure, curriculum inventory, contributor guidance and repository CI.
 - Linux, R, Python and statistics practicals on one fictional QC dataset.
-- Current local validation includes Bash and Python; complete R and Quarto validation on a configured environment before public launch.
+- Bash, R and Python script execution, automated tests, Quarto rendering and rendered-link checks passed in GitHub Actions. Further maintainers' review is needed before public launch.
 
 ## v0.2 — genomic data
 - NGS: read QC and alignment interpretation.
