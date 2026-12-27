@@ -18,6 +18,8 @@ Build practical skills in bioinformatics, genomics and multi-omics through guide
 
 ## Where would you like to start?
 
+[Explore human cancer RNA and six more medical studies](website/medical.qmd)
+
 [Browse all 14 lessons](website/learning-path.qmd) · [Solve a problem from each lesson](website/practice.qmd) · [Try interactive experiments](website/public-data.qmd#experiments) · [Check the evidence](website/evidence.qmd) · [Explore 14 public studies](website/public-data.qmd) · [Download results](website/outputs.qmd)
 
 | I want to… | Start here |
