@@ -10,7 +10,7 @@ include-after-body:
 
 Each of 18 people contributed a primary tumor and a normal colon sample. Pairing lets us compare the two tissues within each person. The original [study by Kim and colleagues](https://doi.org/10.1016/j.molonc.2014.06.016) also sampled liver metastases. We leave those out to keep the organ constant. Normal colon from people with cancer is a different comparison group from healthy volunteers.
 
-[Open the paired analysis](https://github.com/Mehdi-Kn/RNAseq-Pipeline/tree/main/medical) · [Inspect the counts](https://github.com/Mehdi-Kn/genomicslab-transcriptomics/tree/main/medical/data) · [GSE50760](https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE50760)
+[Open the paired analysis](https://github.com/Mehdi-Kn/RNAseq-Pipeline/tree/main/examples/colorectal-cancer) · [Inspect the counts](https://github.com/Mehdi-Kn/genomicslab-transcriptomics/tree/main/examples/colorectal-cancer/data) · [GSE50760](https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE50760)
 
 ### Predict before you filter
 
@@ -32,7 +32,7 @@ After filtering low counts, the paired edgeR model tests 19,174 genes. The false
 </section>
 ~~~
 
-The controls read [12 precomputed combinations](https://github.com/Mehdi-Kn/RNAseq-Pipeline/blob/main/medical/results/tables/sensitivity.tsv). Figures below retain the original thresholds of 0.05 and twofold.
+The controls read [12 precomputed combinations](https://github.com/Mehdi-Kn/RNAseq-Pipeline/blob/main/examples/colorectal-cancer/results/tables/sensitivity.tsv). Figures below retain the original thresholds of 0.05 and twofold.
 
 ::: {.callout-tip collapse="true"}
 ## Check your prediction
@@ -50,7 +50,7 @@ BEST4 expression was lower in all 18 tumors. [BEST4-positive epithelial cells](h
 
 ![Each dot shows a model refitted after omitting one patient. All ten genes retain their direction in every refit. The same people contribute to multiple fits, so this measures sensitivity within the cohort.](assets/colon-influence.png)
 
-[All differential expression results](https://github.com/Mehdi-Kn/RNAseq-Pipeline/blob/main/medical/results/tables/DEGs.tsv) · [Top ten genes](https://github.com/Mehdi-Kn/RNAseq-Pipeline/blob/main/medical/results/tables/top10.tsv) · [Full tutorial and code](https://github.com/Mehdi-Kn/genomicslab-transcriptomics/tree/main/medical)
+[All differential expression results](https://github.com/Mehdi-Kn/RNAseq-Pipeline/blob/main/examples/colorectal-cancer/results/tables/DEGs.tsv) · [Top ten genes](https://github.com/Mehdi-Kn/RNAseq-Pipeline/blob/main/examples/colorectal-cancer/results/tables/top10.tsv) · [Full tutorial and code](https://github.com/Mehdi-Kn/genomicslab-transcriptomics/tree/main/examples/colorectal-cancer)
 
 ## Six more medical questions
 
