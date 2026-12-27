@@ -1,30 +1,42 @@
 #!/usr/bin/env python3
 """Exact two-sided randomization test of a difference in means."""
 import csv
+import sys
 import itertools
 from pathlib import Path
-from statistics import mean
+
 import matplotlib
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 
 ROOT = Path(__file__).resolve().parents[2]
 
+sys.path.insert(0, str(ROOT / "scripts"))
+from validate_qc import INPUT, read_libraries
+
+
 def exact_test(values, treated, n_treated):
-    """Enumerate assignments of n_treated labels; assumes exchangeability."""
-    treated = set(treated)
-    def difference(idx):
-        idx = set(idx)
-        return mean(v for i,v in enumerate(values) if i in idx) - mean(v for i,v in enumerate(values) if i not in idx)
-    observed = difference(treated)
-    null = [difference(idx) for idx in itertools.combinations(range(len(values)), n_treated)]
-    p = sum(abs(d) >= abs(observed) - 1e-9 for d in null) / len(null)
-    return observed, p, null
+    """Compare integer numerators so ties need no floating-point tolerance."""
+    n = len(values)
+    indices = set(treated)
+    if (not 0 < n_treated < n or len(indices) != n_treated
+            or len(treated) != n_treated or not indices <= set(range(n))):
+        raise ValueError("Invalid treated indices or group size")
+    total = sum(values)
+    denominator = n_treated * (n - n_treated)
+
+    def score(group):
+        return n * sum(values[i] for i in group) - n_treated * total
+
+    observed = score(indices)
+    scores = [score(group) for group in itertools.combinations(range(n), n_treated)]
+    extreme = sum(abs(s) >= abs(observed) for s in scores)
+    return observed / denominator, extreme / len(scores), [s / denominator for s in scores]
+
 
 def main():
-    with (ROOT / "datasets/synthetic/library_qc.tsv").open() as f:
-        rows = list(csv.DictReader(f, delimiter="\t"))
-    values = [int(r["total_reads"]) for r in rows]
+    rows = read_libraries(INPUT)
+    values = [r["total_reads"] for r in rows]
     treated = [i for i,r in enumerate(rows) if r["group"] == "treated"]
     observed, p, null = exact_test(values, treated, len(treated))
     tables = ROOT / "results/tables"
@@ -35,6 +47,16 @@ def main():
         w = csv.writer(f, delimiter="\t", lineterminator="\n")
         w.writerow(["statistic", "observed_reads", "exact_two_sided_p", "assignments", "data_origin"])
         w.writerow(["mean_treated_minus_control", f"{observed:.6f}", f"{p:.9f}", len(null), "synthetic"])
+    with (tables / "influence.tsv").open("w", newline="") as f:
+        writer = csv.writer(f, delimiter="\t", lineterminator="\n")
+        writer.writerow(["omitted_id", "difference_reads", "change_reads"])
+        for i, row in enumerate(rows):
+            kept = rows[:i] + rows[i+1:]
+            def average(label):
+                counts = [r["total_reads"] for r in kept if r["group"] == label]
+                return sum(counts) / len(counts)
+            delta = average("treated") - average("control")
+            writer.writerow([row["sample_id"], f"{delta:.6f}", f"{delta-observed:.6f}"])
     fig, ax = plt.subplots(figsize=(8.5, 4.7), layout="constrained")
     ax.hist([x/1e6 for x in null], bins=24, color="#a2c8c0", edgecolor="white")
     ax.axvline(observed/1e6, color="#a9432d", lw=2, label="Observed difference")

@@ -1,0 +1,9 @@
+column	pattern
+1	AB|CD
+2	AB|CD
+3	AB|CD
+4	AB|CD
+5	AC|BD
+6	AC|BD
+7	AD|BC
+8	constant

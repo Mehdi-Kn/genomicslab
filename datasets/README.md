@@ -7,3 +7,69 @@
 The table represents simulated library-level sequencing QC. It is not derived from humans, organisms, patients or lab records. The labels control/treated are fictitious, and no biological claim is supported. Read counts are arbitrary counts of reads, not expression values or read pairs. The dataset deliberately includes two examples below at least one QC threshold.
 
 No public experimental data have been bundled in v0.1. Future dataset manifests must specify accession, source, license, size and checksum, and document retrieval instructions.
+
+## Foundation data dictionary
+
+The unquoted UTF-8 TSV has a header and exactly six libraries per group. These are exercise-specific constraints. Column order matters because the shell lesson uses positional fields.
+
+| Field | Unit or encoding | Accepted values |
+|---|---|---|
+| sample_id | Library identifier | Unique ASCII letters, digits, underscores or hyphens, nonempty |
+| group | Fictional condition | control or treated |
+| total_reads | Reads per library | 1–12 decimal digits, including zero |
+| q30_pct | Percent of bases with quality score at least 30 | 0–100, up to six decimal places |
+
+The generator fixes the values explicitly. There is no random draw, genome build or accession. Use all libraries for the primary comparison. The filtered analysis is a teaching exercise in selection bias. Neither run metadata nor biological replicate identifiers are available.
+
+## Genomic analysis fixtures
+
+Modules 05–07 use three independent, manually specified examples in `modules/genomics/run.py`. These original fictional data are available under CC BY 4.0. There is no genome build, accession, random seed or connection to the foundation libraries. The script writes TSVs to `results/tables`.
+
+- Coverage uses six one-based positions with clear and ambiguous observations. Breadth requires at least one observation.
+- Small variants use a separate four-position reference. The illustrative feature spans positions 2 through 3 inclusive. Depth counts REF plus ALT. A zero denominator gives NA.
+- Structural variants use eight unique pre-matched events, with size in base pairs and binary membership in the fictional answer key and report. Size groups split at 500 bp. The event universe contains no true negatives.
+
+## Modules 08–14
+
+All inputs are original, fixed teaching examples in `modules/advanced/run.py`. The data are synthetic, CC BY 4.0. No accession, assembly, personal data, external download or random seed is involved. Each lesson has its own units and labels. Do not merge tables by matching letters or numbers.
+
+| Table | Unit and construction |
+|---|---|
+| rna | Four samples per assay. One feature per library, normalized per million total counts. |
+| cells | Four donors, retained and positive cell counts, positive percentage. |
+| community | Invented amounts of X, Y and Z per equal volume, shares and Shannon diversity in nats. |
+| structure | Six corresponding point pairs in a fixed frame, coordinates and distances in Å. |
+| audit | Actual SHA-256 digests of four tables generated twice in separate temporary directories. |
+| schedule | Hypothetical task start and end times in minutes. No measured performance claims. |
+| population | Counts of three diploid genotypes, Y frequency, observed and expected heterozygosity. |
+| patterns | Eight fictional alignment columns coded as unrooted splits or constant. |
+| support | Exact counts among 8⁸ ordered bootstrap samples with ties kept separate. |
+
+## Public statistics exercise
+
+The applied case study uses [datasets::PlantGrowth](https://stat.ethz.ch/R-manual/R-devel/library/datasets/help/PlantGrowth.html) in the local R distribution (development check with R 4.5.3). The R documentation attributes the example to A. J. Dobson. No separate accession or download is involved. The table records 30 dry weights in three groups. The documentation does not specify weight units, treatment identities or the assignment scheme. The raw table remains in R under the distribution's terms. Only derived summaries and teaching figures are produced here.
+
+The primary descriptive differences are first named group minus second. The Welch analysis uses unequal-variance, independent-group tests with pointwise 95% intervals. The alternative exact analysis assumes interchangeable labels within each pairwise comparison. Holm adjustment is applied to the three P values separately within each method. These are teaching comparisons with limited design information.
+
+## Follow-up practicals
+
+The follow-ups use the synthetic summary tables above. Module 03 adds four boundary examples supplied directly in the calculation. Module 04 uses a hypothetical precision model in the existing statistics chapter. No personal data, raw sequences or additional downloads are required.
+
+| Module | Source in results/tables | Second calculation |
+|---|---|---|
+| 01 | linux_qc | Percent of library records and reads retained within group |
+| 02 | python_qc | SD using divisors n and n − 1, in thousands of reads |
+| 03 | Fixed inputs in modules/practice/run.py | Status before and after rounding, where 1 means pass |
+| 04 | Known SD of 150,000 reads, normal multiplier 1.96 | Independent group size for a target half-width |
+| 05 | coverage | Percent of six positions meeting each minimum depth |
+| 06 | site_evidence | ALT fraction before and after one hypothetical REF observation |
+| 07 | benchmark | Equal event and equal bin recall, with a nonempty key for every bin |
+| 08 | rna | Equal specimen and pooled CPM |
+| 09 | cells | Equal donor mean within each remaining group after one omission |
+| 10 | community | Sum of absolute differences divided by combined totals, applied to amounts and to shares |
+| 11 | structure | Within-model Euclidean distances for selected point pairs in Å |
+| 12 | schedule | Busy and idle worker-minutes under fixed reservations |
+| 13 | population | Expected heterozygosity with equal group weights, within and pooled |
+| 14 | patterns | Proportion favoring AB with CD among remaining columns and remaining informative columns |
+
+Run `python modules/practice/run.py all` after creating the source tables. Percentages are on a 0–100 scale. A missing fraction is NA. The practice tables retain six decimal places. The text and figures round at display time. The 13 paired figures can be regenerated using `python modules/practice/figures.py`.

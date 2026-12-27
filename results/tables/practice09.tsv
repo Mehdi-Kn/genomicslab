@@ -1,0 +1,6 @@
+case	donor_mean_A_pct	donor_mean_B_pct
+All four	50.000000	35.000000
+Omit A1	20.000000	35.000000
+Omit A2	80.000000	35.000000
+Omit B1	50.000000	10.000000
+Omit B2	50.000000	60.000000

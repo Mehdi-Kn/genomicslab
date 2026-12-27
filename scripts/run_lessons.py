@@ -23,3 +23,20 @@ else:
     print("SKIPPED R lesson: Rscript unavailable", flush=True)
 run(sys.executable, "modules/03_python_for_biology/run.py")
 run(sys.executable, "modules/04_biological_statistics/run.py")
+for lesson in ("05", "06", "07"):
+    run(sys.executable, "modules/genomics/run.py", lesson)
+run(sys.executable, "modules/advanced/run.py", "all")
+run(sys.executable, "scripts/illustrate.py")
+
+if shutil.which("Rscript"):
+    run("Rscript", "--vanilla", "modules/04_biological_statistics/case.R")
+    run(sys.executable, "modules/04_biological_statistics/case.py")
+    run(sys.executable, "modules/04_biological_statistics/atlas.py")
+    run(sys.executable, "modules/public/run.py")
+    run(sys.executable, "modules/public/sensitivity.py")
+    run(sys.executable, "modules/public/reasoning.py")
+else:
+    print("SKIPPED PlantGrowth, statistics atlas and public track: Rscript unavailable")
+
+run(sys.executable, "modules/practice/run.py", "all")
+run(sys.executable, "modules/practice/figures.py")

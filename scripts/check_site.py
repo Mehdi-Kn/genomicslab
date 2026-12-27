@@ -19,6 +19,8 @@ class Links(HTMLParser):
 assert (SITE/"index.html").is_file(), "Site was not rendered"
 for x in json.loads((ROOT/"curriculum.json").read_text()):
     assert (SITE/f"website/modules/{x['id']}-{x['slug']}.html").is_file(), x["slug"]
+    assert (SITE/Path(x["practice"]).with_suffix(".html")).is_file(), x["practice"]
+    assert (SITE/Path(x["public"]).with_suffix(".html")).is_file(), x["public"]
 errors=[]
 for page in SITE.rglob("*.html"):
     parser=Links()
@@ -36,3 +38,15 @@ for page in SITE.rglob("*.html"):
 if errors:
     raise SystemExit("\n".join(errors))
 print("Rendered modules and relative links validated.")
+
+class Figures(HTMLParser):
+    def handle_starttag(self, tag, attrs):
+        if tag == "img":
+            fields = dict(attrs)
+            if "results/figures/" in fields.get("src", "") and not fields.get("alt", "").strip():
+                raise ValueError(f"Missing figure description: {fields['src']}")
+
+
+for page in SITE.rglob("*.html"):
+    Figures().feed(page.read_text())
+print("Teaching figure descriptions validated.")

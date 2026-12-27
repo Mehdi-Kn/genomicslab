@@ -1,0 +1,6 @@
+case	all_columns_pct	informative_pct
+All columns	50.000000	57.142857
+Drop AB|CD	42.857143	50.000000
+Drop AC|BD	57.142857	66.666667
+Drop AD|BC	57.142857	66.666667
+Drop constant	57.142857	57.142857

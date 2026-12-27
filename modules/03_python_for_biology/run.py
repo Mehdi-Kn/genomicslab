@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """Validate input, compute a deterministic QC report, plot individual samples."""
 import csv
+import sys
 from pathlib import Path
 import matplotlib
 matplotlib.use("Agg")
@@ -10,27 +11,15 @@ from matplotlib.lines import Line2D
 
 ROOT = Path(__file__).resolve().parents[2]
 
-def read_libraries(path):
-    with Path(path).open(newline="") as f:
-        rows = list(csv.DictReader(f, delimiter="\t"))
-    seen = set()
-    for row in rows:
-        row["total_reads"] = int(row["total_reads"])
-        row["q30_pct"] = float(row["q30_pct"])
-        if row["sample_id"] in seen or not row["sample_id"]:
-            raise ValueError("Sample IDs must be unique and nonempty")
-        if row["group"] not in {"control", "treated"}:
-            raise ValueError("Unexpected sample group")
-        if row["total_reads"] < 0 or not 0 <= row["q30_pct"] <= 100:
-            raise ValueError("Impossible QC metric")
-        seen.add(row["sample_id"])
-    return rows
+sys.path.insert(0, str(ROOT / "scripts"))
+from validate_qc import INPUT, read_libraries
+
 
 def assess(row, min_reads=1_000_000, min_q30=90):
     return "PASS" if row["total_reads"] >= min_reads and row["q30_pct"] >= min_q30 else "REVIEW"
 
 def main():
-    rows = read_libraries(ROOT / "datasets/synthetic/library_qc.tsv")
+    rows = read_libraries(INPUT)
     tables = ROOT / "results/tables"
     figures = ROOT / "results/figures"
     tables.mkdir(parents=True, exist_ok=True)

@@ -10,6 +10,8 @@ assert [x["slug"] for x in m[-2:]] == ["population-genetics", "evolution"]
 for x in m:
     p = ROOT/"website/modules"/f"{x['id']}-{x['slug']}.qmd"
     assert p.exists(), p
+    assert (ROOT/x["practice"]).is_file(), x["id"]
+    assert (ROOT/x["public"]).is_file(), x["public"]
     if x["status"]=="planned":
         assert "Planned module" in p.read_text(), p
 for p in [ROOT/"index.qmd", *ROOT.glob("website/**/*.qmd")]:

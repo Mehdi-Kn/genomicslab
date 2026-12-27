@@ -1,0 +1,2 @@
+contrast	difference_reads	se_reads	welch_df	lower95_reads	upper95_reads	origin
+treated_minus_control	418333.333333333	93455.2774801343	7.48575598893727	200220.729258919	636445.937407748	synthetic
