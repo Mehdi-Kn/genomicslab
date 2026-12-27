@@ -1,0 +1,54 @@
+<script>
+(() => {
+  const panel = document.querySelector('[data-reasoning]');
+  if (!panel) return;
+  const id = panel.dataset.reasoning;
+  const lab = JSON.parse(document.querySelector('#reasoning-data').textContent)[id];
+  function add(tag,text,parent=panel) {
+    const node=document.createElement(tag);
+    node.textContent=text;
+    parent.append(node);
+    return node;
+  }
+  add('p',lab.predict);
+  const label=add('label',lab.control);
+  const select=add('select','',label);
+  Object.keys(lab.options).forEach(name=>select.add(new Option(name,name)));
+  const result=add('output','');
+  result.setAttribute('aria-live','polite');
+  const update=()=>{result.textContent=select.value+" · "+lab.options[select.value];};
+  select.addEventListener('change',update);
+  update();
+  const question=add('fieldset','');
+  add('legend',lab.question,question);
+  const feedback=add('p','');
+  feedback.setAttribute('role','status');
+  const choices=['supported','unsupported'];
+  if ([1,4,5,7,10,12,13].includes(Number(id))) choices.reverse();
+  const challenge=add('details','');
+  add('summary','Think like a reviewer',challenge);
+  add('p',lab.challenge,challenge);
+  choices.forEach(key=>{
+    const button=add('button',lab[key],question);
+    button.type='button';
+    button.setAttribute('aria-pressed','false');
+    button.addEventListener('click',()=>{
+      question.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',String(b===button)));
+      const right=key==='supported';
+      feedback.textContent=(right?'Supported. ':'Try again. ')+lab.reason;
+      if (right) challenge.open=true;
+    });
+  });
+  const reset=add('button','Reset experiment');
+  reset.type='button';
+  reset.className='btn btn-outline-secondary';
+  reset.addEventListener('click',()=>{
+    select.selectedIndex=0;
+    update();
+    question.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed','false'));
+    feedback.textContent='';
+    challenge.open=false;
+    select.focus();
+  });
+})();
+</script>

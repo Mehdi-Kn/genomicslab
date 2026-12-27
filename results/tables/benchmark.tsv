@@ -1,0 +1,5 @@
+class	size_bp	TP	FP	FN	precision	recall
+DEL	<500	1	0	1	1.000	0.500
+DEL	>=500	1	1	0	0.500	1.000
+INS	<500	1	1	0	0.500	1.000
+INS	>=500	0	0	2	NA	0.000

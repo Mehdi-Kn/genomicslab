@@ -1,0 +1,45 @@
+---
+title: "Which plant contrast survives three comparisons?"
+include-after-body:
+  - ../assets/reasoning-data.html
+  - ../assets/reasoning.html
+subtitle: "Public data lab 04 · Method comparison"
+---
+
+[All public studies](../public-data.qmd) · [Module 04](../modules/04-statistics.qmd) · [Next study](05-ngs.qmd)
+
+**Reanalysis** · Individual plant weights. [What can this establish?](../evidence.qmd)
+
+## What was measured?
+
+PlantGrowth records dried plant weights from a control and two treatment groups of ten. The treatment labels do not specify a molecular mechanism. A difference in mass alone cannot identify the process responsible.
+
+## Reproduce the calculation
+
+Compare each pair in the order printed. Verify identical mean differences in the R Welch and Python exact tables. The exact calculation enumerates 184,756 reallocations per pair. Apply Holm correction across three comparisons separately for each method.
+
+[Download results](../../results/tables/public04.tsv) · [Analysis code](../../modules/public/run.py) · [Welch](../../modules/04_biological_statistics/case.R) · [Exact test](../../modules/04_biological_statistics/case.py) · [R data](../../modules/public/datasets.R) · [Run locally](../public-data.qmd#rebuild)
+
+![Treatment 2 minus treatment 1 is 0.865. Its Holm-adjusted P values are 0.02585 (exact) and 0.02790 (Welch). Both are below 0.05.](../../results/figures/public04.png){fig-alt="Treatment 2 minus treatment 1 is 0.865. Its Holm-adjusted P values are 0.02585 (exact) and 0.02790 (Welch). Both are below 0.05."}
+
+## Test your reasoning {#reasoning}
+
+<div data-reasoning="04"></div>
+
+[Inspect the calculation](../../modules/public/reasoning.py) · [Compare all studies](../public-data.qmd)
+
+## Check your interpretation
+
+**Why does treatment 2 versus control change status?**
+
+::: {.callout-tip collapse="true"}
+## Biological interpretation
+
+Its raw exact P is 0.04833 and the adjusted value is 0.09667. The family of three contrasts changes the evidence threshold. The estimate stays at 0.494. Label exchangeability requires justification for the exact test. Welch uses a different sampling model. See the [full assumptions and uncertainty analysis](../stats-plants.qmd).
+:::
+
+## Source and reuse
+
+[R datasets 4.5.3 · PlantGrowth](https://stat.ethz.ch/R-manual/R-devel/library/datasets/html/PlantGrowth.html) · Part of R (GPL-2 or GPL-3), observations read locally
+
+[Source records and checksums](../../modules/public/sources.json) · [Extraction code](../../modules/public/extract.py)

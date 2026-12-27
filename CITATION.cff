@@ -1,0 +1,9 @@
+cff-version: 1.2.0
+message: "If you use these teaching materials, please cite this project."
+title: GenomicsLab
+type: software
+version: 0.1.0
+authors:
+  - family-names: Knidiri
+    given-names: Mehdi
+license: MIT

@@ -1,0 +1,245 @@
+<script>
+(() => {
+  'use strict';
+  const main = document.querySelector('main');
+  if (!main) return;
+  function el(tag, text, cls) {
+    const node = document.createElement(tag);
+    if (text !== undefined) node.textContent = text;
+    if (cls) node.className = cls;
+    return node;
+  }
+  function button(text, fn) {
+    const btn = el('button', text, 'gl-btn');
+    btn.type = 'button';
+    btn.addEventListener('click', fn);
+    return btn;
+  }
+  const fmt = n => n.toLocaleString('en-US', {maximumFractionDigits: 1});
+  const labs = {
+    sample: ['How much precision do independent units buy?', [['Units per group',2,100,6,1],['Common SD (thousand reads)',50,300,150,10]],
+      (n,s) => [`SE of the difference = ${fmt(s*Math.sqrt(2/n))} thousand reads`, 'Double the sample size, then quadruple it. Which change halves the standard error?',s*Math.sqrt(2/n)/300]],
+    precision: ['Plan for a target half-width', [['Target half-width (thousand reads)',20,200,100,5],['Known SD (thousand reads)',50,300,150,10]],
+      (h,s) => {
+        const n = Math.ceil(2*(1.96*s/h)**2);
+        return [`${n} independent units per group`, `Approximate half-width after rounding up = ${fmt(1.96*s*Math.sqrt(2/n))} thousand reads. Known SD, equal groups, normal reference.`];
+      }],
+    cards: ['Deal the four cards', [['Pair number in the six possible deals',1,6,6,1]],
+      i => {
+        const pair = ['1 and 2','1 and 3','1 and 4','2 and 3','2 and 4','3 and 4'][i-1];
+        const gaps = [-2,-1,0,0,1,2], d = gaps[i-1], k = gaps.filter(g => Math.abs(g)>=Math.abs(d)).length;
+        return [`First pile ${pair} · Difference ${d>0?'+':''}${d}`, `${k} of 6 assignments are at least this extreme. Two-sided P = ${(k/6).toFixed(3)}.`,k/6];
+      }],
+    family: ['How many chances to make an error?', [['Independent true nulls',1,100,20,1],['Rejection probability per test (%)',1,10,5,1]],
+      (n,a) => {
+        const p = 1-(1-a/100)**n;
+        return [`${fmt(100*p)}% chance of at least one false rejection`, `Expected number of false rejections = ${(n*a/100).toFixed(2)}. Independence is assumed for the probability above.`,p];
+      }],
+    filter: ['Explore the twelve fictional libraries', [['Minimum yield (thousand reads)',800,1750,1000,10],['Minimum Q30 (%)',0,100,90,.1]],
+      (y,q) => {
+        const counts = [[1250,980,1400,1110,870,1310],[1530,1660,1480,1720,1450,1590]];
+        const quality = [[93.1,89.9,95.4,92,86.1,94.3],[94.1,96,93.5,96.4,90.7,95]];
+        const [a,b] = counts.map((g,j) => g.filter((v,i) => v>=y && quality[j][i]>=q));
+        const avg = x => x.reduce((s,v)=>s+v,0)/x.length;
+        const n = Math.min(a.length,b.length);
+        return [`${a.length} controls · ${b.length} treated`, n ? `Treated minus control = ${fmt((avg(b)-avg(a))*1000)} reads.${n===1?' One group has only one value. Its sample SD is undefined.':''}` : 'Difference undefined because at least one group is empty.',(a.length+b.length)/12];
+      }],
+    allele: ['Pair two allele copies', [['Y allele frequency (%)',0,100,20,1]],
+      y => {const p=y/100,h=2*p*(1-p);return [`Expected XY = ${fmt(100*h)}%`, `XX = ${fmt(100*(1-p)**2)}% · YY = ${fmt(100*p*p)}%. Independent pairing model.`,h];}],
+    rna: ['Change the denominator', [['Feature count',0,200,20,1],['Library total',1000,50000,10000,1000]],
+      (x,n) => [`${fmt(1e6*x/n)} counts per million`, `This feature accounts for ${(100*x/n).toFixed(2)}% of the recorded counts.`]],
+    donors: ['Reweight the donors', [['A1 share of group A cells (%)',0,100,10,1],['B1 share of group B cells (%)',0,100,90,1]],
+      (a,b) => [`A = ${fmt(20+.6*a)}% · B = ${fmt(10+.5*b)}% pooled positive`, 'If each donor receives equal weight, A remains 50% and B 35%. The four donor rates stay fixed.']]
+  };
+  for (const box of main.querySelectorAll('[data-lab]')) {
+    const [title, specs, calc] = labs[box.dataset.lab];
+    box.append(el('strong',title));
+    const out = el('div',undefined,'gl-result');
+    out.setAttribute('role','status');
+    const bar = el('div',undefined,'gl-gauge');
+    bar.setAttribute('aria-hidden','true');
+    const fill=el('div');
+    bar.append(fill);
+    const controls=specs.map(([name,min,max,value,step])=>{
+      const label=el('label',name), val=el('b'), slider=el('input');
+      slider.type='range';
+      Object.assign(slider,{min,max,step,value});
+      slider.setAttribute('aria-label',name);
+      slider.addEventListener('input',update);
+      label.append(val,slider);
+      box.append(label);
+      return {slider,val,value};
+    });
+    function update(){
+      const args = controls.map(({slider,val})=>{
+        val.textContent = fmt(+slider.value);
+        return +slider.value;
+      });
+      const [headline,detail,ratio] = calc(...args);
+      out.replaceChildren(el('strong',headline),el('div',detail));
+      bar.hidden = ratio===undefined;
+      fill.style.width = (ratio||0)*100+'%';
+    }
+    box.append(out,bar,button('Reset example',()=>{controls.forEach(c=>c.slider.value=c.value);update();}));
+    update();
+  }
+  // Practice answers stay in the browser. Only completed module IDs are saved.
+  const solvedKey='genomicslab.practice.v1';
+  function savedExercises(){
+    try{
+      if(location.protocol==='file:') return null;
+      const records=JSON.parse(localStorage.getItem(solvedKey)||'[]');
+      return new Set(records.filter(x=>/^(0[1-9]|1[0-4])$/.test(x)));
+    }catch{return null;}
+  }
+  const exercise=main.querySelector('.gl-number');
+  if(exercise){
+    const {answer,hint,practice}=exercise.dataset;
+    const target=Number(answer);
+    const input=el('input');
+    input.type='text';
+    input.inputMode=target<0?'text':'decimal';
+    input.id='gl-value';
+    input.autocomplete='off';
+    const label=el('label','Your answer');
+    label.htmlFor=input.id;
+    const status=el('div',undefined,'gl-feedback');
+    status.setAttribute('role','status');
+    const detail=el('div',hint);
+    detail.hidden=true;
+    const show=button('Hint',()=>{
+      detail.hidden=!detail.hidden;
+      show.textContent=detail.hidden?'Hint':'Hide hint';
+      show.setAttribute('aria-expanded',String(!detail.hidden));
+    });
+    show.setAttribute('aria-expanded','false');
+    function verify(){
+      const str=input.value.trim().replace('−','-').replace(',','.');
+      if(!/^[+-]?(?:\d+(?:\.\d*)?|\.\d+)$/.test(str)){
+        status.textContent='Enter one number without units or thousands separators.';
+        return;
+      }
+      const delta=Number(str)-target;
+      const digits=(answer.split('.')[1]||'').length;
+      const correct=Math.abs(delta)<(digits?0.5*10**(-digits)-1e-10:1e-9);
+      if(!correct){
+        status.textContent=(delta>0?'Too high. ':'Too low. ')+'Check the units and try the hint.';
+        return;
+      }
+      status.textContent='Correct. Open the worked calculation to check your reasoning.';
+      const solved=savedExercises();
+      if(solved){
+        solved.add(practice);
+        try {localStorage.setItem(solvedKey,JSON.stringify([...solved]));}catch{}
+      }
+    }
+    input.addEventListener('keydown',e=>{if(e.key==='Enter')verify();});
+    input.addEventListener('input',()=>{status.textContent='';});
+    exercise.append(label,input,button('Check',verify),show,button('Try again',()=>{
+      input.value='';status.textContent='';detail.hidden=true;show.textContent='Hint';
+      show.setAttribute('aria-expanded','false');input.focus();
+    }),status,detail);
+  }
+  const record=main.querySelector('.gl-record');
+  if(record){
+    function showRecord(){
+      const solved=savedExercises();
+      record.replaceChildren();
+      if(!solved){
+        record.textContent='You can practice offline. Use Quarto preview to save completed exercises in this browser.';
+        return;
+      }
+      const links=[...main.querySelectorAll('strong a[href]')].filter(a=>/practice\/\d{2}-|stats-review\.html/.test(a.getAttribute('href')));
+      let next;
+      links.forEach(a=>{
+        const code=a.getAttribute('href').match(/practice\/(\d{2})-/)?.[1]||'04';
+        a.classList.toggle('gl-done',solved.has(code));
+        if(!next&&!solved.has(code)) next=a;
+      });
+      const meter=el('progress');
+      meter.max=14;meter.value=solved.size;
+      meter.setAttribute('aria-label','Exercises solved');
+      record.append(el('strong',solved.size+' of 14 solved'),meter);
+      if(next){
+        const link=el('a','Next unsolved exercise','gl-download');
+        link.href=next.href;
+        record.append(link);
+      }else if(solved.size===14)record.append(el('span','All exercises completed.'));
+    }
+    showRecord();
+    window.addEventListener('pageshow',showRecord);
+  }
+  const quiz=main.querySelector('[data-quiz]');
+  if (quiz) {
+    const {question,options,answer,why}=JSON.parse(quiz.dataset.quiz);
+    const msg=el('p');
+    msg.setAttribute('role','status');
+    quiz.append(el('strong',question));
+    options.forEach((v,i)=>quiz.append(button(v,()=>{
+      msg.textContent=(i===answer?'Correct. ':'Try again. ')+why;
+    })));
+    quiz.append(msg);
+  }
+  const storageKey='genomicslab.lessons.v1';
+  const tracker=main.querySelector('[data-lesson], [data-curriculum]');
+  if (tracker){
+    const id=tracker.dataset.lesson;
+    const status=el('span');
+    status.setAttribute('role','status');
+    const meter=el('progress');
+    meter.max=14;
+    meter.setAttribute('aria-label','Lessons completed');
+    let ids=new Set(), available=location.protocol!=='file:';
+    try {
+      if (available) ids=new Set(JSON.parse(localStorage.getItem(storageKey)||'[]'));
+    } catch {available=false;}
+    function refresh(){
+      meter.value=ids.size;
+      status.textContent=`${ids.size} of 14 complete`;
+      if(id) toggle.textContent=ids.has(id)?'Mark incomplete':'Mark complete';
+      for (const a of main.querySelectorAll('a[href*="modules/"]')){
+        const match=a.getAttribute('href').match(/modules\/(\d\d)-/);
+        if(match) a.classList.toggle('gl-done',ids.has(match[1]));
+      }
+    }
+    const toggle=button('Mark complete',()=>{
+      if(ids.has(id)) ids.delete(id); else ids.add(id);
+      try{localStorage.setItem(storageKey,JSON.stringify([...ids]));}
+      catch{status.textContent='Storage unavailable. Progress will not persist.';return;}
+      refresh();
+    });
+    if(available){
+      tracker.append(status,meter);
+      if(id) tracker.append(toggle);
+      refresh();
+    } else tracker.append(el('small','For saved progress, use quarto preview with browser storage enabled.'));
+  }
+  const search=main.querySelector('#gl-search');
+  if(search){
+    const terms=Array.from(main.querySelectorAll('.gl-terms details'));
+    const count=el('span');
+    count.setAttribute('role','status');
+    search.after(count);
+    function filter(){
+      const query=search.value.trim().toLowerCase();
+      terms.forEach(t=>t.hidden=!t.textContent.toLowerCase().includes(query));
+      count.textContent=`${terms.filter(t=>!t.hidden).length} of ${terms.length} terms`;
+    }
+    search.addEventListener('input',filter);
+    filter();
+  }
+  const tools=main.querySelector('.gl-tools');
+  if(tools){
+    tools.append(button('Larger text', e=>{
+      const large=document.documentElement.classList.toggle('gl-large');
+      e.currentTarget.textContent=large?'Standard text':'Larger text';
+    }),button('Print / PDF',()=>window.print()));
+  }
+  main.querySelectorAll('figure img').forEach(img=>{
+    const link=el('a','Download PNG','gl-download');
+    link.href=img.src;
+    link.download=img.src.split('/').pop();
+    img.closest('figure').append(link);
+  });
+})();
+</script>

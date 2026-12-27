@@ -1,0 +1,163 @@
+---
+title: "R for biology"
+subtitle: "Module 02 · Foundations"
+---
+
+<div class="gl-track" data-lesson="02"></div>
+
+<div class="gl-tools"></div>
+
+*Allow about 35 minutes · [Glossary](../glossary.qmd) · [Setup help](../setup.qmd) · [Course map](../learning-path.qmd)*
+
+
+::: {.callout-note}
+## Dataset and validation
+These are fictional samples. The complete R script and its generated outputs are available below.
+:::
+
+## Start here if you have never used R
+
+Suppose you have six measurements for each of two groups. You want one number to summarize a typical library, but you also want to see unusual observations. R stores the spreadsheet as a **data frame**, a table whose columns have names. The expression `x$total_reads` selects one column. The arrow `<-` saves a value under a name. Run the R blocks in an R console. Type `R` in your terminal to start it and `q("no")` to leave before running Bash commands.
+
+### Calculate one row of the results by hand
+
+Here are the control yields in thousands of reads, sorted from low to high.
+
+| C05 | C02 | C04 | C01 | C06 | C03 |
+|---:|---:|---:|---:|---:|---:|
+| 870 | 980 | 1,110 | 1,250 | 1,310 | 1,400 |
+
+- **Mean** divides the total, 6,920, by six. The result is about 1,153.33 thousand reads.
+- **Median** takes the two middle values here and averages them. Halfway between 1,110 and 1,250 is 1,180 thousand reads.
+
+**Predict first.** If C05 dropped by another 60,000 reads, the mean would fall by 10,000. The middle pair would stay in place, so the median would stay the same. This is why the plot below shows individual libraries too.
+
+### Read the figure before interpreting it
+
+Each dot is a library. Read its height against the vertical axis in millions of reads. The line inside the box marks the median. The box summarizes the middle part of the observations. The whiskers show the spread under R’s boxplot rule. They do not show the uncertainty around a group mean. The interval in step 4 answers a separate question.
+
+**What does 95% mean?** Imagine repeating a study many times under the same sampling assumptions. An interval procedure with 95% coverage would include the true difference in about 95 of every 100 repetitions on average. It does not mean 95% of libraries fall inside the interval. Here the numbers were deliberately chosen, so the calculation is a demonstration.
+
+## Biological question
+
+How does simulated sequencing-library yield vary between the two fictional sample groups?
+
+### Learning objectives
+
+- Import and inspect a TSV as an R data frame.
+- Work with numeric and categorical variables.
+- Calculate group summaries and draw an interpretable distribution plot.
+
+**Before you start.** Complete module 01. Run the R blocks in order in one session from the repository root.
+
+## 1. Read and validate
+
+```r
+stopifnot(system2("python3", "scripts/validate_qc.py") == 0L)
+x <- read.delim("datasets/synthetic/library_qc.tsv", na.strings = character())
+str(x)
+stopifnot(nrow(x) == 12L, !anyDuplicated(x$sample_id))
+stopifnot(all(x$q30_pct >= 0 & x$q30_pct <= 100))
+```
+
+The checks catch certain malformed inputs; they cannot establish whether a biological experiment was designed well.
+
+**Biological interpretation.** An ID links a measurement to a library. A duplicate could count the same preparation twice. Resolve it against the sample sheet before interpreting group sizes.
+
+## 2. Summarize by group
+
+```r
+x$group <- factor(x$group, levels = c("control", "treated"))
+tapply(x$total_reads, x$group, mean)
+tapply(x$total_reads, x$group, median)
+table(x$group, useNA = "always")
+stopifnot(!anyNA(x$group), all(table(x$group) == 6L))
+```
+
+**Tip.** Converting an unexpected label to a factor with fixed levels produces a missing value. Display the missing category explicitly and reconcile the counts with the input.
+
+**Biological interpretation.** The control mean falls below its median. The low yields of C02 and C05 pull the mean down. These summaries cannot tell us why those libraries yielded fewer reads.
+
+## 3. Visualize individual libraries
+
+```r
+boxplot(total_reads / 1e6 ~ group, data = x,
+        ylab = "Total reads (millions)",
+        xlab = "Fictional group")
+stripchart(total_reads / 1e6 ~ group, data = x,
+           vertical = TRUE, method = "stack", add = TRUE, pch = 19)
+```
+
+Showing individual observations is important with only six libraries in each group.
+
+**Biological interpretation.** The smallest treated yield exceeds the largest control yield by 50,000 reads. Check for shared preparation dates or sequencing runs before attributing separation to treatment. This fictional table contains neither variable.
+
+## 4. Quantify uncertainty under a model
+
+```r
+a <- x$total_reads[x$group == "treated"]
+b <- x$total_reads[x$group == "control"]
+fit <- t.test(a, b, var.equal = FALSE, conf.level = 0.95)
+round(fit$conf.int)
+round(mean(a) - mean(b))
+```
+
+Put treated first to preserve the sign. The [Welch interval](../../results/tables/welch_interval.tsv) uses the difference in means plus or minus a t critical value times the standard error. The standard error is the square root of the sum of the two sample variances divided by their respective group sizes. Here it is 93,455 reads, with approximately 7.49 degrees of freedom.
+
+**Biological interpretation.** Under an illustrative independent-sampling model with approximately normal yields within each group and potentially unequal variances, the approximate 95% interval spans 200,221 to 636,446 reads. Six libraries per group give little information about distribution tails. The values were hand-picked, so this interval demonstrates a calculation only. It cannot establish uncertainty about an actual biological population.
+
+## 5. Reproduce the complete analysis
+
+```bash
+Rscript --vanilla modules/02_r_for_biology/run.R
+```
+
+The [R script](../../modules/02_r_for_biology/run.R) generated a [group summary table](../../results/tables/r_group_summary.tsv) and [yield visualization](../../results/figures/r_group_yield.png) from the shared synthetic input.
+
+**Biological interpretation.** Each point represents one library, regardless of how many reads it contains. A million reads from one preparation still represent one preparation.
+
+## Verified results
+
+| Fictional group | Number of libraries | Mean read count | Median read count |
+|---|---:|---:|---:|
+| Control | 6 | 1,153,333.33 | 1,180,000 |
+| Treated | 6 | 1,571,666.67 | 1,560,000 |
+
+![Boxplots with individual points for all fictional libraries, grouped by simulated condition.](../../results/figures/r_group_yield.png){fig-alt="Six control points lie below all six treated points."}
+
+## Interpretation and limitations
+
+Read yield is a technical measurement, not gene expression or a treatment phenotype. These invented group labels and values cannot support a biological inference. The example is intentionally small.
+
+## Read the evidence
+
+![Lowering C05 by 60,000 reads lowers the control mean by 10,000. The middle pair stays fixed, so the median stays fixed.](../../results/figures/lesson02.png){fig-alt="Mean yield drops from 1,153 to 1,143 thousand reads while the median stays at 1,180 thousand."}
+
+Look at the values printed above the bars. The change is deliberately small compared with the total yield. A summary of between-library spread and an interval around a mean answer different questions. [Krzywinski and Altman, 2013](https://doi.org/10.1038/nmeth.2659) explain how to read uncertainty bars. [Sims et al., 2014](https://doi.org/10.1038/nrg3642) discuss why the required depth depends on the genomic question.
+
+[Reproduce the figure](../../scripts/illustrate.py)
+
+## Practice
+
+- Compute group means for Q30 percentage instead of total reads.
+- Show median rather than mean and compare the summaries.
+- Describe a scenario in which sequencing batch could be confounded with group.
+
+## Further reading
+
+- In R, run `?stats::t.test` and inspect the arguments `paired` and `var.equal`.
+
+- [An Introduction to R, CRAN](https://cran.r-project.org/manuals.html)
+- [R base documentation](https://stat.ethz.ch/R-manual/R-devel/library/base/html/00Index.html)
+
+## Apply what you learned
+
+[Follow-up practical · Why do two standard deviations disagree?](../practice/02-r.qmd)
+
+[Try the interactive experiment](../public/02-r.qmd#reasoning) · **Public data lab 02** · [Does the supplement difference depend on dose?](../public/02-r.qmd)
+
+## Quick check
+
+<div class="gl-quiz" data-quiz="{&quot;question&quot;: &quot;One extreme value falls farther below the middle pair. Which summary stays fixed?&quot;, &quot;options&quot;: [&quot;Mean&quot;, &quot;Range&quot;, &quot;Median&quot;], &quot;answer&quot;: 2, &quot;why&quot;: &quot;The two middle values have not moved.&quot;}"></div>
+
+[Continue to Python for biology](03-python.qmd)

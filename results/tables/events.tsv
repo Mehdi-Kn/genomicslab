@@ -1,0 +1,9 @@
+event	class	size_bp	truth	reported
+D1	DEL	120	1	1
+D2	DEL	240	1	0
+D3	DEL	800	1	1
+D4	DEL	900	0	1
+I1	INS	150	1	1
+I2	INS	200	0	1
+I3	INS	650	1	0
+I4	INS	720	1	0

@@ -1,0 +1,81 @@
+---
+title: "Structural bioinformatics"
+subtitle: "Module 11 · Multi-omics"
+---
+
+<div class="gl-track" data-lesson="11"></div>
+
+<div class="gl-tools"></div>
+
+*Allow about 25 minutes · [Glossary](../glossary.qmd) · [Setup help](../setup.qmd) · [Course map](../learning-path.qmd)*
+
+
+## Can two models agree in the middle and disagree at one end?
+
+**Before you start.** Review averages in module 02. Coordinates are given in ångströms (Å), a unit equal to one ten-billionth of a meter. Use a terminal in the project folder with the course environment active. All observations in this lesson are fictional. The papers explain the methods and biology. They did not supply the example data.
+
+**What you will learn.** Read a coordinate table, compute distances and separate a structural observation from a claim about function.
+
+## 1. From a chain to a shape
+
+A protein is a chain of amino acids. An amino acid within the chain is often called a residue. Folding can bring residues far apart in the sequence close together in space. A structural model assigns positions to atoms. For a broad comparison one might track a corresponding backbone atom per residue. [Jumper et al., 2021](https://doi.org/10.1038/s41586-021-03819-2) describe prediction of protein structures from sequence information.
+
+Here we use six **schematic points**. They do not represent a physical protein or an AlphaFold prediction. We supply the correspondence and coordinate frame in advance. Point 1 in A pairs with point 1 in B. Points 1–4 are labeled core, and 5–6 form the end. These labels were chosen before calculating distances.
+
+**Biological interpretation.** Sequence similarity describes shared letters in an alignment. Spatial similarity describes geometry under a chosen correspondence. Different sequences can share a broad shape. A picture alone does not identify a protein’s biological role.
+
+## 2. Reproduce the example
+
+```bash
+python modules/advanced/run.py 11
+cat results/tables/structure.tsv
+```
+
+[structure table](../../results/tables/structure.tsv) · [Analysis source](../../modules/advanced/run.py) · [Figure source](../../scripts/illustrate.py)
+
+The three coordinates ax, ay and az give a point's position in model A. The next three do the same for B. Imagine moving along three perpendicular rulers. Subtract the coordinates, square the three differences, add them and take the square root.
+
+For point 5 the two locations are (0, 8, 0) and (0, 8, 3). Only the last coordinate changes. Its distance is √(0² + 0² + 3²) = 3 Å. Repeat for point 6 to get 6 Å.
+
+**Biological interpretation.** The models disagree most near one end. The table does not say whether the end moves in a living system, whether different states were sampled or whether one model is uncertain.
+
+![Corresponding points in two schematic models. Dotted segments connect paired coordinates. Points 1 and 4 coincide. Lines show point order only.](../../results/figures/concept11.png){fig-alt="Two paths largely overlap for the first four points then diverge vertically by 3 and 6 angstroms."}
+
+## 3. Find the points that dominate the average
+
+![Point 6 contributes a displacement of 6 Å. The root mean square rises from 0.71 Å for points 1–4 to 2.80 Å across all six points.](../../results/figures/lesson11.png){fig-alt="Displacements of 0, 1, 1, 0, 3 and 6 angstroms give an overall root mean square of 2.8 angstroms."}
+
+The **root mean square** gives larger deviations more influence. Squaring the distances 0, 1, 1, 0, 3 and 6 gives 0, 1, 1, 0, 9 and 36. The sum is 47. Divide by six and take the square root to obtain 2.799 Å. Point 6 alone accounts for 36/47, about 77% of the squared discrepancy.
+
+The first four points give √(2/4) = 0.707 Å. The coordinates did not change. Only the set of included points changed. These are fixed-frame comparisons. We do not optimize rotation or translation. See [Methods of protein structure comparison](https://pmc.ncbi.nlm.nih.gov/articles/PMC4321859/) for the wider problem of structural alignment.
+
+**Biological interpretation.** Reporting only the core value would hide disagreement at the end. Reporting only the global value would hide how well the core agrees. Show both and state how the region was selected.
+
+## 4. Decide what would make a functional claim credible
+
+A prediction can be locally confident while the relative placement of larger regions remains uncertain. In a predicted structure, per-residue confidence and uncertainty in relative position answer different questions. A high confidence score cannot replace a measurement of biological activity. [Akdel et al., 2022](https://doi.org/10.1038/s41594-022-00849-w) evaluate uses and limitations of predicted structures.
+
+**Analysis tip.** Check whether the same residues are present in both structures. Missing coordinates do not mean a residue has zero displacement. If all points move together by the same amount, inspect the coordinate frame before discussing shape.
+
+**Biological interpretation.** These points support a statement about the location of disagreement. We have no evidence of binding, altered function or disease.
+
+## Practice
+
+If every point in A is copied and shifted exactly 4 Å along one axis, what does the fixed-frame statistic report?
+
+::: {.callout-tip collapse="true"}
+## Worked answer
+Every displacement is 4 Å, so the root mean square is also 4 Å. The internal shape is identical. Aligning the two copies by translation would remove the difference.
+:::
+
+## Apply what you learned
+
+[Follow-up practical · Did the shape change or just the coordinate frame?](../practice/11-proteins.qmd)
+
+[Try the interactive experiment](../public/11-proteins.qmd#reasoning) · **Public data lab 11** · [What does a finer protein structure resolve?](../public/11-proteins.qmd)
+
+## Quick check
+
+<div class="gl-quiz" data-quiz="{&quot;question&quot;: &quot;Can a rigid shift alone change fixed-frame displacement?&quot;, &quot;options&quot;: [&quot;Yes&quot;, &quot;No&quot;], &quot;answer&quot;: 0, &quot;why&quot;: &quot;A translation changes coordinates while preserving internal distances.&quot;}"></div>
+
+[Continue to Reproducible workflows and HPC](12-workflows.qmd)

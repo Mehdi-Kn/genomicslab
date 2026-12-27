@@ -1,0 +1,11 @@
+---
+title: "About"
+---
+
+GenomicsLab is an independent, open-source learning initiative by Mehdi Knidiri, focused on reproducible computational biology, genomics and data analysis.
+
+The curriculum emphasizes original examples, transparent data provenance, biological interpretation, tests and honest reporting of limitations. It is not an official University of Tokyo course or institutional endorsement.
+
+This is the first development release. All fourteen introductory exercises include executable code and synthetic examples. Each module also has a [public data companion](public-data.qmd). The exercises teach interpretation with small tables and simplified models. Full raw-data pipelines and external validation remain future work.
+
+Original code is licensed under MIT. Original learning materials and synthetic teaching figures use CC BY 4.0. External datasets and tools retain their respective licenses.

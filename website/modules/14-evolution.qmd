@@ -1,0 +1,96 @@
+---
+title: "Evolutionary and comparative genomics"
+subtitle: "Module 14 · Advanced genomics"
+---
+
+<div class="gl-track" data-lesson="14"></div>
+
+<div class="gl-tools"></div>
+
+*Allow about 35 minutes · [Glossary](../glossary.qmd) · [Setup help](../setup.qmd) · [Course map](../learning-path.qmd)*
+
+
+## How much of a proposed evolutionary relationship depends on a few columns?
+
+**Before you start.** Review enumeration in module 04 and the meaning of a locus in module 13. Use a terminal in the project folder with the course environment active. All observations in this lesson are fictional. The papers explain the methods and biology. They did not supply the example data.
+
+**What you will learn.** Translate aligned characters into competing splits, interpret bootstrap frequencies and separate gene history from species history.
+
+## 1. Decide what can be compared
+
+An alignment places positions thought to correspond across sequences in the same column. **Homology** means shared evolutionary origin. Orthologs trace their separation to a speciation event. Paralogs trace theirs to gene duplication. A genome can contain several related copies, so selecting the most similar copy does not settle the history of those copies. See [Fitch, 1970](https://doi.org/10.2307/2412448).
+
+Imagine four fictional taxa called A, B, C and D. We have eight preclassified columns from a hypothetical alignment. The symbols 0 and 1 below mean two alternative states. They do not encode an ancestral direction.
+
+| A | B | C | D | Interpretation | Columns |
+|---|---|---|---|---|---:|
+| 0 | 0 | 1 | 1 | A with B, C with D | 4 |
+| 0 | 1 | 0 | 1 | A with C, B with D | 2 |
+| 0 | 1 | 1 | 0 | A with D, B with C | 1 |
+| 0 | 0 | 0 | 0 | Constant across taxa | 1 |
+
+**Biological interpretation.** A shared state can reflect inheritance from a common ancestor. Independent changes or reversals can produce a similar pattern. We assume correspondence for the arithmetic. There is no real alignment or organism in this exercise.
+
+## 2. Reproduce the example
+
+```bash
+python modules/advanced/run.py 14
+cat results/tables/patterns.tsv
+cat results/tables/support.tsv
+```
+
+[patterns table](../../results/tables/patterns.tsv) · [support table](../../results/tables/support.tsv) · [Analysis source](../../modules/advanced/run.py) · [Figure source](../../scripts/illustrate.py)
+
+Read AB|CD as an edge that separates A and B from C and D in an unrooted tree. It does not mean A gave rise to B. With four taxa there are three possible resolved unrooted splits. Our rule awards one vote to each two-against-two column. A constant column gives no vote. The original counts are 4, 2 and 1. The leading split has four of seven informative votes and four of eight total columns.
+
+**Biological interpretation.** The plurality gives a candidate grouping under a simple rule. It does not give a root, divergence dates, branch lengths or a direction of change.
+
+![The central edge separates the two pairs in each possible unrooted split. Branch lengths are illustrative. Rotating the diagram does not change a split.](../../results/figures/concept14.png){fig-alt="Three unrooted trees pair A with B, C and D respectively. The other two taxa form the opposite pair."}
+
+## 3. Resample the evidence
+
+The **bootstrap** asks how a result varies when we draw columns again from the observed collection. [Felsenstein, 1985](https://doi.org/10.1111/j.1558-5646.1985.tb00420.x) introduced this approach to phylogenetic support. Here we deliberately use a small voting problem to make the arithmetic inspectable.
+
+1. Draw eight column indices with replacement. A column can appear twice or be missed entirely.
+2. Count the three types of informative patterns. Keep constant columns in the draw.
+3. Record a winner only if its count is strictly larger than both others. Record all ties separately.
+4. Weight every possible ordered draw equally. There are 8⁸ = 16,777,216 draws.
+
+![Four of eight columns favor AB versus CD. In exact resampling this split wins alone in 70.74% of draws. Ties account for 13.56%.](../../results/figures/lesson14.png){fig-alt="Split votes are four, two and one. AB with CD leads in approximately 71 percent of resamples."}
+
+There are 11,868,256 draws with AB|CD alone in first place. Dividing by 16,777,216 gives 70.74%. The other splits win 13.39% and 2.31%. The remaining 13.56% are ties. The script groups equivalent outcomes by their counts and uses multinomial weights, so the result has no random seed or Monte Carlo noise.
+
+**Check the arithmetic.** A draw with counts (4, 2, 1, 1) has 8!/(4!2!1!1!) = 840 orderings of its categories. Each of the four first-category draws could come from four original columns and each second-category draw from two. Its total multiplicity is 840 × 4⁴ × 2² = 860,160. Counting each pattern combination just once would assign incorrect weights.
+
+**Biological interpretation.** The percentage describes the behavior of this procedure on these eight columns. It is not the probability that the species tree is correct. Resampling columns also treats them as exchangeable units, an assumption worth examining for linked or strongly dependent sites.
+
+## 4. Connect the result to a genome
+
+A gene duplication can leave two copies in an ancestor. If descendants retain different copies, a comparison may trace the duplication rather than the split of the species. [Conserved neighboring genes](https://pmc.ncbi.nlm.nih.gov/articles/PMC3178058/), often discussed as synteny, provide additional context for deciding which regions correspond. [Fitch’s terminology](https://doi.org/10.2307/2412448) helps state exactly which relationship you intend to test.
+
+**Analysis tip.** Report the taxon set, rule for retaining alignment columns, treatment of gaps, unit resampled and handling of ties. A high resampling frequency cannot repair an incorrect choice of gene copies. This lesson does not estimate a substitution model or test selection.
+
+**Biological interpretation.** Agreement across a short region supports a hypothesis about that region. To discuss a species history, ask whether independent regions agree and whether their individual histories could differ.
+
+## Capstone · Write a defensible result
+
+Write four sentences naming the input, the observed split, its resampling behavior and one unresolved biological question. Then imagine deleting one AB|CD column. Does the original winner change?
+
+::: {.callout-tip collapse="true"}
+## Worked answer
+Eight fictional columns were classified for four taxa. Four columns supported AB|CD, two supported AC|BD, one supported AD|BC and one was constant. AB|CD won alone in 70.74% of eight-column bootstrap draws under the specified voting rule. Whether the four sequences would be orthologous remains unknown.
+
+Removing one leading column leaves a 3–2–1 vote. The winner remains the same, but the original resampling frequency belongs to the eight-column input and cannot be reused.
+:::
+
+## Apply what you learned
+
+[Follow-up practical · Can support rise without gaining a single vote?](../practice/14-evolution.qmd)
+
+[Try the interactive experiment](../public/14-evolution.qmd#reasoning) · **Public data lab 14** · [How much of the plant gene catalog is shared?](../public/14-evolution.qmd)
+
+## Quick check
+
+<div class="gl-quiz" data-quiz="{&quot;question&quot;: &quot;What does 70.74% describe?&quot;, &quot;options&quot;: [&quot;Probability the tree is true&quot;, &quot;Fraction of draws with one specified winner&quot;], &quot;answer&quot;: 1, &quot;why&quot;: &quot;It is a frequency under the eight-column resampling and voting rules.&quot;}"></div>
+
+[Return to the curriculum](../learning-path.qmd)

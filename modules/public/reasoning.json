@@ -1,0 +1,128 @@
+{
+  "01": {
+    "predict": "Predict which diet has the largest influence on overall attendance.",
+    "control": "Diets included",
+    "question": "What explains the rise when diet 1 is omitted?",
+    "supported": "The remaining diets have higher attendance.",
+    "unsupported": "Diet 1 caused chicks to stop growing.",
+    "reason": "Excluding a low-attendance group changes the mixture. No growth outcome enters this calculation.",
+    "challenge": "Compare earlier weights by later attendance within each diet. Would the missing visits change which animals represent the group?"
+  },
+  "02": {
+    "predict": "Will the difference keep its sign at the largest dose?",
+    "control": "Vitamin C dose",
+    "question": "What would establish similar responses at 2 mg?",
+    "supported": "An interval inside a meaningful equivalence margin.",
+    "unsupported": "A difference close to zero in this sample.",
+    "reason": "Sampling uncertainty can hide a difference that matters biologically.",
+    "challenge": "Choose the largest acceptable difference before inspecting a confidence interval. Explain who should set that margin."
+  },
+  "03": {
+    "predict": "Predict which species contributes most flowers in the shared interval.",
+    "control": "Species",
+    "question": "What can determine whether petal width helps identification?",
+    "supported": "Compare prediction errors on held-out flowers.",
+    "unsupported": "Count overlapping lengths as mistakes.",
+    "reason": "A shared range is a property of the sample. Error depends on a rule and its predictions.",
+    "challenge": "Describe how you would keep test flowers out of decisions about cutoffs."
+  },
+  "04": {
+    "predict": "Find a contrast where the statistical decision changes but the estimate stays fixed.",
+    "control": "Contrast and test",
+    "question": "Why does treatment 2 versus control cross 0.05?",
+    "supported": "Holm adjusts for examining three contrasts.",
+    "unsupported": "Correction made the plants more similar.",
+    "reason": "The sample means are fixed. The correction changes the evidence required across the family of comparisons.",
+    "challenge": "Write down your primary comparison before seeing the estimates. When should the other two be exploratory?"
+  },
+  "05": {
+    "predict": "Predict which library exceeds half a million reads of disagreement.",
+    "control": "Library",
+    "question": "What should you request before excluding a library?",
+    "supported": "Unrounded metrics and the definition of reads per cell.",
+    "unsupported": "A different storage label for that sample.",
+    "reason": "A residual can reveal inconsistent reporting or denominators. It cannot diagnose cell damage.",
+    "challenge": "Name one original metric that would distinguish rounding from a denominator mismatch."
+  },
+  "06": {
+    "predict": "Predict whether insertion and deletion alleles together outnumber SNVs.",
+    "control": "Allele class",
+    "question": "What belongs in the denominator for a class share?",
+    "supported": "All distinct alternate alleles in the catalog.",
+    "unsupported": "All genomic addresses containing a variant.",
+    "reason": "A single address can contribute several alternatives. Each class here counts alleles.",
+    "challenge": "Draw one address with two alternate alleles. How would it contribute to each denominator?"
+  },
+  "07": {
+    "predict": "Compare the most common and least common categories.",
+    "control": "Structural variant class",
+    "question": "How could we compare sensitivity across classes?",
+    "supported": "Measure recovery against independently verified events.",
+    "unsupported": "Compare catalog counts alone.",
+    "reason": "The observed count depends both on how many events exist and how many were detected.",
+    "challenge": "Explain why a class with few catalog entries could still have high sensitivity."
+  },
+  "08": {
+    "predict": "Predict how counting rows instead of genes changes the headline result.",
+    "control": "Cutoff at twofold change",
+    "question": "How should a gene passing on three days contribute to the union?",
+    "supported": "Count it once.",
+    "unsupported": "Count it three times.",
+    "reason": "Three comparisons can describe one gene. A union preserves its identity across days.",
+    "challenge": "Would your conclusion change if the question concerned persistence over time? Define a new counting rule."
+  },
+  "09": {
+    "predict": "Predict whether depth and detected genes move in the same direction.",
+    "control": "Library summary",
+    "question": "Which additional data would support a claim across people?",
+    "supported": "Paired fresh and frozen samples from more donors.",
+    "unsupported": "More technical libraries from the same donor.",
+    "reason": "Technical repetition can sharpen a measurement within one donor. It cannot estimate variation across people.",
+    "challenge": "Sketch a paired comparison. Explain how matching within donor reduces competing explanations."
+  },
+  "10": {
+    "predict": "Predict which land use reverses the direction of the comparison.",
+    "control": "Land use",
+    "question": "What does the reversal support?",
+    "supported": "The observed differences vary across land uses.",
+    "unsupported": "The river causes the same response in every habitat.",
+    "reason": "Signs differ across the published means. Land use and other site conditions may also differ.",
+    "challenge": "List a site characteristic you would measure before interpreting a distance effect."
+  },
+  "11": {
+    "predict": "Predict how resolution and deposited atom counts vary together.",
+    "control": "Crambin record",
+    "question": "How would you investigate the extra modeled atoms?",
+    "supported": "Compare solvent, hydrogen and alternate position records.",
+    "unsupported": "Infer that the protein acquired new residues.",
+    "reason": "The atom total includes modeling decisions. Finer resolution can reveal additional details.",
+    "challenge": "Specify a common subset of atoms for a fair structural comparison."
+  },
+  "12": {
+    "predict": "Find the smallest tolerance that stops the discrepancy flag.",
+    "control": "Hypothetical acceptance rule",
+    "question": "What changes when the allowed difference reaches three?",
+    "supported": "The automated decision changes.",
+    "unsupported": "The original totals become equal.",
+    "reason": "A tolerance controls when a check raises an alert. The underlying discrepancy survives.",
+    "challenge": "Propose a rule for accepting rounding in a percentage versus accepting a discrepancy in an integer count."
+  },
+  "13": {
+    "predict": "Predict how excluding small groups changes the fraction with observed excess.",
+    "control": "Minimum group size",
+    "question": "Why could this fraction change?",
+    "supported": "The filter changes which groups are represented.",
+    "unsupported": "The filter changes the seedlings’ genotypes.",
+    "reason": "The rule removes whole groups while leaving each retained estimate untouched.",
+    "challenge": "Explain when equal weighting of groups would answer a different question from weighting by sample size."
+  },
+  "14": {
+    "predict": "Predict how many families disappear when only core families are retained.",
+    "control": "Family categories retained",
+    "question": "What could change a private family’s classification?",
+    "supported": "Finding a matching family in a newly sampled genome.",
+    "unsupported": "Renaming the existing genome.",
+    "reason": "Private status depends on the genomes surveyed and how their genes were annotated.",
+    "challenge": "Describe a comparison that could separate missing annotation from genuine absence."
+  }
+}

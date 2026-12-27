@@ -1,0 +1,50 @@
+---
+title: "Public data lab"
+---
+
+[What did we verify?](evidence.qmd) · [Try 20 drought thresholds](public/08-transcriptomics.qmd#explorer)
+
+Start with a question, inspect the evidence and check the arithmetic. Every module has a public companion alongside its synthetic exercise. **Try [the drought study](public/08-transcriptomics.qmd)** to see how one threshold changes a published result, or [audit a discrepancy](public/12-workflows.qmd) with a calculator.
+
+## Run an experiment {#experiments}
+
+Start with [the dose comparison](public/02-r.qmd#reasoning) or [the sequencing audit](public/05-ngs.qmd#reasoning). Every study below has a **Test your reasoning** panel. Predict what will change, compare settings, then defend one conclusion. Open the reviewer question to identify what evidence is still missing. These controls use local results and work offline.
+
+| Module | Question | Evidence |
+|---|---|---|
+| 01 | [Who is still measured on day 21?](public/01-linux.qmd) | Reanalysis |
+| 02 | [Does the supplement difference depend on dose?](public/02-r.qmd) | Reanalysis |
+| 03 | [Can one petal identify a species?](public/03-python.qmd) | Reanalysis |
+| 04 | [Which plant contrast survives three comparisons?](public/04-statistics.qmd) | Method comparison |
+| 05 | [Can we recover the reported read totals?](public/05-ngs.qmd) | Rounding audit |
+| 06 | [Why are there more alleles than sites?](public/06-variants.qmd) | Table reproduction |
+| 07 | [Which structural changes dominate the catalog?](public/07-structural-variants.qmd) | Table reproduction |
+| 08 | [Which threshold recovers the drought result?](public/08-transcriptomics.qmd) | Supplement reproduction |
+| 09 | [Do more reads reveal more genes?](public/09-single-cell.qmd) | Reanalysis |
+| 10 | [Does soil diversity change in the same direction?](public/10-metagenomics.qmd) | Reanalysis |
+| 11 | [What does a finer protein structure resolve?](public/11-proteins.qmd) | Archive comparison |
+| 12 | [What happens when a paper disagrees with itself?](public/12-workflows.qmd) | Discrepancy audit |
+| 13 | [What does an average seedling group represent?](public/13-population-genetics.qmd) | Reanalysis |
+| 14 | [How much of the plant gene catalog is shared?](public/14-evolution.qmd) | Figure reproduction |
+
+## Rebuild locally {#rebuild}
+
+From the repository root with the [course environment](setup.qmd) active, run
+
+```bash
+python scripts/generate_data.py
+python scripts/run_lessons.py --require-r
+python -m unittest discover -s tests
+```
+
+This uses the R datasets installed locally and checks the SHA-256 fingerprints of the public inputs before analysis. Once the PlantGrowth tables exist, rerun just this track with `python modules/public/run.py` then `python modules/public/sensitivity.py` and `python modules/public/reasoning.py`. Look for `public01` through `public14` in the results tables and figures folders.
+
+For an independent online check run `python modules/public/extract.py --remote`. It downloads source records in memory and compares newly extracted fields with each saved table. A change in the upstream file with identical selected values is reported separately. A changed extract stops the check. Review differences before updating a snapshot.
+
+## What counts as reproduction?
+
+A **reanalysis** asks a new question using public observations. A **table or figure reproduction** recovers a published number from reported components. The drought study starts with published statistical results for individual gene comparisons. None of these reruns raw sequencing, genome assembly or original model fitting. Human studies use only published aggregates.
+
+[Source manifest](../modules/public/sources.json) · [Extractor](../modules/public/extract.py) · [Analysis](../modules/public/run.py)
+
+Inputs are selected numeric fields with shortened labels. Gene identifiers are replaced by consecutive numbers in order of first appearance. Article extracts retain the attribution and license shown on each lesson, including [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) where specified. Protein metadata follow the [RCSB usage policy](https://www.rcsb.org/pages/usage-policy). R observations are read from the installed datasets package.

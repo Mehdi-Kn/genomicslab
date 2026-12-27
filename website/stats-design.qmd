@@ -1,0 +1,89 @@
+---
+title: "What counts as one observation?"
+subtitle: "Statistics 1 of 6 · Design and measurement"
+---
+
+<div class="gl-tools"></div>
+
+[Statistics guide](modules/04-statistics.qmd) · [Glossary](glossary.qmd) · [Reading list](papers.qmd)
+
+
+A colleague has handed you twelve sequencing libraries. Six carry a control label and six a treatment label. The treated libraries produced more reads. Your colleague asks, “Does the treatment work?” Before opening a statistics package, try to finish this sentence in two ways.
+
+> If I had to repeat one independent part of this study, I would repeat ___.
+
+One answer might be “collecting material from another organism.” Another might be “reading the same preparation again.” They describe different sources of variation. Your choice determines which error you can measure and which conclusion the data can support.
+
+This lesson uses the [fictional QC table](../datasets/synthetic/library_qc.tsv). You can follow all six sections in a browser. To reproduce the code, use the [setup guide](setup.qmd). The final two sections introduce a separate public dataset.
+
+## Start with the thing being counted
+
+A DNA letter is a measurement at one position. A read is a reported sequence of letters. One library can yield many reads. A single specimen can supply several libraries. A donor can supply more than one specimen. This hierarchy is easy to lose when the only thing in front of you is a table.
+
+Think of weighing a stack of ten books three times. The scale has made three measurements of one stack. Those readings may tell you how stable the scale is. You cannot use them to estimate how much stacks vary across libraries in different cities. Similarly, seeing the same preparation more precisely does not reveal how preparations vary between donors.
+
+The **observational unit** is what occupies a row of your measurements. The **experimental unit** is the smallest unit independently assigned to a condition. The **sampling unit** depends on how items were selected. Sometimes all three coincide. Sometimes an entire tray receives treatment, several plants grow on the tray and a researcher weighs multiple leaves per plant. In that example a row could represent a leaf while the treatment was assigned to a tray.
+
+![Two possible origins for twelve measurements. The lines connect libraries from the same hypothetical donor.](../results/figures/stats01.png){fig-alt="The upper row shows twelve independent donor labels. The lower row shows six pairs sharing donor labels."}
+
+Neither arrangement is encoded in our sample names. C01 and T01 sharing digits does not establish that they are paired. You need the sample sheet or an explicit statement of design. [Lazic and colleagues](https://doi.org/10.1371/journal.pbio.2005282) explain why identifying the experimental unit is essential when several measurements come from each unit.
+
+**Biological interpretation.** A library yield is a technical outcome. If a treatment changed tissue biology, that could be one possible reason for a change in yield. Material quality, preparation, allocation of sequencing capacity and differences in the sampled tissue could also matter. Our constructed example has no records that let us distinguish those explanations.
+
+## Write the question in measurable terms
+
+Replace “Does it work?” with a question someone else could reconstruct from the column names. Start with the population or set of items, then name a quantity, a comparison and a direction.
+
+| Decision | Choice for this exercise | Why it matters |
+|---|---|---|
+| Which records? | All twelve original libraries | Keeps the primary analysis separate from filtering |
+| What outcome? | Total reads per library | Distinguishes yield from base quality |
+| Which summary? | Arithmetic mean within each label | Weights libraries equally |
+| Which direction? | Treated minus control | Positive means higher treated yield |
+| What scope? | These twelve constructed records | No claim about a population of organisms |
+
+The quantity you want to learn about is sometimes called an **estimand**. The rule used to calculate a value from data is an **estimator**. Its numerical result on your data is an **estimate**. Here you can describe the twelve fixed records exactly. If you wish to estimate something outside them, you must add a story about sampling. The records themselves do not supply that story.
+
+**Try a different question.** Suppose the sequencing facility wants to know the fraction of all reads contributed by the treated group. Add all treated reads and divide by the sum across both groups. That answers a capacity question. The mean difference answers a per-library question. If the groups had unequal numbers of libraries, one group could contribute more total reads while producing fewer reads per library.
+
+## Draw the observations before fitting a model
+
+![Each dot is a library. The dashed lines mark the two group averages. The smallest treated yield exceeds the largest control yield.](../results/figures/stats02.png){fig-alt="Control points range from 870 to 1400 thousand reads and treated points from 1450 to 1720 thousand."}
+
+Cover the dashed lines with a finger and read the dots. The controls span 530,000 reads, from 870,000 to 1,400,000. The treated libraries span 270,000 reads. The lowest treated value is 1,450,000. The gap between the nearest observations is only 50,000, much smaller than the difference between group means.
+
+This shows why “gap” needs a definition. The distance between the two closest points, the difference in means and the amount of overlap are three properties of the same plot. If a reader expects a group difference of 418,333 reads to describe every pair of samples, the nearest pair immediately shows the problem.
+
+**Reading tip.** Look at the axis label before looking at the numbers. A value of 1,400 on this figure means 1,400 thousand reads. Multiplying both groups by the same positive scale factor multiplies their difference by that factor. The ordering stays the same.
+
+## Identify what could mimic a treatment effect
+
+Imagine that one team processed controls on Monday and another processed treated samples on Friday. You observe higher Friday yields. A model with one treatment indicator and one Friday indicator receives two identical columns. There is no observation that tells you what a treated Monday or a control Friday would have looked like. More rows following that same pattern would repeat the ambiguity.
+
+A **confounder** is a source of alternative explanation connected to both the comparison and the outcome. A **batch** is a set of items handled together. A batch can be harmless for a particular comparison, or it can limit what that comparison identifies. A clean plot does not decide which case applies.
+
+| Hypothetical plan | Question the plan can address |
+|---|---|
+| Both conditions represented on both days | Compare conditions within day if the design supports it |
+| Each day contains just one condition | Describe the combined day and condition difference |
+| Each donor measured twice, once per condition | Describe within-donor changes if the pairing is documented |
+
+**Biological interpretation.** A large number of reads can coexist with very little information about between-donor variation. To see how this plays out with many cells, revisit [the donor-weighting example](modules/09-single-cell.qmd) after this chapter.
+
+## Write a one-minute analysis plan
+
+Before calculating anything, save a short record of the question. This version is intentionally restricted to the exercise.
+
+> I will report the mean read count for each fictional group and subtract control from treated. The primary summary includes all twelve rows. I will display individual libraries, inspect the impact of omitting each row and report the result after applying the existing QC rule separately. Assignment-based calculations will be labeled hypothetical because the labels were constructed.
+
+This paragraph prevents a common misunderstanding. Someone reading only the final plot might assume the group definition, threshold and statistic were chosen before the result was known. Writing down the plan distinguishes a teaching decision from an actual preregistered research protocol.
+
+::: {.callout-tip collapse="true"}
+## Check yourself · Three measurements per specimen
+
+A collaborator sends three technical measurements from each of four independently sampled specimens. How many specimen-level observations can you distinguish?
+
+You can distinguish four specimens. The twelve measurements may help quantify technical repeatability. Taking a mean per specimen could be a useful summary if measurements are comparable. That choice would hide within-specimen differences, so retain the original rows. If all four specimens came from a single donor, the number of independent donors is still one.
+:::
+
+[Chapter guide](modules/04-statistics.qmd) · [Next · Effect size and uncertainty](stats-uncertainty.qmd)

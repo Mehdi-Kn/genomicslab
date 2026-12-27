@@ -1,0 +1,5 @@
+position	ref	alt	ref_count	alt_count	depth	alt_fraction	feature
+1	A	G	8	2	10	0.200	outside
+2	C	T	1	1	2	0.500	region_A
+3	G	A	0	0	0	NA	region_A
+4	T	C	5	5	10	0.500	outside

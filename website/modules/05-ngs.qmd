@@ -1,0 +1,80 @@
+---
+title: "NGS fundamentals"
+subtitle: "Module 05 · How much of the DNA did we see?"
+---
+
+<div class="gl-track" data-lesson="05"></div>
+
+<div class="gl-tools"></div>
+
+*Allow about 20 minutes · [Glossary](../glossary.qmd) · [Setup help](../setup.qmd) · [Course map](../learning-path.qmd)*
+
+
+## Can an average hide a gap?
+
+**Before you start.** Complete module 01. You need a terminal and the active course environment. Work from the project folder. This exercise teaches you to distinguish depth from breadth and to explain how uncertain placements change both.
+
+Next-generation sequencing (NGS) produces many reads. Imagine overlapping photographs of a long sign. You might have four photographs of the first word and none of the fourth. Counting photographs alone tells you little about whether you can read the whole sign.
+
+Here the sign has six DNA letters. A **reference** gives their positions, numbered from 1. An **alignment** proposes where a read belongs. The [source](../../modules/genomics/run.py) supplies fictional counts after placement. There is no organism, genome build or raw read processing in this exercise.
+
+## 1. Read one position at a time
+
+```bash
+python modules/genomics/run.py 05
+cat results/tables/coverage.tsv
+```
+
+Open the [coverage table](../../results/tables/coverage.tsv). Each row is a position. At position 2, three observations have clear placements and one could belong elsewhere. One read may contribute observations at several positions.
+
+**Biological interpretation.** The instrument can report a letter confidently even when we cannot tell which copy of a repeated region it came from. Base quality and placement confidence answer different questions.
+
+## 2. Count depth and breadth
+
+| Position | 1 | 2 | 3 | 4 | 5 | 6 |
+|---|---:|---:|---:|---:|---:|---:|
+| All observations | 4 | 4 | 4 | 0 | 2 | 4 |
+| Clear placements | 4 | 3 | 0 | 0 | 2 | 3 |
+
+**Depth** counts observations at one position. Add the first row and divide by six. The mean depth is 18/6 = 3. **Breadth** asks how many positions have at least one observation. Five of six positions qualify, or 83.3%.
+
+**Tip.** Keep the zero in the denominator. Dropping position 4 would change the question to how well we saw only the places we could already see.
+
+**Biological interpretation.** At position 4 we cannot say whether the sample matches the reference. A gap in observations alone cannot establish that DNA is missing from the sample.
+
+## 3. Change one assumption
+
+Include only clear placements. The mean falls to 12/6 = 2 and breadth falls to 4/6 = 66.7%. Position 3 had four observations and now has none.
+
+**Biological interpretation.** Position 3 is sensitive to placement ambiguity. Position 4 had no observations under either rule. Those gaps merit different explanations. The table cannot tell us whether observations come from independent DNA molecules.
+
+## Read the evidence
+
+![All four observations at position 3 have ambiguous placements. Position 4 remains empty under both rules.](../../results/figures/lesson05.png){fig-alt="Depth at the six positions changes from 4, 4, 4, 0, 2, 4 to 4, 3, 0, 0, 2, 3."}
+
+The two panels use the same positions. A zero in the second panel can mean a read exists but its placement was ambiguous. [Li and Durbin, 2009](https://doi.org/10.1093/bioinformatics/btp324) describe short-read alignment. [Sims et al., 2014](https://doi.org/10.1038/nrg3642) discuss why counting covered positions complements average depth.
+
+[Reproduce the figure](../../scripts/illustrate.py)
+
+## Practice
+
+Require at least three clear observations. Which positions qualify?
+
+::: {.callout-tip collapse="true"}
+## Check your answer
+Positions 1, 2 and 6 qualify. That is 3/6, or 50%. The threshold is a classroom choice. State it whenever you report breadth.
+:::
+
+**Further reading.** The [NHGRI introduction to DNA sequencing](https://www.genome.gov/genetics-glossary/DNA-Sequencing) explains what the instrument measures.
+
+## Apply what you learned
+
+[Follow-up practical · Which positions disappear as the depth requirement rises?](../practice/05-ngs.qmd)
+
+[Try the interactive experiment](../public/05-ngs.qmd#reasoning) · **Public data lab 05** · [Can we recover the reported read totals?](../public/05-ngs.qmd)
+
+## Quick check
+
+<div class="gl-quiz" data-quiz="{&quot;question&quot;: &quot;A site has zero reads. Can we infer a deletion?&quot;, &quot;options&quot;: [&quot;Yes&quot;, &quot;No&quot;], &quot;answer&quot;: 1, &quot;why&quot;: &quot;Missing observations alone cannot distinguish a deletion from a coverage gap.&quot;}"></div>
+
+[Next · Small variants](06-variants.qmd)

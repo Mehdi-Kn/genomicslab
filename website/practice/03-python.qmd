@@ -1,0 +1,67 @@
+---
+title: "When does rounding reverse a QC decision?"
+subtitle: "Practice 03 · Python for biology"
+---
+
+<div class="gl-tools"></div>
+
+[Review the lesson](../modules/03-python.qmd) · [Practice index](../practice.qmd) · [Glossary](../glossary.qmd)
+
+## Test a boundary before trusting a dashboard
+
+Imagine a display that shows yield in millions to two decimals and Q30 as a whole percentage. A row reading “1.00 million, 90%” looks as though it passes both cutoffs. Several different observations can produce that display.
+
+Use exactly the same thresholds as module 03. These four deliberately constructed test records form a separate fixture from the twelve course libraries.
+
+| Reads | Q30 percentage | Which condition fails on raw values? |
+|---:|---:|---|
+| 999,999 | 90.0 | Yield |
+| 1,000,000 | 89.9 | Quality |
+| 1,000,000 | 90.0 | Neither |
+| 999,999 | 89.9 | Both |
+
+The decision uses “greater than or equal to” twice. A value exactly at a threshold should pass that condition.
+
+## Make a prediction
+
+How many of the four records change status if reads are rounded to two decimals in millions and Q30 is rounded to a whole percentage before comparison?
+
+<div class="gl-number" data-practice="03" data-answer="3" data-hint="Only one row passes both unrounded comparisons. All four display as 1.00 million and 90%."></div>
+
+::: {.callout-tip collapse="true"}
+## Worked calculation
+
+The first, second and fourth rows fail at least one condition. All four yield measurements display as 1.00 million and both quality values display as 90%. Comparing the rounded values creates three additional passes. No sample changed. Information was lost in presentation.
+:::
+
+## Read the result
+
+![Three raw records require review. All four pass if formatted values are used to make the decision.](../../results/figures/practice03.png){fig-alt="Three raw records require review. All four pass if formatted values are used to make the decision."}
+
+### Recreate one failure in Python
+
+```python
+reads, q30 = 999_999, 89.9
+raw = reads >= 1_000_000 and q30 >= 90
+shown = round(reads / 1e6, 2) >= 1 and round(q30) >= 90
+print(raw, shown)
+```
+
+Use the first expression for classification. Keep the raw values and the status in the saved report. Format a copy of each value at the last possible moment. If readers need to audit boundary cases, include sufficient decimal places or a downloadable table.
+
+**Biological interpretation.** The cutoff is an administrative rule. A difference of one read can change the label while telling us little about the underlying biological material. The correct response to a borderline result is to show the measurements and the rule clearly.
+
+**Challenge.** Would rounding ever create a false failure under these exact cutoffs and conventional nearest rounding? Both cutoffs lie on the display grid, so a value already at or above a cutoff cannot round below it. Changing the thresholds could change that answer. See the quality reporting context in [Chen et al.](https://doi.org/10.1093/bioinformatics/bty560).
+
+## Reproduce the comparison
+
+This exercise uses fictional data. In a full checkout with the course environment active, run the following from the project root. The first command is only needed if you have not built the course tables.
+
+```bash
+python scripts/run_lessons.py --require-r
+python modules/practice/run.py 03
+```
+
+[Synthetic boundary cases](../../modules/practice/run.py) · [Result table](../../results/tables/practice03.tsv) · [Calculation](../../modules/practice/run.py) · [Plotting code](../../modules/practice/figures.py)
+
+[Back to Python for biology](../modules/03-python.qmd) · [All exercises](../practice.qmd)

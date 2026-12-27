@@ -1,0 +1,53 @@
+---
+title: "Did the shape change or just the coordinate frame?"
+subtitle: "Practice 11 · Structural bioinformatics"
+---
+
+<div class="gl-tools"></div>
+
+[Review the lesson](../modules/11-proteins.qmd) · [Practice index](../practice.qmd) · [Glossary](../glossary.qmd)
+
+## Use a ruler that travels with the model
+
+The first lesson measured how far a point moved between two schematic models. This time choose two points within a single model. Measure the distance between them. Then repeat for the same pair in the other model.
+
+Imagine moving a paper drawing to the other side of a desk. Coordinates measured from the desk corner change. The distance between two ink marks on the paper stays fixed. A rigid rotation has the same property. Comparing internal distances can therefore reveal a shape change even if the original coordinate frames differ.
+
+Here each point has three coordinates. An ångström is a unit of length. No physical molecule is represented by these invented points.
+
+## Make a prediction
+
+In model B, point 4 is at (0, 4, 0) and point 5 is at (0, 8, 3). How far apart are they in ångströms?
+
+<div class="gl-number" data-practice="11" data-answer="5" data-hint="The coordinate differences are 0, 4 and 3. Square them, add them and take the square root."></div>
+
+::: {.callout-tip collapse="true"}
+## Worked calculation
+
+The distance is √(0² + 4² + 3²) = √25 = 5 Å. In model A the same pair differs by four units along just one axis. The internal distance changes by one ångström. No single rigid translation or rotation can explain that difference exactly.
+:::
+
+## Read the result
+
+![The distance between points 1 and 4 is unchanged. The distance from 4 to 5 grows from 4 to 5 Å, and the end-to-end distance grows from 12 to 13.42 Å.](../../results/figures/practice11.png){fig-alt="The distance between points 1 and 4 is unchanged. The distance from 4 to 5 grows from 4 to 5 Å, and the end-to-end distance grows from 12 to 13.42 Å."}
+
+### A useful negative control
+
+Points 1 and 4 are four ångströms apart in both models. That agreement would survive a shift of every coordinate by the same vector. It does not guarantee all other distances agree. The pair from point 1 to point 6 reaches √180 ≈ 13.42 Å in model B, compared with 12 Å in A.
+
+**Interpretation.** An internal distance difference tells you which geometric relationship changed. In a real structure comparison, correspondence between residues would need justification. Modeling uncertainty, a genuine change of state and a mismatch of corresponding points are different possibilities. None can be separated using these six points. See [Akdel et al.](https://doi.org/10.1038/s41594-022-00849-w) on the limits of predicted structures.
+
+**Further check.** Six points define 6 × 5 / 2 = 15 distinct unordered pairs. This plot shows five selected examples. You cannot infer global agreement from a single pair, and even a full set of distances does not distinguish a mirror image from the original.
+
+## Reproduce the comparison
+
+This exercise uses fictional data. In a full checkout with the course environment active, run the following from the project root. The first command is only needed if you have not built the course tables.
+
+```bash
+python scripts/run_lessons.py --require-r
+python modules/practice/run.py 11
+```
+
+[Input · structure](../../results/tables/structure.tsv) · [Result table](../../results/tables/practice11.tsv) · [Calculation](../../modules/practice/run.py) · [Plotting code](../../modules/practice/figures.py)
+
+[Back to Structural bioinformatics](../modules/11-proteins.qmd) · [All exercises](../practice.qmd)

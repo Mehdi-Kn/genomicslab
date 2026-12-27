@@ -1,0 +1,51 @@
+---
+title: "Genomics and statistics glossary"
+---
+
+Search a word or part of its explanation. Select a term to expand it. [Explore the lessons](learning-path.qmd) · [Sources and papers](papers.qmd)
+
+<label for="gl-search">Find a term</label>
+<input id="gl-search" type="search" placeholder="Try donor, Q30 or denominator">
+
+<div class="gl-terms">
+<details><summary>Allele</summary><p>One version of a sequence at a particular location. A diploid organism typically carries two copies at an autosomal location.</p></details>
+<details><summary>Alignment</summary><p>A proposed correspondence between sequence positions. A repeated region can make more than one placement plausible.</p></details>
+<details><summary>Annotation</summary><p>Extra information linked to an observation, such as whether a coordinate lies within a named feature.</p></details>
+<details><summary>Assignment</summary><p>The allocation of units to labels. A permutation test needs an explicit rule for which assignments are allowed.</p></details>
+<details><summary>Base</summary><p>A DNA letter, commonly represented as A, C, G or T.</p></details>
+<details><summary>Batch</summary><p>A set of samples handled together. If all controls share one batch and all treated samples another, their effects can be inseparable.</p></details>
+<details><summary>Biological replicate</summary><p>An independently sampled biological unit relevant to the question. Several reads from one specimen do not create more donors.</p></details>
+<details><summary>Bootstrap</summary><p>Repeated sampling with replacement from observed units to examine the behavior of a statistic or procedure.</p></details>
+<details><summary>Breadth</summary><p>The fraction of positions meeting a chosen depth requirement.</p></details>
+<details><summary>Confidence interval</summary><p>An interval constructed by a procedure intended to cover the target value at a specified rate over repeated samples under its assumptions.</p></details>
+<details><summary>Contrast</summary><p>A specific comparison. Treated mean minus control mean is a signed contrast.</p></details>
+<details><summary>CPM</summary><p>Counts per million. Divide a feature count by the library total and multiply by one million.</p></details>
+<details><summary>Depth</summary><p>The number of observations covering one position. High mean depth can coexist with uncovered positions.</p></details>
+<details><summary>Donor</summary><p>An individual contributing material. Cells sampled from one donor share a source.</p></details>
+<details><summary>Effect size</summary><p>A measure of magnitude, such as a difference in means or a ratio. Its name alone does not imply causation.</p></details>
+<details><summary>Exchangeability</summary><p>Under the proposed null model, rearranging labels in allowed ways leaves the relevant joint distribution unchanged.</p></details>
+<details><summary>False discovery rate</summary><p>Expected fraction of false rejections among all rejections, using zero for a set with no rejections.</p></details>
+<details><summary>Genotype</summary><p>The combination of alleles carried by an individual at a particular locus.</p></details>
+<details><summary>Heterozygosity</summary><p>For two copies at a locus, the state of carrying unlike alleles. Observed heterozygosity is the sample fraction with unlike copies.</p></details>
+<details><summary>Homology</summary><p>Shared evolutionary origin. Orthology and paralogy describe different kinds of shared ancestry.</p></details>
+<details><summary>Library</summary><p>Material prepared for sequencing. A library can produce many reads.</p></details>
+<details><summary>Locus</summary><p>A location or region in a genome.</p></details>
+<details><summary>Median</summary><p>Middle value after sorting. With an even count, average the two middle values.</p></details>
+<details><summary>Metadata</summary><p>Information about how observations were obtained, such as sample ID, donor, instrument and collection date.</p></details>
+<details><summary>Missing value</summary><p>An observation that is unavailable or undefined. A recorded zero can carry different information.</p></details>
+<details><summary>Normalization</summary><p>A transformation intended to account for a defined source of variation. Always ask which denominator or reference was used.</p></details>
+<details><summary>Null hypothesis</summary><p>A precise claim under which a statistical procedure is evaluated. Its meaning depends on the model and design.</p></details>
+<details><summary>P value</summary><p>Under the null model, the probability of a test statistic at least as extreme as observed according to the chosen rule.</p></details>
+<details><summary>Precision</summary><p>In event detection, the fraction of reported events that match the key. In estimation, how tightly an estimate varies under repetition.</p></details>
+<details><summary>Q30</summary><p>A Phred score of 30 represents an estimated error probability of one in a thousand. Q30 percentage counts bases reaching or exceeding this score.</p></details>
+<details><summary>QC</summary><p>Quality control. Checks that reveal records or measurements that need investigation.</p></details>
+<details><summary>Read</summary><p>A sequence of letters reported by a sequencing instrument.</p></details>
+<details><summary>Recall</summary><p>The fraction of known events recovered by a report.</p></details>
+<details><summary>Reference</summary><p>The sequence or coordinate framework used for comparison. It need not be the most common version.</p></details>
+<details><summary>RNA</summary><p>A nucleic acid with many roles, including carrying information copied from DNA and regulating other molecules.</p></details>
+<details><summary>Standard deviation</summary><p>A measure of spread of individual values around their mean, expressed in the same units.</p></details>
+<details><summary>Standard error</summary><p>A measure of how an estimator would vary over repetitions under a stated model.</p></details>
+<details><summary>Technical replicate</summary><p>A repeat measurement of the same biological material. Useful for examining technical variation.</p></details>
+<details><summary>TSV</summary><p>A plain text table with columns separated by tab characters.</p></details>
+<details><summary>Variant</summary><p>A sequence difference relative to a comparison sequence. The difference alone does not establish a functional consequence.</p></details>
+</div>

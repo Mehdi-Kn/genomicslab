@@ -1,0 +1,7 @@
+locus	group	XX	XY	YY	called	freq_Y	observed_H	expected_H
+L1	A	3	2	0	5	0.2	0.4	0.32
+L1	B	0	2	3	5	0.8	0.4	0.32
+L2	A	1	2	1	4	0.5	0.5	0.5
+L2	B	0	4	0	4	0.5	1.0	0.5
+L3	A	4	0	0	4	0.0	0.0	0.0
+L3	B	0	0	4	4	1.0	0.0	0.0

@@ -1,0 +1,85 @@
+---
+title: "Long reads and structural variants"
+subtitle: "Module 07 · What did a fictional report miss?"
+---
+
+<div class="gl-track" data-lesson="07"></div>
+
+<div class="gl-tools"></div>
+
+*Allow about 25 minutes · [Glossary](../glossary.qmd) · [Setup help](../setup.qmd) · [Course map](../learning-path.qmd)*
+
+
+## Can a report be precise and still miss half the changes?
+
+**Before you start.** Complete module 06. Use the active environment from the project folder. You will distinguish insertions from deletions, calculate precision and recall, and find a weakness hidden by an overall score.
+
+Imagine a reference book with chapters A, B and C. A copy containing A followed directly by C lacks B relative to the reference. That illustrates a **deletion**. A copy containing A, B, X and C has an **insertion**. A long DNA read can sometimes span a change and the surrounding sequence on both sides, helping locate the change.
+
+This exercise starts with an [invented event list](../../modules/genomics/run.py). We assume someone has already matched the report to the answer key using unique IDs. We do not align reads, match uncertain boundaries or measure the performance of a sequencing platform.
+
+## 1. Check the answer key
+
+```bash
+python modules/genomics/run.py 07
+cat results/tables/events.tsv
+cat results/tables/benchmark.tsv
+```
+
+In the [event list](../../results/tables/events.tsv), 1 means yes and 0 means no. Size is measured in base pairs (bp). DEL means deletion and INS means insertion.
+
+| Event | In answer key? | Reported? | How to count it |
+|---|---|---|---|
+| D1 | Yes | Yes | True positive, TP |
+| D2 | Yes | No | False negative, FN |
+| D4 | No | Yes | False positive, FP |
+
+**Biological interpretation.** A missed deletion and an extra reported deletion create different problems. One hides a difference and the other sends someone to investigate a difference the answer key does not support.
+
+## 2. Ask two questions about the same events
+
+The key contains six events. The report lists five. Three are shared.
+
+- **Precision** asks how many reported events agree with the key. Here 3/5 = 60%.
+- **Recall** asks how many events in the key were recovered. Here 3/6 = 50%.
+
+**Tip.** Start with the list named in the question. Its length is your denominator.
+
+**Biological interpretation.** A report can contain few errors while overlooking many genuine changes. For deletions below 500 bp, D1 is the only reported event and is correct, but D2 is missed. Precision is 100% and recall is 50%.
+
+## 3. Split the results by class and size
+
+Read the [benchmark table](../../results/tables/benchmark.tsv). The classroom boundary of 500 bp places exactly 500 in the larger category. For large insertions the key contains two events and the report contains none. Recall is 0/2. Precision is undefined because there are no predictions to assess.
+
+**Biological interpretation.** The combined recall conceals a complete miss in one category. Two invented events are far too few to generalize to a real technology. The benchmark also assumes a complete answer key.
+
+## Read the evidence
+
+![No large insertions were reported. Their precision is undefined while recall is zero. The size boundary is an exercise convention.](../../results/figures/lesson07.png){fig-alt="Precision is 100, 50, 50 and undefined. Recall is 50, 100, 100 and zero percent by event category."}
+
+Agreement depends on which calls are treated as the same event. Real insertions may have similar lengths and nearby coordinates but different inserted sequences. [English et al., 2022](https://doi.org/10.1186/s13059-022-02840-6) discuss this matching problem. The exercise supplies matched IDs so you can focus on the denominators.
+
+[Reproduce the figure](../../scripts/illustrate.py)
+
+## Practice
+
+Suppose the report gains I3 and nothing else changes. Predict both overall scores.
+
+::: {.callout-tip collapse="true"}
+## Check your answer
+Four of six reports now agree with the key. Four of six known events are recovered. Precision and recall both become 66.7%, for different reasons.
+:::
+
+**Further reading.** See the NHGRI definitions of [structural variation](https://www.genome.gov/genetics-glossary/Structural-Variation), [insertion](https://www.genome.gov/genetics-glossary/Insertion) and [deletion](https://www.genome.gov/genetics-glossary/Deletion).
+
+## Apply what you learned
+
+[Follow-up practical · Can two correct recall scores disagree?](../practice/07-structural-variants.qmd)
+
+[Try the interactive experiment](../public/07-structural-variants.qmd#reasoning) · **Public data lab 07** · [Which structural changes dominate the catalog?](../public/07-structural-variants.qmd)
+
+## Quick check
+
+<div class="gl-quiz" data-quiz="{&quot;question&quot;: &quot;Two events in the key, neither reported. What is recall?&quot;, &quot;options&quot;: [&quot;Undefined&quot;, &quot;50%&quot;, &quot;0%&quot;], &quot;answer&quot;: 2, &quot;why&quot;: &quot;Recall uses the key as its denominator, so 0/2 is zero.&quot;}"></div>
+
+[Next · Bulk and small RNA transcriptomics](08-transcriptomics.qmd)

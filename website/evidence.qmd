@@ -1,0 +1,39 @@
+---
+title: "What did we verify?"
+---
+
+A reader should be able to tell how far a result travels from the original measurements. Pick a row to inspect the source and calculation. The [evidence register](../modules/public/evidence.tsv) lists the primary question for each public lesson. [Source keys](../modules/public/sources.json) identify the exact inputs.
+
+- **Simulation** uses constructed examples to teach a method. These are the starting exercises in the [main curriculum](learning-path.qmd). They provide no evidence about a sampled population.
+- **Reanalysis** uses existing observations, summaries or archive records to ask a new question. This includes checks that find unresolved differences.
+- **Reproduction** checks a specified published number. For modules 06, 07 and 14 the check is arithmetic on published categories. Module 08 filters individual gene comparisons. Its additional [threshold experiment](public/08-transcriptomics.qmd#explorer) is a reanalysis.
+
+## Sequencing data boundary
+
+Original sequencing files were unavailable for this course build. The public lessons use processed inputs only. No raw reads were retrieved or reprocessed. This describes our access and does not establish whether a study deposited its reads. A passing test can preserve a discrepancy. It cannot certify the study design or resolve an upstream error.
+
+| Lesson and input | What we checked | What remains open |
+|---|---|---|
+| [01 · Reanalysis](public/01-linux.qmd) · Repeated animal measurements | 45 of 50 chicks measured on day 21 | Reason for missed visits |
+| [02 · Reanalysis](public/02-r.qmd) · Individual animal measurements | Mean supplement difference by dose | Equivalence of supplements |
+| [03 · Reanalysis](public/03-python.qmd) · Individual flower measurements | 37 flowers in the overlapping range | Accuracy in a new collection |
+| [04 · Reanalysis](public/04-statistics.qmd) · Individual plant weights | Two tests agree on one adjusted contrast | Treatment mechanism |
+| [05 · Reanalysis](public/05-ngs.qmd) · Four library summaries | One total outside rounding tolerance | Cause of the discrepancy |
+| [06 · Reproduction](public/06-variants.qmd) · Cohort counts | 125,484,020 alternate alleles | Accuracy of variant discovery |
+| [07 · Reproduction](public/07-structural-variants.qmd) · Cohort counts | 173,366 structural variant loci | Long-read sensitivity |
+| [08 · Reproduction](public/08-transcriptomics.qmd) · Published gene comparisons | 12,523 genes at the methods cutoff | Original model fit and adjusted P values |
+| [09 · Reanalysis](public/09-single-cell.qmd) · Four library summaries | 435 fewer genes per median cell on average after freezing | Generalization beyond one donor |
+| [10 · Reanalysis](public/10-metagenomics.qmd) · Six soil group means | Direction differs by land use | Effect of river distance alone |
+| [11 · Reanalysis](public/11-proteins.qmd) · Three archive records | Resolution ranges from 0.48 to 1.50 Å | Local model accuracy |
+| [12 · Reanalysis](public/12-workflows.qmd) · Sequence totals in a table and text | Table sum exceeds narrative by three | Which total is correct |
+| [13 · Reanalysis](public/13-population-genetics.qmd) · Twenty seedling group summaries | 13 groups have higher observed than expected heterozygosity | Mating mechanism |
+| [14 · Reproduction](public/14-evolution.qmd) · Gene family counts | 32,986 families and four rounded shares | Evolutionary origin of private families |
+
+## Review a claim yourself
+
+1. Open the study, read its source and identify the unit being counted.
+2. Write down a predicted result before opening the downloadable table.
+3. Recalculate one row and state what evidence would change your interpretation.
+4. Compare your conclusion with the limitation in the last column.
+
+[Run the analyses](public-data.qmd#rebuild) · [Check the read discrepancy](public/05-ngs.qmd) · [Audit the soil totals](public/12-workflows.qmd)

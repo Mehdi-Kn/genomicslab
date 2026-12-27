@@ -1,0 +1,95 @@
+---
+title: "Population genetics"
+subtitle: "Module 13 · Advanced genomics"
+---
+
+<div class="gl-track" data-lesson="13"></div>
+
+<div class="gl-tools"></div>
+
+*Allow about 30 minutes · [Glossary](../glossary.qmd) · [Setup help](../setup.qmd) · [Course map](../learning-path.qmd)*
+
+
+## Can two groups have the same allele frequency but different genotypes?
+
+**Before you start.** Review the difference between a read and an individual in modules 01 and 06. The input here contains already assigned genotypes. Use a terminal in the project folder with the course environment active. All observations in this lesson are fictional. The papers explain the methods and biology. They did not supply the example data.
+
+**What you will learn.** Count allele copies, compare observed and expected heterozygosity, and describe how pooling groups changes a diversity measure.
+
+## 1. Count copies before counting percentages
+
+A **locus** is a location in a genome. An **allele** is one version of the sequence at that location. Our fictional organisms are diploid at these loci, meaning each individual has two copies. We name the alternatives X and Y. These are arbitrary allele labels, unrelated to sex chromosomes. A genotype records the pair of alleles carried by one individual.
+
+| Genotype | X copies | Y copies | Description |
+|---|---:|---:|---|
+| XX | 2 | 0 | Homozygous for X |
+| XY | 1 | 1 | Heterozygous |
+| YY | 0 | 2 | Homozygous for Y |
+
+Only called individuals appear in the totals. Group labels A and B are fictional sampling groups with no geographic or ancestry assignments. [Holsinger and Weir, 2009](https://doi.org/10.1038/nrg2611) explain what population differentiation measures can and cannot establish.
+
+**Biological interpretation.** An individual contributes two allele copies regardless of sequencing depth. Counting reads as independent individuals would give more influence to deeply sequenced samples.
+
+## 2. Reproduce the example
+
+```bash
+python modules/advanced/run.py 13
+cat results/tables/population.tsv
+```
+
+[population table](../../results/tables/population.tsv) · [Analysis source](../../modules/advanced/run.py) · [Figure source](../../scripts/illustrate.py)
+
+At L1 in group A, three individuals are XX and two are XY. There are five individuals and ten allele copies. The two XY individuals contribute one Y each. The frequency of Y is (2 + 2 × 0)/10 = 0.2. In B the two XY and three YY individuals contribute eight Y copies out of ten.
+
+**Check the denominator.** L2 has four called individuals per group. Divide by eight copies there. These summary counts do not distinguish a missing call from an individual who was never sampled.
+
+**Biological interpretation.** Frequencies describe copies in the available sample. They do not establish the frequency in a wider population. Even one different individual could shift a small sample appreciably.
+
+![Both L2 samples contain four X and four Y copies. Each connected pair is one individual. Only the pairing differs.](../../results/figures/concept13.png){fig-alt="Group A has XX, XY, XY and YY. Group B has four XY pairs."}
+
+## 3. Ask how copies are paired
+
+![L2 has the same Y frequency in both groups but different fractions of XY individuals. At L3 each group carries only one allele in this sample.](../../results/figures/lesson13.png){fig-alt="Y frequencies in A and B are 0.2 and 0.8 at L1, both 0.5 at L2, and zero and one at L3."}
+
+**Observed heterozygosity** is the fraction of individuals with unlike alleles. At L2, A has one XX, two XY and one YY. B has four XY. Both contain four Y copies out of eight. Yet observed heterozygosity is 2/4 in A and 4/4 in B.
+
+**Expected heterozygosity** under independent draws from the allele pool is 2p(1 − p). To see why, consider the two orders X then Y and Y then X. Each has probability p(1 − p). At p = 0.5 the sum is 0.5.
+
+**Biological interpretation.** Allele frequency leaves out the pairing information. A discrepancy between observed and expected values with four individuals is insufficient to establish a particular mating process. Sampling variation, relatedness and genotype errors are among the alternatives to examine.
+
+<div class="gl-lab" data-lab="allele"></div>
+
+## 4. Compare within-group and pooled diversity
+
+Following the diversity partition in [Nei, 1973](https://doi.org/10.1073/pnas.70.12.3321), calculate a descriptive ratio. Give each group equal weight. Let Hs be the average expected diversity within the two groups and Ht the expected diversity using their mean allele frequency.
+
+| Locus | Hs | Ht | (Ht − Hs) / Ht |
+|---|---:|---:|---:|
+| L1 | 0.32 | 0.50 | 0.36 |
+| L2 | 0.50 | 0.50 | 0.00 |
+| L3 | 0.00 | 0.50 | 1.00 |
+
+At L3 all sampled A individuals are XX and all sampled B individuals are YY. Pooling creates a 50:50 allele pool even though no sampled individual is XY. If Ht were zero the ratio would be undefined. The code reports NA for that case.
+
+**Biological interpretation.** This is a plug-in illustration, without a finite-sample correction or a genome-wide estimate. These three constructed loci cannot establish adaptation, migration, demographic history or individual ancestry. For real comparisons, verify allele orientation and examine whether missing data differ by group before interpreting separation.
+
+## Practice
+
+At L1 in group A, replace one XX with one XY. What changes?
+
+::: {.callout-tip collapse="true"}
+## Worked answer
+There are now three Y copies out of ten. The frequency rises to 0.3 and observed heterozygosity rises to 3/5. Independent pairing predicts 2 × 0.3 × 0.7 = 0.42.
+:::
+
+## Apply what you learned
+
+[Follow-up practical · What changes when two allele pools are combined?](../practice/13-population-genetics.qmd)
+
+[Try the interactive experiment](../public/13-population-genetics.qmd#reasoning) · **Public data lab 13** · [What does an average seedling group represent?](../public/13-population-genetics.qmd)
+
+## Quick check
+
+<div class="gl-quiz" data-quiz="{&quot;question&quot;: &quot;At L2, which group has more XY individuals?&quot;, &quot;options&quot;: [&quot;A&quot;, &quot;Equal counts&quot;, &quot;B&quot;], &quot;answer&quot;: 2, &quot;why&quot;: &quot;B has four XY individuals. A has two despite equal allele frequencies.&quot;}"></div>
+
+[Continue to Evolutionary and comparative genomics](14-evolution.qmd)

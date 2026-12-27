@@ -1,0 +1,61 @@
+---
+title: "Where did the spare worker time go?"
+subtitle: "Practice 12 · Reproducible workflows and HPC"
+---
+
+<div class="gl-tools"></div>
+
+[Review the lesson](../modules/12-workflows.qmd) · [Practice index](../practice.qmd) · [Glossary](../glossary.qmd)
+
+## Separate elapsed time from reserved capacity
+
+A researcher says that adding a third worker saves a minute. A colleague says that the same change adds six unused worker-minutes. They are concerned with different quantities.
+
+The three independent tasks take six, four and three simulated minutes. A two-minute join waits for all three and uses one worker. Assume that every worker stays reserved until the join finishes. Each worker can execute only one task at a time, and no task is divided among several workers.
+
+| Workers | Elapsed minutes | Available worker-minutes |
+|---|---:|---:|
+| One | 15 | 15 |
+| Two | 9 | 18 |
+| Three | 8 | 24 |
+
+One worker-minute means one worker available for one minute. The times here are a teaching model, unrelated to measured execution speed.
+
+## Make a prediction
+
+With three workers reserved for the entire eight-minute run, how many worker-minutes are idle?
+
+<div class="gl-number" data-practice="12" data-answer="9" data-hint="Multiply three workers by eight elapsed minutes. Subtract 6 + 4 + 3 + 2 minutes of actual work."></div>
+
+::: {.callout-tip collapse="true"}
+## Worked calculation
+
+The work totals 15 worker-minutes. Three workers reserved for eight minutes provide 24. The remaining nine are idle. At two workers the unused capacity was 18 − 15 = 3. Moving to three workers therefore saves one elapsed minute and adds six idle worker-minutes.
+:::
+
+## Read the result
+
+![The total work stays at 15 worker-minutes. Unused capacity rises from zero to three to nine worker-minutes as the reservation grows.](../../results/figures/practice12.png){fig-alt="The total work stays at 15 worker-minutes. Unused capacity rises from zero to three to nine worker-minutes as the reservation grows."}
+
+### Follow the idle time
+
+During the first six minutes on three workers, the four-minute task leaves two minutes unused and the three-minute task leaves three. During the join, two workers wait two more minutes each. The total is 2 + 3 + 4 = 9.
+
+**Practical interpretation.** A system that releases workers as tasks finish could have different accounting. A queue could also dominate the time you experience. Record the actual resource policy before projecting a cost from a schedule. [Köster and Rahmann](https://doi.org/10.1093/bioinformatics/bts480) describe how workflow systems represent dependencies.
+
+**Biological interpretation.** If a sample is missing from a completed report, a fast run may still be scientifically incomplete. Compare expected IDs to the final sample list before using a timing improvement as evidence of success.
+
+**Check the trade-off.** The fraction of reserved capacity used is 15/18 ≈ 83.3% with two workers and 15/24 = 62.5% with three. A strict eight-minute deadline and a goal of minimizing reserved time lead to different decisions.
+
+## Reproduce the comparison
+
+This exercise uses fictional data. In a full checkout with the course environment active, run the following from the project root. The first command is only needed if you have not built the course tables.
+
+```bash
+python scripts/run_lessons.py --require-r
+python modules/practice/run.py 12
+```
+
+[Input · schedule](../../results/tables/schedule.tsv) · [Result table](../../results/tables/practice12.tsv) · [Calculation](../../modules/practice/run.py) · [Plotting code](../../modules/practice/figures.py)
+
+[Back to Reproducible workflows and HPC](../modules/12-workflows.qmd) · [All exercises](../practice.qmd)

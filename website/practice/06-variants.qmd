@@ -1,0 +1,55 @@
+---
+title: "How much can a single observation change a fraction?"
+subtitle: "Practice 06 · Small variant discovery and annotation"
+---
+
+<div class="gl-tools"></div>
+
+[Review the lesson](../modules/06-variants.qmd) · [Practice index](../practice.qmd) · [Glossary](../glossary.qmd)
+
+## Compare two sites that start at 50%
+
+A report displays the same percentage at two sites. Site 2 has one observation of the alternative letter among two. Site 4 has five among ten. Imagine adding exactly one observation matching the reference at each site. This is a sensitivity calculation using invented counts. Keep the original file intact.
+
+The numerator is the number supporting the alternative. The denominator counts both possible letters. If the original counts are k alternatives among n total observations, the original share is k/n. After adding one reference observation, the share becomes k/(n + 1).
+
+At site 2, one half becomes one third. The decline is 16.67 percentage points. Predict whether the decline at site 4 will be larger or smaller.
+
+## Make a prediction
+
+Suppose site 4 has five ALT and five REF observations. One extra REF is recorded. What is the new ALT percentage, rounded to one decimal place?
+
+<div class="gl-number" data-practice="06" data-answer="45.5" data-hint="The numerator stays at five. There are now eleven observations."></div>
+
+::: {.callout-tip collapse="true"}
+## Worked calculation
+
+The new share is 5/11 = 0.454545…, which rounds to 45.5%. It falls by approximately 4.55 percentage points. The added observation has less influence because the original denominator was larger. In both examples the new observation is one of the total, so adding it to the numerator would be a different exercise.
+:::
+
+## Read the result
+
+![The extra REF lowers site 2 from 50% to 33.33% and site 4 from 50% to 45.45%. Site 3 changes from undefined to zero.](../../results/figures/practice06.png){fig-alt="The extra REF lowers site 2 from 50% to 33.33% and site 4 from 50% to 45.45%. Site 3 changes from undefined to zero."}
+
+### The row that needs its own label
+
+Site 3 begins at 0/0. There is no meaningful starting percentage. An extra REF creates 0/1, a defined zero. Subtracting a fabricated initial zero would hide the change from missing evidence to one recorded observation.
+
+**Check the direction.** Adding a reference observation cannot increase a defined ALT share. If k is zero and the denominator was positive, the fraction stays zero. When k is positive, the decrease in the fraction is k divided by n(n + 1).
+
+**Biological interpretation.** One observed reference letter does not settle which copies exist in a specimen. The summary omits placement quality and dependence among observations. It describes the available evidence, with no genotype or clinical conclusion. For how sample evidence is separated from site annotations, see [Danecek et al.](https://doi.org/10.1093/bioinformatics/btr330).
+
+**Extension.** Add one ALT instead. Site 2 becomes 2/3 and site 4 becomes 6/11. The same sensitivity difference persists in the opposite direction.
+
+## Reproduce the comparison
+
+This exercise uses fictional data. In a full checkout with the course environment active, run the following from the project root. The first command is only needed if you have not built the course tables.
+
+```bash
+python scripts/run_lessons.py --require-r
+python modules/practice/run.py 06
+```
+
+[Input · site_evidence](../../results/tables/site_evidence.tsv) · [Result table](../../results/tables/practice06.tsv) · [Calculation](../../modules/practice/run.py) · [Plotting code](../../modules/practice/figures.py)
+
+[Back to Small variant discovery and annotation](../modules/06-variants.qmd) · [All exercises](../practice.qmd)

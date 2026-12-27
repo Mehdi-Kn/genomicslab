@@ -1,0 +1,49 @@
+---
+title: "What does a finer protein structure resolve?"
+include-after-body:
+  - ../assets/reasoning-data.html
+  - ../assets/reasoning.html
+subtitle: "Public data lab 11 · Archive comparison"
+---
+
+[All public studies](../public-data.qmd) · [Module 11](../modules/11-proteins.qmd) · [Next study](12-workflows.qmd)
+
+**Reanalysis** · Three archive records. [What can this establish?](../evidence.qmd)
+
+## What was measured?
+
+Three crystallographic entries describe crambin, a small plant protein. Diffraction resolution is given in ångströms (Å). A smaller spacing indicates finer detail in the diffraction data.
+
+## Reproduce the calculation
+
+Read the combined resolution field from each archive entry. Keep release year and deposited atom count alongside it. Check that the entry ID matches the record you intended to use.
+
+[Download results](../../results/tables/public11.tsv) · [Analysis code](../../modules/public/run.py) · [Run locally](../public-data.qmd#rebuild)
+
+![The reported limits are 1.50 Å for 1CRN, 0.54 Å for 1EJG and 0.48 Å for 3NIR.](../../results/figures/public11.png){fig-alt="The reported limits are 1.50 Å for 1CRN, 0.54 Å for 1EJG and 0.48 Å for 3NIR."}
+
+## Test your reasoning {#reasoning}
+
+<div data-reasoning="11"></div>
+
+[Inspect the calculation](../../modules/public/reasoning.py) · [Compare all studies](../public-data.qmd)
+
+## Check your interpretation
+
+**Did the protein grow from 327 to 586 atoms?**
+
+::: {.callout-tip collapse="true"}
+## Biological interpretation
+
+Deposited counts describe the model. Solvent, hydrogen atoms and alternate positions can affect what is represented. Inspect entity definitions and model validation before attributing a difference to biology. Resolution alone does not measure the accuracy of a particular side chain.
+:::
+
+## Source and reuse
+
+[wwPDB via RCSB PDB · 1CRN](https://www.rcsb.org/structure/1CRN) · [Input TSV](../../modules/public/data/1CRN.tsv) · CC0
+
+[wwPDB via RCSB PDB · 1EJG](https://www.rcsb.org/structure/1EJG) · [Input TSV](../../modules/public/data/1EJG.tsv) · CC0
+
+[wwPDB via RCSB PDB · 3NIR](https://www.rcsb.org/structure/3NIR) · [Input TSV](../../modules/public/data/3NIR.tsv) · CC0
+
+[Source records and checksums](../../modules/public/sources.json) · [Extraction code](../../modules/public/extract.py)

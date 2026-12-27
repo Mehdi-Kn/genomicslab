@@ -1,0 +1,45 @@
+---
+title: "Can we recover the reported read totals?"
+include-after-body:
+  - ../assets/reasoning-data.html
+  - ../assets/reasoning.html
+subtitle: "Public data lab 05 · Rounding audit"
+---
+
+[All public studies](../public-data.qmd) · [Module 05](../modules/05-ngs.qmd) · [Next study](06-variants.qmd)
+
+**Reanalysis** · Four library summaries. [What can this establish?](../evidence.qmd)
+
+## What was measured?
+
+Peripheral blood mononuclear cells (PBMCs) are a mixture of immune cells. Four libraries from one donor give two fresh and two frozen technical measurements. Reads count sequenced observations. Multiple reads can reflect the same original molecule.
+
+## Reproduce the calculation
+
+Use estimated cells times reported mean reads per cell, divided by one million. Subtract the published total in millions. If only that total was rounded to the nearest million, the absolute residual should be at most 0.5.
+
+[Download results](../../results/tables/public05.tsv) · [Analysis code](../../modules/public/run.py) · [Run locally](../public-data.qmd#rebuild)
+
+![Three libraries fall within half a million. Frozen 1 gives 3,820 × 121,573 = 464,408,860 reads versus 465 million displayed.](../../results/figures/public05.png){fig-alt="Three libraries fall within half a million. Frozen 1 gives 3,820 × 121,573 = 464,408,860 reads versus 465 million displayed."}
+
+## Test your reasoning {#reasoning}
+
+<div data-reasoning="05"></div>
+
+[Inspect the calculation](../../modules/public/reasoning.py) · [Compare all studies](../public-data.qmd)
+
+## Check your interpretation
+
+**Could rounding the mean to a whole read explain this?**
+
+::: {.callout-tip collapse="true"}
+## Biological interpretation
+
+That changes the product by at most 1,910 reads under nearest-integer rounding. The gap beyond half a million is 91,140. Keep this unresolved until the original metrics and denominator definitions are available. A reporting difference is insufficient evidence of cell damage or a failed experiment.
+:::
+
+## Source and reuse
+
+[Derbois et al. (2023) · Table 2 GSE226488 GRCh38](https://pmc.ncbi.nlm.nih.gov/articles/PMC10326076/) · DOI 10.1038/s41597-023-02348-z · [Input TSV](../../modules/public/data/10326076.tsv) · CC BY 4.0
+
+[Source records and checksums](../../modules/public/sources.json) · [Extraction code](../../modules/public/extract.py)

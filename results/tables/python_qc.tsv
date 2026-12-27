@@ -1,0 +1,13 @@
+sample_id	group	total_reads	q30_pct	qc_status
+C01	control	1250000	93.1	PASS
+C02	control	980000	89.9	REVIEW
+C03	control	1400000	95.4	PASS
+C04	control	1110000	92.0	PASS
+C05	control	870000	86.1	REVIEW
+C06	control	1310000	94.3	PASS
+T01	treated	1530000	94.1	PASS
+T02	treated	1660000	96.0	PASS
+T03	treated	1480000	93.5	PASS
+T04	treated	1720000	96.4	PASS
+T05	treated	1450000	90.7	PASS
+T06	treated	1590000	95.0	PASS

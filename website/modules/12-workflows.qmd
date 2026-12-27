@@ -1,0 +1,88 @@
+---
+title: "Reproducible workflows and HPC"
+subtitle: "Module 12 · Research engineering"
+---
+
+<div class="gl-track" data-lesson="12"></div>
+
+<div class="gl-tools"></div>
+
+*Allow about 25 minutes · [Glossary](../glossary.qmd) · [Setup help](../setup.qmd) · [Course map](../learning-path.qmd)*
+
+
+## Can another researcher regenerate the same four tables?
+
+**Before you start.** Complete modules 05–07. Keep the repository together because this lesson executes the genomic analysis script. Use a terminal in the project folder with the course environment active. All observations in this lesson are fictional. The papers explain the methods and biology. They did not supply the example data.
+
+**What you will learn.** Check independent builds, read a dependency graph, and estimate when adding workers stops saving much time.
+
+## 1. Trace the origin of a result
+
+Imagine finding a table with four rows of variant evidence. Before interpreting a fraction you need to know which observations were included, which reference was used and how missing evidence was encoded. A **workflow** records how inputs, actions and outputs connect. A **dependency** is something a task requires before it can run. [Sandve et al., 2013](https://doi.org/10.1371/journal.pcbi.1003285) describe how to keep the path from data to conclusions inspectable.
+
+| Task | Input supplied by the lesson | Output checked |
+|---|---|---|
+| 05 | Placement counts | coverage.tsv |
+| 06 | Reference and alternative counts | site_evidence.tsv |
+| 07 | Matched event membership | events.tsv and benchmark.tsv |
+| Join | Four outputs from each build | Comparison of file digests |
+
+The three exercises have independent inputs. Their numbering is a teaching order. Task 06 does not read the output of task 05.
+
+**Biological interpretation.** Joining rows by position across these lessons would create a spurious association. Each example uses a different fictional reference. Matching numbers alone do not identify the same biological position.
+
+## 2. Reproduce the example
+
+```bash
+python modules/advanced/run.py 12
+cat results/tables/schedule.tsv
+```
+
+[audit table](../../results/tables/audit.tsv) · [schedule table](../../results/tables/schedule.tsv) · [Analysis source](../../modules/advanced/run.py) · [Figure source](../../scripts/illustrate.py)
+
+Open the audit table. Each row identifies an artifact and two SHA-256 digests, compact summaries of the bytes in a file. The script creates two fresh directories, copies the lesson script into each, runs 05–07 separately and compares each pair of digests. Any mismatch raises an error. The directories are disposable and the audit remains in the results folder.
+
+**Check your work.** Expect four pairs of identical digests. A changed row order or line ending could change a digest without changing a scientific conclusion. The tests separately check quantities such as missing allele fractions.
+
+**Biological interpretation.** Reproducing a mislabeled sample twice would still reproduce the mistake. Identity checks and scientific review are different parts of validation.
+
+![Three independent tasks feed one check. Task 07 supplies two files. The audit repeats this graph in a second folder.](../../results/figures/concept12.png){fig-alt="Tasks 05, 06 and 07 produce one, one and two files respectively for a shared check."}
+
+## 3. Predict the time on a shared cluster
+
+High-performance computing (HPC) systems organize work into jobs. A scheduler assigns resources such as processor cores, memory and time. Here a worker can run one task at a time. The real audit above runs sequentially. The chart below is a separate simulation with durations of 6, 4 and 3 minutes and a final two-minute join.
+
+![The two-worker simulation starts modules 05 and 06 together. Module 07 begins at minute four. The final join finishes at minute nine. Times are invented.](../../results/figures/lesson12.png){fig-alt="Two workers run initial tasks in parallel, then join at minute 7. Finishing times are 15, 9 and 8 minutes."}
+
+One worker needs 6 + 4 + 3 + 2 = 15 minutes. With two workers the first two jobs start immediately. At minute 4 the second worker begins the three-minute job. The last job ends at minute 7. Only then can the join run. With three workers the longest initial job still takes six minutes. Adding workers beyond three cannot shorten this eight-minute lower bound under the assumptions.
+
+**Engineering tip.** The example omits queueing, limited memory, failures and file transfer. One worker here is an abstract slot. It does not specify a CPU model. [Köster and Rahmann, 2012](https://doi.org/10.1093/bioinformatics/bts480) describe a workflow engine that manages actual dependencies. This exercise runs locally in Python and submits no cluster jobs.
+
+**Biological interpretation.** If one donor's job failed, an incomplete comparison could change the composition of a study group. Check the expected sample list before accepting any combined result.
+
+## 4. Audit the full project
+
+From the repository root, use `python scripts/reproduce.py` for the larger build. It regenerates the example inputs, executes all lessons, runs tests, renders the website and records versions and file digests. Keep the printed manifest, source revision and any local edits with your report. The temporary directory is not permanent storage.
+
+**Biological interpretation.** A manifest tells you which files were analyzed. Pair it with the sample dictionary and inclusion rules so readers know which biological units the files represent.
+
+## Practice
+
+Suppose the three-minute task now requires the output of the six-minute task. How soon can the join finish with three workers?
+
+::: {.callout-tip collapse="true"}
+## Worked answer
+The dependent job cannot start before minute 6. It finishes at minute 9. Add two minutes for the join to obtain 11 minutes. An extra worker cannot remove this dependency.
+:::
+
+## Apply what you learned
+
+[Follow-up practical · Where did the spare worker time go?](../practice/12-workflows.qmd)
+
+[Try the interactive experiment](../public/12-workflows.qmd#reasoning) · **Public data lab 12** · [What happens when a paper disagrees with itself?](../public/12-workflows.qmd)
+
+## Quick check
+
+<div class="gl-quiz" data-quiz="{&quot;question&quot;: &quot;What sets the minimum simulated time with three workers?&quot;, &quot;options&quot;: [&quot;Sum of all tasks&quot;, &quot;Longest task plus join&quot;], &quot;answer&quot;: 1, &quot;why&quot;: &quot;Six minutes plus a two-minute join gives eight minutes.&quot;}"></div>
+
+[Continue to Population genetics](13-population-genetics.qmd)

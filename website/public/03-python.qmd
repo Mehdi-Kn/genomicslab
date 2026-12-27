@@ -1,0 +1,45 @@
+---
+title: "Can one petal identify a species?"
+include-after-body:
+  - ../assets/reasoning-data.html
+  - ../assets/reasoning.html
+subtitle: "Public data lab 03 · Reanalysis"
+---
+
+[All public studies](../public-data.qmd) · [Module 03](../modules/03-python.qmd) · [Next study](04-statistics.qmd)
+
+**Reanalysis** · Individual flower measurements. [What can this establish?](../evidence.qmd)
+
+## What was measured?
+
+The iris collection has 50 flowers per species. Petal length describes one aspect of flower shape. An identification rule based on length alone can be ambiguous even when species averages look different.
+
+## Reproduce the calculation
+
+Find the minimum and maximum for each species. Take the larger minimum and smaller maximum for versicolor and virginica. Count observations inside that closed interval, including both endpoints.
+
+[Download results](../../results/tables/public03.tsv) · [Analysis code](../../modules/public/run.py) · [R data](../../modules/public/datasets.R) · [Run locally](../public-data.qmd#rebuild)
+
+![Between 4.5 and 5.1 cm there are 21 versicolor and 16 virginica flowers, with no setosa flowers.](../../results/figures/public03.png){fig-alt="Between 4.5 and 5.1 cm there are 21 versicolor and 16 virginica flowers, with no setosa flowers."}
+
+## Test your reasoning {#reasoning}
+
+<div data-reasoning="03"></div>
+
+[Inspect the calculation](../../modules/public/reasoning.py) · [Compare all studies](../public-data.qmd)
+
+## Check your interpretation
+
+**Are these 37 observations classification errors?**
+
+::: {.callout-tip collapse="true"}
+## Biological interpretation
+
+No classifier has been fitted. This counts observations in overlapping ranges. A flower within the interval could still have an informative petal width. If you develop a rule, reserve independent observations before choosing cutoffs. Sample extremes can change in another collection.
+:::
+
+## Source and reuse
+
+[R datasets 4.5.3 · iris](https://stat.ethz.ch/R-manual/R-devel/library/datasets/html/iris.html) · Part of R (GPL-2 or GPL-3), observations read locally
+
+[Source records and checksums](../../modules/public/sources.json) · [Extraction code](../../modules/public/extract.py)

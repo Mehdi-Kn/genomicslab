@@ -1,0 +1,58 @@
+---
+title: "Which positions disappear as the depth requirement rises?"
+subtitle: "Practice 05 · NGS fundamentals"
+---
+
+<div class="gl-tools"></div>
+
+[Review the lesson](../modules/05-ngs.qmd) · [Practice index](../practice.qmd) · [Glossary](../glossary.qmd)
+
+## Trace each loss to a reference position
+
+You have a six-position fictional reference. On the first pass, include every observation. On the second, keep only those labeled clear. An observation can have a confidently reported letter and still be uncertain about where it belongs.
+
+| Position | 1 | 2 | 3 | 4 | 5 | 6 |
+|---|---:|---:|---:|---:|---:|---:|
+| All observations | 4 | 4 | 4 | 0 | 2 | 4 |
+| Clear only | 4 | 3 | 0 | 0 | 2 | 3 |
+
+Draw a box around each value at least as large as four. Count the boxes on each row. The denominator is the six reference positions, including the position with no evidence. Retaining the original denominator lets you compare like with like.
+
+## Make a prediction
+
+At a minimum of four observations, by how many percentage points does breadth fall when you keep only clear placements?
+
+<div class="gl-number" data-practice="05" data-answer="50" data-hint="Compare four of six qualifying positions with one of six. Divide the difference in counts by six."></div>
+
+::: {.callout-tip collapse="true"}
+## Worked calculation
+
+Positions 1, 2, 3 and 6 qualify in the first row. Only position 1 qualifies in the second. The difference is 3/6 = 0.50, or 50 percentage points. Relative to the original four qualifying sites the loss is 3/4, or 75%. These statements have different denominators.
+:::
+
+## Read the result
+
+![At four observations the all-placement breadth is 66.67% and clear-placement breadth is 16.67%. Both reach zero at five.](../../results/figures/practice05.png){fig-alt="At four observations the all-placement breadth is 66.67% and clear-placement breadth is 16.67%. Both reach zero at five."}
+
+### Why does the curve flatten?
+
+At thresholds of one and two the result is identical because this particular table has no depth of one. With the full counts, increasing the threshold from three to four also makes no difference. A flat segment tells you about the distribution of these six counts. It cannot establish that the same cutoffs behave similarly on another dataset.
+
+**Diagnostic check.** When the threshold increases, the number passing cannot rise if the positions and observations stay fixed. If your results violate this rule, check for a changing denominator, accidental filtering of empty positions or a reversed comparison.
+
+**Biological interpretation.** A region can appear well represented on average while a particular position has no dependable placement. Report the proportion of positions meeting a stated threshold alongside the mean and name the inclusion policy. [Sims et al.](https://doi.org/10.1038/nrg3642) discuss why these distinctions matter across genomic questions.
+
+**Try another threshold.** At three observations, positions 1, 2 and 6 qualify under the clear rule. That is half of the six positions, up from one sixth at four.
+
+## Reproduce the comparison
+
+This exercise uses fictional data. In a full checkout with the course environment active, run the following from the project root. The first command is only needed if you have not built the course tables.
+
+```bash
+python scripts/run_lessons.py --require-r
+python modules/practice/run.py 05
+```
+
+[Input · coverage](../../results/tables/coverage.tsv) · [Result table](../../results/tables/practice05.tsv) · [Calculation](../../modules/practice/run.py) · [Plotting code](../../modules/practice/figures.py)
+
+[Back to NGS fundamentals](../modules/05-ngs.qmd) · [All exercises](../practice.qmd)

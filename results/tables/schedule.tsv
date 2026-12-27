@@ -1,0 +1,4 @@
+workers	start05	start06	start07	join_start	finish
+1	0	6	10	13	15
+2	0	0	4	7	9
+3	0	0	0	6	8

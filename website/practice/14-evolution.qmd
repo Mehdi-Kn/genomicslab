@@ -1,0 +1,59 @@
+---
+title: "Can support rise without gaining a single vote?"
+subtitle: "Practice 14 · Evolutionary and comparative genomics"
+---
+
+<div class="gl-tools"></div>
+
+[Review the lesson](../modules/14-evolution.qmd) · [Practice index](../practice.qmd) · [Glossary](../glossary.qmd)
+
+## Audit three different denominators
+
+A slide reports 50%, another shows 57.14%, and the course bootstrap example gives 70.74%. All three numbers can describe the same eight fictional alignment columns. Which number belongs in a caption depends on the event being counted.
+
+| Quantity | Numerator | Denominator |
+|---|---|---|
+| Fraction of all columns | Four supporting columns | Eight original columns |
+| Fraction of informative columns | Four supporting columns | Seven columns with a split |
+| Resampling frequency | Draws with AB and CD as the unique winning split | All eight-column bootstrap draws |
+
+In this exercise, remove one column of the named type at a time. Return it to the list before the next omission. Splits use the same voting rule as the original lesson.
+
+## Make a prediction
+
+Remove the constant column. What percentage of the seven remaining columns favor AB|CD? Round to one decimal place.
+
+<div class="gl-number" data-practice="14" data-answer="57.1" data-hint="Four columns still favor AB|CD. Divide four by the seven remaining columns."></div>
+
+::: {.callout-tip collapse="true"}
+## Worked calculation
+
+The constant column supported none of the splits. Omitting it leaves 4/7 ≈ 57.1%. The numerator stays fixed. Among informative columns the denominator was seven all along, so that fraction is unchanged.
+:::
+
+## Read the result
+
+![Removing the constant column raises the share among all remaining sites from 50% to 57.14%. The share among informative sites stays at 57.14%.](../../results/figures/practice14.png){fig-alt="Removing the constant column raises the share among all remaining sites from 50% to 57.14%. The share among informative sites stays at 57.14%."}
+
+### What happens when a competing vote disappears?
+
+Remove one AC|BD column instead. AB|CD still receives four votes. Four of the seven remaining columns favor it, but only six remaining columns are informative. Its share among those six is 66.67%. The leading split has gained no new supporting observations.
+
+**Interpretation.** A percentage can rise because the denominator changes. The original bootstrap concerns a different operation in which columns are sampled with replacement and a winner is computed for each draw. The 70.74% value cannot be transferred to a changed alignment without repeating that calculation. [Felsenstein, 1985](https://doi.org/10.1111/j.1558-5646.1985.tb00420.x) describes resampling support in phylogenetics.
+
+**Final task.** Write a figure caption that a reader could reconstruct. Include the number of original columns, the criterion for an informative column, the omission rule and how a tie would be handled in a resampling analysis. State that the sites are fictional and that the example does not establish a species history.
+
+**Answer to check against.** Four of eight fictional columns favor AB|CD, including one constant column in the denominator. Excluding that constant column changes the fraction to four of seven. No new column was observed. In the separate bootstrap analysis, ties are counted separately.
+
+## Reproduce the comparison
+
+This exercise uses fictional data. In a full checkout with the course environment active, run the following from the project root. The first command is only needed if you have not built the course tables.
+
+```bash
+python scripts/run_lessons.py --require-r
+python modules/practice/run.py 14
+```
+
+[Input · patterns](../../results/tables/patterns.tsv) · [Input · support](../../results/tables/support.tsv) · [Result table](../../results/tables/practice14.tsv) · [Calculation](../../modules/practice/run.py) · [Plotting code](../../modules/practice/figures.py)
+
+[Back to Evolutionary and comparative genomics](../modules/14-evolution.qmd) · [All exercises](../practice.qmd)

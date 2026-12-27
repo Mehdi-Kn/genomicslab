@@ -1,0 +1,176 @@
+---
+title: "Biological statistics"
+subtitle: "Module 04 · Foundations"
+---
+
+<div class="gl-track" data-lesson="04"></div>
+
+<div class="gl-tools"></div>
+
+*Allow about 40 minutes · [Glossary](../glossary.qmd) · [Setup help](../setup.qmd) · [Course map](../learning-path.qmd)*
+
+## Choose your route
+
+**First visit?** Stay on this page for a guided example with four cards. You can read the results without running the code. The six sections below form an optional longer chapter. Each one is a separate page so you can stop between sections.
+
+| Route | Read or try |
+|---|---|
+| Foundations | [1 · What counts as one observation?](../stats-design.qmd) and [2 · How big is the difference?](../stats-uncertainty.qmd) |
+| Applied analysis | [3 · Deal the cards](../stats-randomization.qmd) and [4 · Move the filtering cutoff](../stats-decisions.qmd) |
+| Research practice | [5 · Compare plant dry weights with R and Python](../stats-plants.qmd) and [6 · Review the conclusion](../stats-review.qmd) |
+
+The main example is synthetic. Section 5 uses the public PlantGrowth table supplied with R. [Download the 15 additional figures in PDF and SVG](../../results/statistics-figures.zip).
+
+
+## Start here if statistics feels unfamiliar
+
+Imagine twelve cards. Each shows one library’s read count. If we covered the labels and dealt the cards into two piles of six, how often would the averages differ as much as they do with the original labels?
+
+**First measure the gap.** The treated pile averages 1,571,667 reads and the control pile averages 1,153,333, rounded separately. Subtract the unrounded means and round once at the end to get 418,333 reads. The positive sign tells you which pile has the larger mean.
+
+### Work through a smaller example
+
+Use cards numbered 1, 2, 3 and 4. Choose two for the first pile. The other two form the second pile. Order within a pile makes no difference.
+
+| First pile | Second pile | First mean minus second mean |
+|---|---|---:|
+| 1, 2 | 3, 4 | −2 |
+| 1, 3 | 2, 4 | −1 |
+| 1, 4 | 2, 3 | 0 |
+| 2, 3 | 1, 4 | 0 |
+| 2, 4 | 1, 3 | +1 |
+| 3, 4 | 1, 2 | +2 |
+
+If you observed +2, two of six splits have a gap at least that large in either direction. The **two-sided P value** is 2/6 when all six assignments are equally likely. This equal chance of swapping labels under the null is what exchangeability means here. With twelve cards there are 924 splits. The script checks every one.
+
+**Read the histogram.** The horizontal axis measures the gap. The height of a bar counts assignments in that range. The two lines mark the observed gap and its mirror image. The P value counts the fraction of assignments at or beyond those lines. It cannot tell you the probability that treatment worked.
+
+**Session tip.** Keep the Python blocks in one session. Use a second terminal in the same project folder for the Bash command in step 3.
+
+## Scientific question
+
+Can an exact randomization test quantify the separation in simulated library yield between two groups?
+
+### Learning objectives
+
+- Distinguish effect size from a p-value.
+- Understand the null distribution from permuting labels.
+- Recognize exchangeability and experimental design as assumptions.
+
+**Before you start.** Review the group summaries in module 02 and the QC flags in module 03. Retain all twelve fictional libraries for the primary comparison.
+
+## 1. Define the contrast
+
+```python
+from scripts.validate_qc import INPUT, read_libraries
+from statistics import mean
+
+rows = read_libraries(INPUT)
+def contrast(records):
+    treated = [r["total_reads"] for r in records if r["group"] == "treated"]
+    control = [r["total_reads"] for r in records if r["group"] == "control"]
+    return mean(treated) - mean(control)
+
+print(round(contrast(rows), 2))
+```
+
+**Biological interpretation.** The unit is reads per library. The contrast asks about the yield of a preparation. The dataset has no gene-level counts or phenotype measurements.
+
+## 2. Construct the null distribution
+
+Let the test statistic be the treated-group mean read count minus the control-group mean read count. The two-sided exact test enumerates all ways of assigning six of the twelve values to the treated group, giving 924 assignments (including the observed assignment).
+
+For each assignment, calculate the difference in means. The p-value is the proportion of assignments whose absolute difference is at least as large as the observed absolute difference.
+
+This test assumes the label assignments are exchangeable under the null; that assumption could fail in a real study with batches, paired designs, or repeated measurements.
+
+**Tip.** Multiply each difference by the common denominator of the two means before comparing tails. The script compares integers, preserving ties exactly. Only the observed assignment and its label reversal reach the observed absolute difference. Thus 2/924 is the smallest possible two-sided P value here.
+
+**Biological interpretation.** If two libraries came from each donor, unrestricted relabeling could break donor pairs. A paired design would need a comparison that preserves those pairs.
+
+## 3. Execute
+
+```bash
+python modules/04_biological_statistics/run.py
+```
+
+[Analysis source](../../modules/04_biological_statistics/run.py) · [Result table](../../results/tables/permutation_test.tsv)
+
+**Biological interpretation.** The labels were deliberately assigned to separated values. The permutation distribution describes hypothetical relabelings of these twelve yields. There was no randomized biological experiment.
+
+## Verified results
+
+| Quantity | Value |
+|---|---:|
+| Treated minus control mean | 418,333.33 reads |
+| Label assignments | 924 |
+| Exact two-sided p-value | 0.0021645 |
+
+![Null distribution from all 924 assignments, with vertical lines marking the observed statistic and its opposite.](../../results/figures/permutation_distribution.png){fig-alt="A roughly symmetric histogram centered at zero has vertical markers near minus and plus 418 thousand reads."}
+
+The observed difference is large relative to the constructed null distribution. This describes the fictional data only; the simulation was deliberately constructed with a group difference. It does not demonstrate a biological treatment effect.
+
+## 4. Check whether one library drives the result
+
+Continue in the Python session from step 1.
+
+```python
+for i, r in enumerate(rows):
+    delta = contrast(rows[:i] + rows[i+1:])
+    print(r["sample_id"], round(delta), round(delta - contrast(rows)))
+```
+
+Compare your numbers with the [leave-one-out table](../../results/tables/influence.tsv). Omitting C05 lowers the contrast to 361,667 reads. Omitting C03 raises it to 467,667. These are the extremes across all twelve omissions. This range measures sensitivity to individual observations and has no confidence level.
+
+**Biological interpretation.** The direction survives every single omission. A batch effect shared by an entire group would also survive, so robustness to one library cannot rule out confounding.
+
+## 5. Audit the consequences of filtering
+
+```python
+kept = [r for r in rows if r["total_reads"] >= 1_000_000 and r["q30_pct"] >= 90]
+print(len(kept), round(contrast(kept), 2))
+```
+
+The remaining four controls and six treated libraries differ by 304,166.67 reads on average. Compare that with 418,333.33 using all libraries. The [Welch interval](../../results/tables/welch_interval.tsv) in module 02 and the exact test above both refer to all twelve libraries. They answer different questions under different assumptions.
+
+**Biological interpretation.** Filtering on the outcome preferentially removed low-yield controls. Report both denominators and the reason for the change. The smaller contrast arises from selection within the same fictional dataset.
+
+### Where did the missing 114,167 reads go?
+
+No individual library lost any reads. Compare the averages before and after removing the two smallest control values.
+
+| Libraries included | Control mean | Treated mean | Difference |
+|---|---:|---:|---:|
+| All 12 | 1,153,333.33 | 1,571,666.67 | 418,333.33 |
+| 10 passing | 1,267,500.00 | 1,571,666.67 | 304,166.67 |
+
+Each column is rounded independently. The control total falls from 6,920,000 to 5,070,000, but now we divide by four instead of six. The control average rises. The treated average stays fixed. That alone explains the smaller gap.
+
+**Biological interpretation.** If low yield were a consequence of the condition being studied, excluding low-yield libraries could hide part of the relationship. If a documented equipment failure caused low yield, exclusion might answer a sensible technical question. The table alone cannot distinguish those explanations. Ask for run records and specify which libraries your conclusion describes.
+
+## Read the evidence
+
+![Removing two controls raises the control mean and reduces the gap between groups. No individual read count changed.](../../results/figures/lesson04.png){fig-alt="After filtering, the mean difference falls from 418 to 304 thousand reads."}
+
+The plotted gap is measured in reads per library. It says nothing about a specific gene. [Wang et al., 2009](https://doi.org/10.1038/nrg2484) explain what transcript-level measurements require. [Hemerik and Goeman, 2018](https://doi.org/10.1007/s11749-017-0571-1) distinguish complete permutation sets from random subsets. The classroom example enumerates the complete set.
+
+[Reproduce the figure](../../scripts/illustrate.py)
+
+## Practice
+
+- Replace all read counts with the same number and explain the new p-value.
+- Explain how you would handle a paired experimental design.
+- Compare the use of mean and median differences as test statistics.
+- Explain why a small p-value does not establish practical importance.
+
+## Further reading
+
+- [SciPy permutation test (independent versus paired assignments)](https://docs.scipy.org/doc/scipy/reference/generated/scipy.stats.permutation_test.html)
+
+[Try the interactive experiment](../public/04-statistics.qmd#reasoning) · **Public data lab 04** · [Which plant contrast survives three comparisons?](../public/04-statistics.qmd)
+
+## Quick check
+
+<div class="gl-quiz" data-quiz="{&quot;question&quot;: &quot;How many assignments tie or exceed the observed absolute gap?&quot;, &quot;options&quot;: [&quot;1&quot;, &quot;2&quot;, &quot;924&quot;], &quot;answer&quot;: 1, &quot;why&quot;: &quot;The original assignment and its label reversal reach the extreme.&quot;}"></div>
+
+[Explore NGS fundamentals](05-ngs.qmd)

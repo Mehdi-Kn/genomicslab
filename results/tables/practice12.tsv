@@ -1,0 +1,4 @@
+case	busy_worker_minutes	idle_worker_minutes
+1 worker	15.000000	0.000000
+2 workers	15.000000	3.000000
+3 workers	15.000000	9.000000
