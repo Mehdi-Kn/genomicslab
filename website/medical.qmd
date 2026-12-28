@@ -58,9 +58,9 @@ Each linked study includes its inputs, methods, figures, original paper and limi
 
 | Question | Evidence |
 |---|---|
-| [Do the leading RNA changes form a protein network?](https://github.com/Mehdi-Kn/DEG_to_ProteinInteraction/tree/main/medical) | STRING mapping and score sensitivity |
-| [Which pediatric exomes yielded a diagnosis?](https://github.com/Mehdi-Kn/Whole-Exome-Sequencing/tree/main/medical) | Published counts for 144 children |
-| [Which alterations occur together in leukemia?](https://github.com/Mehdi-Kn/Cancer-Variant-Annotation-Pipeline/tree/main/medical) | TCGA mutation summaries across 193 specimens |
-| [How consistent is estrogen receptor binding?](https://github.com/Mehdi-Kn/ChIP-Seq-Data-Analysis-in-Cancer/tree/main/medical) | Peak overlap in 18 breast tumor assays |
-| [Which breast cancer associations replicate?](https://github.com/Mehdi-Kn/Genetic-Variation-Analysis/tree/main/medical) | Adjusted odds ratios from two stages |
-| [Who contributed to the clinical endpoint?](https://github.com/Mehdi-Kn/gRNA-Design-for-CRISPR-Cas9/tree/main/medical) | Published outcomes in two hemoglobin disorders |
+| [Do the leading RNA changes form a protein network?](https://github.com/Mehdi-Kn/DEG_to_ProteinInteraction/tree/main/examples/colorectal-cancer-network) | STRING mapping and score sensitivity |
+| [Which pediatric exomes yielded a diagnosis?](https://github.com/Mehdi-Kn/Whole-Exome-Sequencing/tree/main/examples/pediatric-exomes) | Published counts for 144 children |
+| [Which alterations occur together in leukemia?](https://github.com/Mehdi-Kn/Cancer-Variant-Annotation-Pipeline/tree/main/examples/acute-myeloid-leukemia) | TCGA mutation summaries across 193 specimens |
+| [How consistent is estrogen receptor binding?](https://github.com/Mehdi-Kn/ChIP-Seq-Data-Analysis-in-Cancer/tree/main/examples/breast-cancer-er) | Peak overlap in 18 breast tumor assays |
+| [Which breast cancer associations replicate?](https://github.com/Mehdi-Kn/Genetic-Variation-Analysis/tree/main/examples/breast-cancer-genetics) | Adjusted odds ratios from two stages |
+| [Who contributed to the clinical endpoint?](https://github.com/Mehdi-Kn/gRNA-Design-for-CRISPR-Cas9/tree/main/examples/hemoglobin-disorders) | Published outcomes in two hemoglobin disorders |
